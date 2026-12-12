@@ -1,0 +1,13 @@
+(footprint "CSS2H-5930R"
+  (version 20240108)
+  (generator "pcbnew")
+  (layer "F.Cu")
+  (descr "Provisional Bourns CSS2H-5930R two-terminal land; review the manufacturer's shaped Kelvin layout before routing")
+  (attr smd)
+  (property "Reference" "REF**" (at 0 -5.3 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "CSS2H-5930R" (at 0 5.3 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -7.5 -3.875) (end 7.5 3.875) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (fp_rect (start -8.25 -4.65) (end 8.25 4.65) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
+  (pad "1" smd rect (at -5.3 0) (size 5.4 8.75) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (pad "2" smd rect (at 5.3 0) (size 5.4 8.75) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

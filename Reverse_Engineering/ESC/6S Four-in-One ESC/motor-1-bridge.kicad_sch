@@ -1,0 +1,5399 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6cdf635a-769d-5815-949e-96e2aaff377d")
+	(paper "A3")
+	(title_block
+		(title "Motor 1 inverter and phase feedback")
+		(rev "A")
+		(comment 1 "6S sensorless ESC | prototype schematic")
+	)
+	(lib_symbols
+		(symbol "ESC_RevA:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.03 0.64) (xy 2.03 0.64)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.03 -0.64) (xy 2.03 -0.64)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 0.64)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.64) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ESC_RevA:CSD18540Q5B"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "CSD18540Q5B"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CSD18540Q5B_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CSD18540Q5B_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ESC_RevA:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 0.83)
+					(end 2.54 -0.83)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ESC_RevA:RV"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "RV"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RV_0_1"
+				(rectangle
+					(start -0.83 2.54)
+					(end 0.83 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "RV_1_1"
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "ADC scale: phase / 16; bus / 31. Firmware computes the exact half-phase threshold."
+		(exclude_from_sim no)
+		(at 129.54 218.44 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "254c2aee-e58e-5079-95ea-85ca47088696")
+	)
+	(text "PHASE C"
+		(exclude_from_sim no)
+		(at 278.13 39.37 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left)
+		)
+		(uuid "403e96d6-d7d0-5b6c-80a6-ef4ee2f4a29d")
+	)
+	(text "MOTOR 1 | THREE HALF-BRIDGES AND BACK-EMF"
+		(exclude_from_sim no)
+		(at 25.4 19.05 0)
+		(effects
+			(font
+				(size 2.4 2.4)
+			)
+			(justify left)
+		)
+		(uuid "50643c9a-d270-5de6-b353-b1e2bfa1bf9f")
+	)
+	(text "Phase A/B/C pads are local to this motor. CSD18540Q5B source pads 1-3 are tied together."
+		(exclude_from_sim no)
+		(at 25.4 27.94 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "7928e7cb-31ec-5ea7-92bf-5519a86b91a0")
+	)
+	(text "PHASE B"
+		(exclude_from_sim no)
+		(at 156.21 39.37 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left)
+		)
+		(uuid "7ab51502-ffdd-5ddb-942f-4beb4d880118")
+	)
+	(text "SCALED HALF-BUS REFERENCE"
+		(exclude_from_sim no)
+		(at 25.4 185.42 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left)
+		)
+		(uuid "c93af977-ee1d-565c-ade1-f556c38ad36e")
+	)
+	(text "PHASE A"
+		(exclude_from_sim no)
+		(at 34.29 39.37 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left)
+		)
+		(uuid "e7189680-b2fc-54a4-a636-4fac26586e11")
+	)
+	(junction
+		(at 128.27 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "010807bf-9a6d-5f3b-be5a-f045a2e09667")
+	)
+	(junction
+		(at 318.77 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09e7e04a-17b2-50a2-94c7-9e26920d69fc")
+	)
+	(junction
+		(at 74.93 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ed8139e-3288-566e-8f0b-c0cce9bb993c")
+	)
+	(junction
+		(at 76.2 203.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f0e3bd8-12f5-5f3d-9794-be2c7671efc6")
+	)
+	(junction
+		(at 74.93 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "142ec6ea-70b2-5e11-841e-9b5769e0d31a")
+	)
+	(junction
+		(at 74.93 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25072fe6-6534-5a2d-82f1-cdecbc1946af")
+	)
+	(junction
+		(at 350.52 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3517dd84-492e-56a8-b5b6-511350cc54a2")
+	)
+	(junction
+		(at 228.6 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3ec93542-7322-5f96-9f44-32bd169e0fd6")
+	)
+	(junction
+		(at 318.77 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4d61db36-e05c-5e20-a7d6-1bce81268359")
+	)
+	(junction
+		(at 196.85 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "54beedc0-f33c-5da4-9417-6c671e30b1b7")
+	)
+	(junction
+		(at 106.68 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "55ee928e-e4bf-5743-a06a-04a13f1fe206")
+	)
+	(junction
+		(at 372.11 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "57979059-bb77-55aa-a1e3-dacc306f2772")
+	)
+	(junction
+		(at 99.06 203.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "58412fb4-b174-59de-bbb2-e4c3d0db52da")
+	)
+	(junction
+		(at 300.99 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "67071e4c-71fb-5118-9b6b-c2781e8efab3")
+	)
+	(junction
+		(at 196.85 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "70e88e6e-10de-51bf-bbcf-a79a17efb401")
+	)
+	(junction
+		(at 196.85 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76aa9300-50fd-55e8-8d35-f840ec2a076c")
+	)
+	(junction
+		(at 74.93 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "77669727-3590-50ff-a664-1d1ccbe39470")
+	)
+	(junction
+		(at 106.68 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "85eca184-0269-527e-840e-074f9d48cdec")
+	)
+	(junction
+		(at 106.68 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86743f32-16ec-5274-80b7-c484ba347b3c")
+	)
+	(junction
+		(at 250.19 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "92fb506f-c3ce-5fa5-9bbd-a12fc1a170eb")
+	)
+	(junction
+		(at 74.93 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9f246134-0248-597e-bcd4-5cde65366472")
+	)
+	(junction
+		(at 228.6 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a507044d-8dd3-54fc-9dc0-78a5685eb94b")
+	)
+	(junction
+		(at 250.19 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a93bab9c-e40b-5ad1-ad0f-e19700f483f0")
+	)
+	(junction
+		(at 350.52 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab7204a3-4f19-55de-ab21-517c501f76c1")
+	)
+	(junction
+		(at 179.07 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aef86755-b4da-5f33-a904-a801624a588b")
+	)
+	(junction
+		(at 300.99 69.85)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af1dadba-3045-5385-ae1f-e95935a1be2b")
+	)
+	(junction
+		(at 57.15 69.85)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bfd78427-4b2e-5d38-a0a0-a0f48f09c3de")
+	)
+	(junction
+		(at 128.27 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bfec24b2-e720-5135-ad38-5cecf400203b")
+	)
+	(junction
+		(at 318.77 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c471d6bd-6911-5f3e-91f9-21f4a78003a7")
+	)
+	(junction
+		(at 228.6 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cbc37bcf-e185-588e-afa0-e19c25cac671")
+	)
+	(junction
+		(at 57.15 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cd111f2c-009c-5dc6-9be3-0d8c73f673bb")
+	)
+	(junction
+		(at 318.77 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cea6ca03-e38e-5709-8d0d-d76b71e5851c")
+	)
+	(junction
+		(at 76.2 231.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d023c668-a2d5-5d4a-885c-6fd63c28ff2a")
+	)
+	(junction
+		(at 196.85 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "da895f10-040c-5acf-9ab3-d873bd64ff21")
+	)
+	(junction
+		(at 179.07 69.85)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dc7c102e-39eb-5848-9374-4484e2bef1fc")
+	)
+	(junction
+		(at 196.85 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e16d0616-eb21-519b-9cc9-d1841c5e2397")
+	)
+	(junction
+		(at 350.52 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f7ba0095-a45b-5b30-a34f-825452361316")
+	)
+	(wire
+		(pts
+			(xy 250.19 124.46) (xy 261.62 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02f1a38b-cc2a-5ea0-9b82-19bc433e0b90")
+	)
+	(wire
+		(pts
+			(xy 74.93 90.17) (xy 74.93 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "033d2e52-880d-54a3-b98c-9db6bf81db09")
+	)
+	(wire
+		(pts
+			(xy 350.52 124.46) (xy 350.52 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "044cc703-2d0f-5813-acc4-48a857634c30")
+	)
+	(wire
+		(pts
+			(xy 196.85 53.34) (xy 196.85 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "058ea8b6-d1dc-5d50-9d6d-ce2b3f1e86e2")
+	)
+	(wire
+		(pts
+			(xy 179.07 90.17) (xy 196.85 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05e85abf-a1de-558e-b18e-9d9d7059377b")
+	)
+	(wire
+		(pts
+			(xy 153.67 69.85) (xy 163.83 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08be49eb-acef-5023-83b1-ae5e58b66419")
+	)
+	(wire
+		(pts
+			(xy 228.6 153.67) (xy 250.19 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13833963-724f-51a0-80fb-81c0302e7058")
+	)
+	(wire
+		(pts
+			(xy 58.42 203.2) (xy 76.2 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1667a3e3-0fdd-5eb5-b3ad-069cd409615f")
+	)
+	(wire
+		(pts
+			(xy 318.77 53.34) (xy 318.77 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "193b81f6-acd5-553b-a052-4954a8b05dd7")
+	)
+	(wire
+		(pts
+			(xy 106.68 96.52) (xy 106.68 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21ad03cc-1fc4-5995-a524-7b6062d04ace")
+	)
+	(wire
+		(pts
+			(xy 196.85 121.92) (xy 196.85 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "228e38a3-ddf9-5804-bb82-23e85b03e743")
+	)
+	(wire
+		(pts
+			(xy 74.93 74.93) (xy 74.93 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23a5a913-9e57-5181-8f65-0ce3cbd12fa2")
+	)
+	(wire
+		(pts
+			(xy 128.27 124.46) (xy 139.7 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "246ae7f0-5aae-51bf-8635-af009d919806")
+	)
+	(wire
+		(pts
+			(xy 196.85 96.52) (xy 196.85 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24d158f7-d1b3-56fa-99f2-416c80463a45")
+	)
+	(wire
+		(pts
+			(xy 74.93 153.67) (xy 106.68 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a04bfe5-01d3-575e-990a-32cbb75826c6")
+	)
+	(wire
+		(pts
+			(xy 250.19 144.78) (xy 250.19 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f95e88e-b583-5b29-8ad1-8672e6c7f99f")
+	)
+	(wire
+		(pts
+			(xy 350.52 115.57) (xy 350.52 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31cdf9a5-fd31-5900-a036-803df116d098")
+	)
+	(wire
+		(pts
+			(xy 300.99 116.84) (xy 300.99 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33dad9db-581e-5ebb-8328-face748ba68b")
+	)
+	(wire
+		(pts
+			(xy 250.19 124.46) (xy 250.19 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36848348-9506-502f-9bc1-a25ca63d35df")
+	)
+	(wire
+		(pts
+			(xy 57.15 69.85) (xy 57.15 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38cf2519-fa57-512f-b5fc-c5d44b3c5480")
+	)
+	(wire
+		(pts
+			(xy 106.68 96.52) (xy 130.81 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a989e73-ae0e-542f-9fa1-f6300bc4a29a")
+	)
+	(wire
+		(pts
+			(xy 179.07 116.84) (xy 189.23 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ca0b11b-bc8c-5d75-90ed-976d616a05c6")
+	)
+	(wire
+		(pts
+			(xy 318.77 90.17) (xy 318.77 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3db60cd5-bccc-58a6-991a-4f9c8ea53182")
+	)
+	(wire
+		(pts
+			(xy 300.99 69.85) (xy 300.99 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ddaaad2-95e7-533c-8505-c58c5580d550")
+	)
+	(wire
+		(pts
+			(xy 350.52 96.52) (xy 374.65 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f7e1afd-7f36-5e4f-8877-2a6438e1f877")
+	)
+	(wire
+		(pts
+			(xy 74.93 96.52) (xy 106.68 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40de5751-eb47-5901-a00a-7dfaca9eb5d8")
+	)
+	(wire
+		(pts
+			(xy 76.2 223.52) (xy 76.2 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43cbedd0-edc1-53a1-a7aa-085fc564d2c5")
+	)
+	(wire
+		(pts
+			(xy 99.06 223.52) (xy 99.06 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "466ecf5a-4d0a-59b2-8a91-4566cf31f7dd")
+	)
+	(wire
+		(pts
+			(xy 57.15 90.17) (xy 74.93 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "483ffa5d-a6c0-58db-b8ac-6bff151d3083")
+	)
+	(wire
+		(pts
+			(xy 196.85 153.67) (xy 228.6 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49f5fff3-c755-5989-83fd-d621e4c37684")
+	)
+	(wire
+		(pts
+			(xy 64.77 231.14) (xy 76.2 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a226e69-8c6d-5a1f-83e0-63c3f950c9b7")
+	)
+	(wire
+		(pts
+			(xy 179.07 69.85) (xy 179.07 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fd6384a-508d-501d-8c2b-72ecb9f58ad3")
+	)
+	(wire
+		(pts
+			(xy 99.06 203.2) (xy 99.06 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fff7e65-af3e-57e8-bf12-6f3b58d3bb8f")
+	)
+	(wire
+		(pts
+			(xy 99.06 203.2) (xy 116.84 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5118e588-8e34-597f-9f04-112327ebcfb7")
+	)
+	(wire
+		(pts
+			(xy 318.77 74.93) (xy 318.77 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5219e53d-6c3e-5ad1-9cc8-486ded866085")
+	)
+	(wire
+		(pts
+			(xy 173.99 69.85) (xy 179.07 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53efac88-56d1-5669-b815-b3d4947c0caf")
+	)
+	(wire
+		(pts
+			(xy 196.85 74.93) (xy 196.85 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "588a1a05-d0cf-5860-a6a2-c557de0f2ef7")
+	)
+	(wire
+		(pts
+			(xy 74.93 53.34) (xy 74.93 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58cb48d7-4f30-5417-9466-4394a5870d87")
+	)
+	(wire
+		(pts
+			(xy 372.11 144.78) (xy 372.11 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5edf6832-d7f1-5822-9245-29b672a3dd4d")
+	)
+	(wire
+		(pts
+			(xy 106.68 124.46) (xy 106.68 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ff92b1a-e4af-5022-ab67-e9cfc4d18e25")
+	)
+	(wire
+		(pts
+			(xy 106.68 115.57) (xy 106.68 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60d8143e-caac-5fb6-b6f0-e4a7e5c95953")
+	)
+	(wire
+		(pts
+			(xy 228.6 144.78) (xy 228.6 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6810d1a1-378a-50b2-87d7-6dc51aac3d1b")
+	)
+	(wire
+		(pts
+			(xy 275.59 69.85) (xy 285.75 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ed0d211-3054-5f64-b648-cbcaf728bf5b")
+	)
+	(wire
+		(pts
+			(xy 295.91 116.84) (xy 300.99 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71ade957-60c0-5ba0-8b0d-8cd43c1b37bf")
+	)
+	(wire
+		(pts
+			(xy 48.26 203.2) (xy 38.1 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75d2eec8-1022-5213-9b34-7c8cc4fcb0ae")
+	)
+	(wire
+		(pts
+			(xy 372.11 124.46) (xy 383.54 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76910045-98f3-543f-b457-ac2fd2ae2dee")
+	)
+	(wire
+		(pts
+			(xy 228.6 115.57) (xy 228.6 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a44c43b-3520-58b9-94c0-3fe41d39e7d4")
+	)
+	(wire
+		(pts
+			(xy 300.99 137.16) (xy 318.77 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "808ef1c4-b088-511e-9ee6-737a982fcb53")
+	)
+	(wire
+		(pts
+			(xy 52.07 69.85) (xy 57.15 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8184f642-28ab-5896-bd8c-016de97d1139")
+	)
+	(wire
+		(pts
+			(xy 57.15 137.16) (xy 74.93 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82c48419-0d1e-52f8-ad2d-1ea40173813c")
+	)
+	(wire
+		(pts
+			(xy 153.67 116.84) (xy 163.83 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8337c260-f7c5-5cc9-a0a0-3cba57c10494")
+	)
+	(wire
+		(pts
+			(xy 318.77 121.92) (xy 318.77 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8791be96-8bd7-5ef0-816d-a1411e4265b1")
+	)
+	(wire
+		(pts
+			(xy 350.52 124.46) (xy 372.11 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "891823d5-e379-52ac-9842-f485d91bc204")
+	)
+	(wire
+		(pts
+			(xy 228.6 96.52) (xy 252.73 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9133a619-164f-5a1a-8557-669654785fed")
+	)
+	(wire
+		(pts
+			(xy 27.94 53.34) (xy 74.93 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94067043-2f06-52d0-b993-8f7b64a0e0ae")
+	)
+	(wire
+		(pts
+			(xy 228.6 96.52) (xy 228.6 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96e4d468-97ec-5139-896a-082bdb51167a")
+	)
+	(wire
+		(pts
+			(xy 179.07 137.16) (xy 196.85 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a00d674-2834-5a77-b6fe-ae12aed9289d")
+	)
+	(wire
+		(pts
+			(xy 74.93 53.34) (xy 196.85 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ed058c5-59b0-56aa-8f96-78bdf3dbdda0")
+	)
+	(wire
+		(pts
+			(xy 74.93 137.16) (xy 74.93 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ee1bcd8-050d-5711-b33e-9ef937565a26")
+	)
+	(wire
+		(pts
+			(xy 76.2 203.2) (xy 76.2 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f9b8a12-fb0c-599c-8725-160ee3f3e3a0")
+	)
+	(wire
+		(pts
+			(xy 106.68 153.67) (xy 128.27 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a370e784-4cfe-5520-b3c5-80fe22c0e35a")
+	)
+	(wire
+		(pts
+			(xy 179.07 69.85) (xy 189.23 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4cb8d2f-662d-5543-881d-fd4777342deb")
+	)
+	(wire
+		(pts
+			(xy 295.91 69.85) (xy 300.99 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a649a7a9-a368-57db-8a45-eef416bd02d3")
+	)
+	(wire
+		(pts
+			(xy 31.75 69.85) (xy 41.91 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6b066ec-dd50-56c3-9250-80db7386daaf")
+	)
+	(wire
+		(pts
+			(xy 300.99 116.84) (xy 311.15 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a91f2a78-68b8-5430-a1c4-297cac77afe4")
+	)
+	(wire
+		(pts
+			(xy 275.59 116.84) (xy 285.75 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac6965a2-f4d6-5880-8f28-8d8b4cd3b585")
+	)
+	(wire
+		(pts
+			(xy 128.27 153.67) (xy 196.85 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac817133-7929-54c1-98fd-13c8528bf3a6")
+	)
+	(wire
+		(pts
+			(xy 318.77 96.52) (xy 318.77 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acd5b224-1615-5c9f-89e7-91eb304543b1")
+	)
+	(wire
+		(pts
+			(xy 350.52 144.78) (xy 350.52 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ade59340-1e1a-538b-a06f-f074539262fd")
+	)
+	(wire
+		(pts
+			(xy 228.6 124.46) (xy 250.19 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "adf30424-ac73-5b12-b11a-a517a5d7abc6")
+	)
+	(wire
+		(pts
+			(xy 57.15 69.85) (xy 67.31 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c094963f-9994-5dd9-be45-0a273030b41a")
+	)
+	(wire
+		(pts
+			(xy 106.68 144.78) (xy 106.68 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c40f4a26-c957-5303-b2d7-36180bc8894f")
+	)
+	(wire
+		(pts
+			(xy 350.52 153.67) (xy 372.11 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c426bcce-a9f4-5a06-ac37-69de1d7c5a52")
+	)
+	(wire
+		(pts
+			(xy 27.94 153.67) (xy 74.93 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c441a5cd-c0c6-596d-bdcd-58f3ca9f85f0")
+	)
+	(wire
+		(pts
+			(xy 179.07 116.84) (xy 179.07 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8840efc-23e6-52af-8b4b-50465963a026")
+	)
+	(wire
+		(pts
+			(xy 196.85 96.52) (xy 228.6 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb80c8ab-4928-5d53-9a1e-30ceb76fc983")
+	)
+	(wire
+		(pts
+			(xy 196.85 90.17) (xy 196.85 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cba591f0-50a7-569b-aa61-a02266c4df0a")
+	)
+	(wire
+		(pts
+			(xy 106.68 124.46) (xy 128.27 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ccd88214-172b-57da-b790-1294db7dc478")
+	)
+	(wire
+		(pts
+			(xy 372.11 124.46) (xy 372.11 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd48eef0-89b2-54a9-aeff-87cd508b37cd")
+	)
+	(wire
+		(pts
+			(xy 76.2 231.14) (xy 99.06 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf994d28-5d6a-5590-b0b3-f0239fcf0fb6")
+	)
+	(wire
+		(pts
+			(xy 196.85 53.34) (xy 318.77 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0421389-f846-54cf-a2be-5b1827d2269d")
+	)
+	(wire
+		(pts
+			(xy 128.27 124.46) (xy 128.27 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0caf0e1-cfa6-5c0a-a5b3-f8c7730a5347")
+	)
+	(wire
+		(pts
+			(xy 31.75 116.84) (xy 41.91 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db94b266-c2a4-5665-bc79-2fd6e0888e5f")
+	)
+	(wire
+		(pts
+			(xy 300.99 90.17) (xy 318.77 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbfb8457-fc24-5fdc-88fb-866e5ce9c174")
+	)
+	(wire
+		(pts
+			(xy 57.15 116.84) (xy 57.15 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcbcbadf-6bc0-57f7-87ec-8b9aafbf9886")
+	)
+	(wire
+		(pts
+			(xy 300.99 69.85) (xy 311.15 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0847e9b-041c-5c3b-8754-a149843be0e1")
+	)
+	(wire
+		(pts
+			(xy 250.19 153.67) (xy 318.77 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e09a37df-96b0-5bed-8ee7-466823df4155")
+	)
+	(wire
+		(pts
+			(xy 57.15 116.84) (xy 67.31 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e38aec7f-c72f-5961-acbf-a8d244541802")
+	)
+	(wire
+		(pts
+			(xy 318.77 96.52) (xy 350.52 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e469f1a6-b886-5720-a2a7-0e5405dccbf2")
+	)
+	(wire
+		(pts
+			(xy 74.93 96.52) (xy 74.93 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7015627-c013-520a-aedd-2811d9c27c41")
+	)
+	(wire
+		(pts
+			(xy 52.07 116.84) (xy 57.15 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed729fd1-df3f-5af0-8d31-ed358ace9f5a")
+	)
+	(wire
+		(pts
+			(xy 76.2 203.2) (xy 99.06 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f153ff7f-bb4f-5765-9c58-3ecfe6d5a2d1")
+	)
+	(wire
+		(pts
+			(xy 74.93 121.92) (xy 74.93 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f28bd53d-d1a7-5ac5-9623-d6d595b367dc")
+	)
+	(wire
+		(pts
+			(xy 196.85 137.16) (xy 196.85 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2b05856-1187-5faa-b748-58c0a1afbe58")
+	)
+	(wire
+		(pts
+			(xy 318.77 153.67) (xy 350.52 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3310e0c-d8ac-54d7-82c5-08a4864cb36b")
+	)
+	(wire
+		(pts
+			(xy 350.52 96.52) (xy 350.52 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f40b9025-0fb8-50bf-aa88-be97777eee04")
+	)
+	(wire
+		(pts
+			(xy 128.27 144.78) (xy 128.27 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7854ebf-1ef7-56ba-923f-a9a585e111ce")
+	)
+	(wire
+		(pts
+			(xy 173.99 116.84) (xy 179.07 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8250be6-44d7-560e-b0e2-cf8fcc6003d6")
+	)
+	(wire
+		(pts
+			(xy 318.77 137.16) (xy 318.77 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd84f690-30f9-5d95-98ef-52a362bcdcf1")
+	)
+	(wire
+		(pts
+			(xy 228.6 124.46) (xy 228.6 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe77ba62-3746-583b-93a6-d42f4fffabdc")
+	)
+	(label "GATE_CH"
+		(at 297.18 69.85 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "24da0227-0bdb-5058-bdb2-f8bf0649c827")
+	)
+	(label "GATE_BL"
+		(at 175.26 116.84 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ff649fe-396b-5717-a285-19e3a097ea12")
+	)
+	(label "GATE_BH"
+		(at 175.26 69.85 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f6efc39-0aaa-590a-b63a-5b2089235911")
+	)
+	(label "GATE_AH"
+		(at 53.34 69.85 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "7546abac-01b6-5c3e-ba8b-23c91a460e08")
+	)
+	(label "GATE_CL"
+		(at 297.18 116.84 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "a119d23d-8c13-51ab-a9af-0ec11dbdee01")
+	)
+	(label "GATE_AL"
+		(at 53.34 116.84 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd2720a3-3a0a-56ae-b27c-5f331c3e780d")
+	)
+	(global_label "BUS+"
+		(shape passive)
+		(at 38.1 203.2 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "443f4e2e-28a4-542f-993f-19d11bc31451")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 38.1 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 64.77 231.14 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "8cc6b3a5-46ef-55b1-a50d-3fd234ad09d2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 64.77 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(hierarchical_label "EMF_B"
+		(shape output)
+		(at 261.62 124.46 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "1bc21b10-5360-55f0-9417-c3ac3b16e3d3")
+	)
+	(hierarchical_label "GH_C"
+		(shape input)
+		(at 275.59 69.85 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "1d9d19c9-5202-53b0-96fd-19846d2c32a6")
+	)
+	(hierarchical_label "EMF_A"
+		(shape output)
+		(at 139.7 124.46 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "5892d722-ad01-5159-90cd-4212e68eba6d")
+	)
+	(hierarchical_label "GL_A"
+		(shape input)
+		(at 31.75 116.84 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "5b27580d-fb6c-564b-bf46-b2fb790207f0")
+	)
+	(hierarchical_label "PH_B"
+		(shape bidirectional)
+		(at 252.73 96.52 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "6043c2ac-6543-57f4-91e8-c7d8919e5e82")
+	)
+	(hierarchical_label "PH_A"
+		(shape bidirectional)
+		(at 130.81 96.52 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "70bc61ae-40df-5197-b3ee-b9c619a192a8")
+	)
+	(hierarchical_label "BUS+"
+		(shape input)
+		(at 27.94 53.34 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "952efd12-ab47-5258-903c-a1b520122d23")
+	)
+	(hierarchical_label "GH_A"
+		(shape input)
+		(at 31.75 69.85 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "9d93c43c-ffd5-5a71-bc7d-1f512fc67964")
+	)
+	(hierarchical_label "GL_B"
+		(shape input)
+		(at 153.67 116.84 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "b711298e-e1d3-5c38-aa0e-b3bd11e9cde5")
+	)
+	(hierarchical_label "HALF_BUS"
+		(shape output)
+		(at 116.84 203.2 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "c8111212-2ff1-5236-aced-63d2e16f186d")
+	)
+	(hierarchical_label "GND"
+		(shape passive)
+		(at 27.94 153.67 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "c9ac4df8-0ab9-5964-9351-259b7769896a")
+	)
+	(hierarchical_label "GL_C"
+		(shape input)
+		(at 275.59 116.84 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "d605a5b6-06f2-5b7a-b056-a1e253e6e710")
+	)
+	(hierarchical_label "EMF_C"
+		(shape output)
+		(at 383.54 124.46 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "df3bdf64-dc2e-5fe0-9d1b-3499bf3881c5")
+	)
+	(hierarchical_label "PH_C"
+		(shape bidirectional)
+		(at 374.65 96.52 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "ea30630b-1620-539d-82bd-efbd0f915cfd")
+	)
+	(hierarchical_label "GH_B"
+		(shape input)
+		(at 153.67 69.85 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "f5062cbb-6f28-5309-ae6b-3622dda1ab5f")
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 106.68 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "021f1f13-6e21-522c-b4e2-0d25d7af9b3c")
+		(property "Reference" "R018"
+			(at 109.86 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12k"
+			(at 109.86 140.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 106.68 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0712KL"
+			(at 106.68 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-0712KL"
+			(at 106.68 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "173ccb07-9762-5134-9994-ed5798264dea")
+		)
+		(pin "2"
+			(uuid "6b069baa-4566-558e-9791-20e7f8ac18b9")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 76.2 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07858e70-d99f-5546-a238-a8b14ea64307")
+		(property "Reference" "R032"
+			(at 79.38 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12k"
+			(at 79.38 219.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 76.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 76.2 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0712KL"
+			(at 76.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-0712KL"
+			(at 76.2 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ea67053-6424-5b1a-9012-2e795d4a6e43")
+		)
+		(pin "2"
+			(uuid "f338d8db-07bc-5eee-97ee-c29656920c28")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:CSD18540Q5B")
+		(at 316.23 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19bf7945-cc69-5288-8e82-092d55f67436")
+		(property "Reference" "Q006"
+			(at 321.31 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CSD18540Q5B"
+			(at 321.31 117.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+			(at 316.23 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+			(at 316.23 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 316.23 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSD18540Q5B"
+			(at 316.23 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://au.mouser.com/ProductDetail/Texas-Instruments/CSD18540Q5B?qs=NRIcxvoDUteMaKTIEMaARQ%3D%3D"
+			(at 316.23 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "177529e9-d0e0-5042-a77b-480582d8d873")
+		)
+		(pin "2"
+			(uuid "34b30b9e-c568-5279-96ba-cbfa08a4a32c")
+		)
+		(pin "3"
+			(uuid "377c818d-c09e-5455-a866-55731303d6b4")
+		)
+		(pin "4"
+			(uuid "e7c59fe1-1c55-56e2-90fa-89bb2e260312")
+		)
+		(pin "5"
+			(uuid "830c978c-5dcf-52ee-b5ed-43cea0bfe435")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "Q006")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 350.52 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2b640de4-2a82-5ac3-b6de-a4b93a273233")
+		(property "Reference" "R030"
+			(at 353.69 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12k"
+			(at 353.69 140.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 350.52 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 350.52 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 350.52 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0712KL"
+			(at 350.52 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-0712KL"
+			(at 350.52 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f8a01001-d09c-59e2-b49c-1fcd5247a2f3")
+		)
+		(pin "2"
+			(uuid "8d9cd8a3-9717-5200-be5a-675cd80decc7")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 168.91 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "315a8718-d362-554d-a237-b5eb6dff77d0")
+		(property "Reference" "R021"
+			(at 168.91 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7R"
+			(at 168.91 115.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 168.91 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 168.91 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074R7L"
+			(at 168.91 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-074R7L"
+			(at 168.91 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a491aab4-3a0c-5ed5-a9dc-c3380a845117")
+		)
+		(pin "2"
+			(uuid "1ba18d59-8cb9-5971-9439-7851c66ebe28")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:C")
+		(at 372.11 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "36722c70-dc8c-5345-abe5-b0371768199f")
+		(property "Reference" "C027"
+			(at 375.29 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p 50V"
+			(at 375.29 140.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 372.11 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 372.11 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 372.11 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H221JA01D"
+			(at 372.11 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=GRM1885C1H221JA01D"
+			(at 372.11 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e0d7ac5d-33fb-5f27-986f-4a9e0e63ee32")
+		)
+		(pin "2"
+			(uuid "dc9df14f-a8d4-5c6c-ada3-6a0b14c9f3b2")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "C027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:CSD18540Q5B")
+		(at 194.31 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "37825891-1aa9-5fd1-a857-bf22ed1fbbcd")
+		(property "Reference" "Q004"
+			(at 199.39 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CSD18540Q5B"
+			(at 199.39 117.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+			(at 194.31 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+			(at 194.31 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 194.31 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSD18540Q5B"
+			(at 194.31 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://au.mouser.com/ProductDetail/Texas-Instruments/CSD18540Q5B?qs=NRIcxvoDUteMaKTIEMaARQ%3D%3D"
+			(at 194.31 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "926e3a13-4569-5a48-bd28-646b23c3c71d")
+		)
+		(pin "2"
+			(uuid "42ec76d8-1be0-5dfd-875d-c2998d264827")
+		)
+		(pin "3"
+			(uuid "4ebcd9f8-a82c-5111-a2a5-75b0ceae2e34")
+		)
+		(pin "4"
+			(uuid "da51e073-8fe6-5301-af43-a9fbdd53f2c5")
+		)
+		(pin "5"
+			(uuid "93763b31-93d8-52a5-8471-0ed4b05f1128")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "Q004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 300.99 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "39ac26e3-faf6-5d46-b97b-d357fe6782d9")
+		(property "Reference" "R026"
+			(at 304.17 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 304.17 85.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 300.99 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 300.99 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 300.99 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-07100KL"
+			(at 300.99 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0bb97c3b-9f56-53e0-bb2d-549c48f7e55f")
+		)
+		(pin "2"
+			(uuid "8b29f532-20fa-5390-b632-caee3dca33e7")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:C")
+		(at 250.19 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4782ce56-45a7-5812-8291-5c8617151fd1")
+		(property "Reference" "C026"
+			(at 253.37 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p 50V"
+			(at 253.37 140.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 250.19 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 250.19 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H221JA01D"
+			(at 250.19 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=GRM1885C1H221JA01D"
+			(at 250.19 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e3475438-25d8-5453-8d42-6c3167e30289")
+		)
+		(pin "2"
+			(uuid "ddcf6277-dcea-5e1a-8efd-557477e251b5")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "C026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:C")
+		(at 99.06 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66a0c33d-0db1-560b-a334-6c4c36033d5c")
+		(property "Reference" "C028"
+			(at 102.23 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p 50V"
+			(at 102.23 219.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 99.06 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H221JA01D"
+			(at 99.06 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=GRM1885C1H221JA01D"
+			(at 99.06 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1338acbd-e271-5943-867e-38eb881735ec")
+		)
+		(pin "2"
+			(uuid "efd6bb3e-f9a1-5118-ad75-380d3587735d")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "C028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 46.99 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67e55670-2fd6-5413-b50e-70fc6437fbd3")
+		(property "Reference" "R015"
+			(at 46.99 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7R"
+			(at 46.99 115.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 46.99 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 46.99 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074R7L"
+			(at 46.99 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-074R7L"
+			(at 46.99 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1fae42b-2f4a-5731-b6d7-23571c2633ca")
+		)
+		(pin "2"
+			(uuid "c87ca600-1994-5cf9-88ab-c02ecc6ef182")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 179.07 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "76d7c474-b48c-5db2-bdad-3bf9bc3a187a")
+		(property "Reference" "R022"
+			(at 182.25 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 182.25 132.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 179.07 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 179.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-07100KL"
+			(at 179.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "85751ff8-fd8f-5232-85c8-1bf39edd67f7")
+		)
+		(pin "2"
+			(uuid "56891696-9267-52c3-b793-fbbe09f0e714")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 228.6 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "788aaef2-6c4d-53bc-9575-d35858b736b0")
+		(property "Reference" "R023"
+			(at 231.78 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "180k"
+			(at 231.78 111.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 228.6 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07180KL"
+			(at 228.6 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-07180KL"
+			(at 228.6 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "588a87f0-8996-5a36-bc09-0ba14e4f5587")
+		)
+		(pin "2"
+			(uuid "2b83e6c4-f211-5961-8fcf-08ad34d402f9")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 168.91 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "797fe51e-9000-57c1-a372-733b6e9d8755")
+		(property "Reference" "R019"
+			(at 168.91 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7R"
+			(at 168.91 68.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 168.91 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 168.91 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074R7L"
+			(at 168.91 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-074R7L"
+			(at 168.91 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30690521-d496-5d04-888c-507629741d07")
+		)
+		(pin "2"
+			(uuid "89932839-8f15-54d4-9064-6e0398dedff3")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:CSD18540Q5B")
+		(at 72.39 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8043d5f8-aa77-5704-bb46-1ffc65c76b24")
+		(property "Reference" "Q001"
+			(at 77.47 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CSD18540Q5B"
+			(at 77.47 70.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+			(at 72.39 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+			(at 72.39 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 72.39 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSD18540Q5B"
+			(at 72.39 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://au.mouser.com/ProductDetail/Texas-Instruments/CSD18540Q5B?qs=NRIcxvoDUteMaKTIEMaARQ%3D%3D"
+			(at 72.39 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa4fc523-4a73-5f6c-8406-7efcb1697b5c")
+		)
+		(pin "2"
+			(uuid "d2a39430-d127-5ddf-ad59-c8219c620ec7")
+		)
+		(pin "3"
+			(uuid "569479e9-a776-528b-a0b8-6abcefb9794c")
+		)
+		(pin "4"
+			(uuid "98939666-b8d7-5b26-94ad-3a89253878ac")
+		)
+		(pin "5"
+			(uuid "7fece4d0-f585-51d9-bfac-72931f26ed18")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "Q001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 46.99 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "823ee57e-c497-5621-b459-23e4aab636a4")
+		(property "Reference" "R013"
+			(at 46.99 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7R"
+			(at 46.99 68.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 46.99 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 46.99 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074R7L"
+			(at 46.99 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-074R7L"
+			(at 46.99 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "938867e9-a20c-5a42-8cac-ccc477dacea8")
+		)
+		(pin "2"
+			(uuid "8d0d36f3-cdf0-5bc7-b357-632dcce70aa8")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 290.83 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8a698d07-93a4-5c50-a119-84e58adf6532")
+		(property "Reference" "R027"
+			(at 290.83 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7R"
+			(at 290.83 115.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 290.83 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 290.83 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 290.83 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074R7L"
+			(at 290.83 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-074R7L"
+			(at 290.83 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "139e825b-0b1c-5cb6-ab9c-07d230be6e48")
+		)
+		(pin "2"
+			(uuid "d40db404-4718-5482-9ba9-4f4e1dbe03f0")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 179.07 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94b0be59-0543-5148-aa02-3af06f280cde")
+		(property "Reference" "R020"
+			(at 182.25 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 182.25 85.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 179.07 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-07100KL"
+			(at 179.07 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e963671e-ba41-5536-83cb-b01d37fa8c82")
+		)
+		(pin "2"
+			(uuid "2977f554-fc03-5f92-b77f-de040666c0d1")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 290.83 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9efc25ba-76e0-5e8b-a213-dd844f532281")
+		(property "Reference" "R025"
+			(at 290.83 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7R"
+			(at 290.83 68.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 290.83 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 290.83 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 290.83 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-074R7L"
+			(at 290.83 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-074R7L"
+			(at 290.83 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f143cf0-f042-5f93-af34-6d99b6af298d")
+		)
+		(pin "2"
+			(uuid "f4ffd074-78dc-5bf2-8960-7c168de84678")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 228.6 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aeb31d04-85b7-5045-8723-5b0226105dc5")
+		(property "Reference" "R024"
+			(at 231.78 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12k"
+			(at 231.78 140.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 228.6 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0712KL"
+			(at 228.6 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-0712KL"
+			(at 228.6 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "04103330-fd5a-5e20-802d-c83c97ffd300")
+		)
+		(pin "2"
+			(uuid "02ec21a4-c6b0-5e5e-a77c-5d33e75d51b5")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 57.15 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b58efdde-bdb8-5540-890f-d365ea9300c3")
+		(property "Reference" "R014"
+			(at 60.33 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 60.33 85.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 57.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 57.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 57.15 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 57.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-07100KL"
+			(at 57.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "38210d6c-5471-50c1-94dc-1e0cf3cbd392")
+		)
+		(pin "2"
+			(uuid "6eb8845f-05df-5ad0-a4d9-582b8cd12d76")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 57.15 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cc8553e9-930f-5ad5-8264-55dc5e6ba9fa")
+		(property "Reference" "R016"
+			(at 60.33 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 60.33 132.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 57.15 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 57.15 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 57.15 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 57.15 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-07100KL"
+			(at 57.15 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ffff8359-afac-5dd9-96b0-e9393a324d8f")
+		)
+		(pin "2"
+			(uuid "284bfae1-10d0-5ef3-828e-da4cb1aea01f")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 350.52 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf940868-9340-52f6-859a-4b65c4b15939")
+		(property "Reference" "R029"
+			(at 353.69 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "180k"
+			(at 353.69 111.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 350.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 350.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 350.52 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07180KL"
+			(at 350.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-07180KL"
+			(at 350.52 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8fd861cd-4fb0-5b7f-88cb-6bf3732c4b4a")
+		)
+		(pin "2"
+			(uuid "e20ed1fb-d649-52be-8979-b23ceb75fdf2")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:CSD18540Q5B")
+		(at 316.23 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d13daad9-8f02-594a-926c-2a713ffb2e71")
+		(property "Reference" "Q005"
+			(at 321.31 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CSD18540Q5B"
+			(at 321.31 70.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+			(at 316.23 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+			(at 316.23 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 316.23 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSD18540Q5B"
+			(at 316.23 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://au.mouser.com/ProductDetail/Texas-Instruments/CSD18540Q5B?qs=NRIcxvoDUteMaKTIEMaARQ%3D%3D"
+			(at 316.23 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cff6d310-c68a-5c9e-9175-54e326d5a6ec")
+		)
+		(pin "2"
+			(uuid "b9cbc107-79ee-5f72-9e43-472d93b13a7b")
+		)
+		(pin "3"
+			(uuid "b119e14e-64bc-559c-9f09-b234a3b3284a")
+		)
+		(pin "4"
+			(uuid "8f9fef7e-ea0a-5ae5-83ac-1d3084ba034e")
+		)
+		(pin "5"
+			(uuid "d2ac8201-9fe7-5ff7-8214-d48bd0062181")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "Q005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:R")
+		(at 53.34 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3da2cab-b814-51d5-bf91-73608c6a1929")
+		(property "Reference" "R031"
+			(at 53.34 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "360k"
+			(at 53.34 201.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 53.34 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 53.34 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07360KL"
+			(at 53.34 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-07360KL"
+			(at 53.34 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0de8e00a-0efc-5c91-9378-d9d6a86c946a")
+		)
+		(pin "2"
+			(uuid "73725684-d359-527c-9718-932b38360485")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:CSD18540Q5B")
+		(at 194.31 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d7a82896-15c9-52c6-a652-93f10e5634e7")
+		(property "Reference" "Q003"
+			(at 199.39 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CSD18540Q5B"
+			(at 199.39 70.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+			(at 194.31 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+			(at 194.31 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 194.31 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSD18540Q5B"
+			(at 194.31 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://au.mouser.com/ProductDetail/Texas-Instruments/CSD18540Q5B?qs=NRIcxvoDUteMaKTIEMaARQ%3D%3D"
+			(at 194.31 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06551e0f-f777-51d1-895d-c623db37606d")
+		)
+		(pin "2"
+			(uuid "7e4ee542-5c82-5583-a577-c8000c3c14b5")
+		)
+		(pin "3"
+			(uuid "70e763d0-2366-5f2e-937a-d82062035973")
+		)
+		(pin "4"
+			(uuid "0aa0ffa6-d1ba-5fa2-9331-cfc965b7142e")
+		)
+		(pin "5"
+			(uuid "d6af7540-267e-523a-a885-9f98a7e9a29a")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "Q003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:C")
+		(at 128.27 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "daa84720-15de-57be-8b02-a9ac0933d7ab")
+		(property "Reference" "C025"
+			(at 131.44 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p 50V"
+			(at 131.44 140.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 128.27 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 128.27 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 128.27 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H221JA01D"
+			(at 128.27 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=GRM1885C1H221JA01D"
+			(at 128.27 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8368a790-18f6-59e7-86f9-b24fa3e2ea38")
+		)
+		(pin "2"
+			(uuid "59318ceb-0650-5e49-ae99-76f5da032b2b")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "C025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 300.99 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e33e797e-cddf-51b2-8f67-6600f262f5ef")
+		(property "Reference" "R028"
+			(at 304.17 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 304.17 132.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 300.99 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 300.99 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 300.99 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0603FR-07100KL"
+			(at 300.99 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba20b1ea-6e13-5dc2-b239-abdc1057be2f")
+		)
+		(pin "2"
+			(uuid "bb44f5ec-c160-52b9-aabe-f5766a1a4bc4")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:CSD18540Q5B")
+		(at 72.39 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e6327c88-4602-51c8-a1c1-04bc5963ca09")
+		(property "Reference" "Q002"
+			(at 77.47 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CSD18540Q5B"
+			(at 77.47 117.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 72.39 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSD18540Q5B"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://au.mouser.com/ProductDetail/Texas-Instruments/CSD18540Q5B?qs=NRIcxvoDUteMaKTIEMaARQ%3D%3D"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d5949ae-9693-5713-a481-362b0ce21f38")
+		)
+		(pin "2"
+			(uuid "9ba5cb7e-1052-566b-8652-8b086a508164")
+		)
+		(pin "3"
+			(uuid "c30bf42e-ea7e-56be-936c-97abb860cdd7")
+		)
+		(pin "4"
+			(uuid "843501b8-f009-5914-8fcf-827df9accf46")
+		)
+		(pin "5"
+			(uuid "b12d76f8-2a97-5c7e-8fa4-f3b34f090b90")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "Q002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:RV")
+		(at 106.68 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fae69202-9356-5d81-9211-1f878457769c")
+		(property "Reference" "R017"
+			(at 109.86 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "180k"
+			(at 109.86 111.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 106.68 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07180KL"
+			(at 106.68 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/c/?q=RC0805FR-07180KL"
+			(at 106.68 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d344f1fc-3ef7-51fa-8f95-3b034a4b4fba")
+		)
+		(pin "2"
+			(uuid "c4248ecc-63d4-52dd-a955-88eeb42ad395")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c/deaf2db5-86bb-58d0-98d4-02ed32aba801"
+					(reference "R017")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

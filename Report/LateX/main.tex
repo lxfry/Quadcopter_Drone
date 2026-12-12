@@ -1,0 +1,888 @@
+
+
+\documentclass[a4paper,11pt]{report}
+\usepackage[
+    a4paper,
+    top=3cm,
+    bottom=3cm,
+    left=3cm,
+    right=3cm
+]{geometry}
+
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{indentfirst}                            %add indentation to the first paragraph of each section
+\usepackage[indent=1.5em, skip=1em]{parskip}        %add vertical space between paragraphs
+\usepackage{xcolor}                                 %xcolor, soul and yellow are used to highlight text in yellow
+\usepackage{soul}
+\sethlcolor{yellow}
+\usepackage{hyperref}                               %allows to create hyperlinks in the document
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+
+
+\begin{document}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%TITLE PAGE%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+
+    {\Huge\bfseries UAV Development Report\par}
+    \vspace{1.5cm}
+    {\Large Lucas Frery\par}
+    \vspace{0.5cm}
+    {\large \today\par}
+
+    \vspace*{\fill}
+\end{titlepage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\tableofcontents
+\newpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%INTRODUCTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{Introduction}                         %the * prevents numbering
+\addcontentsline{toc}{chapter}{Introduction}    %add to table of contents
+
+This document describes the complete development cycle of a UAV that I challenged myself to build alone. 
+The goal is clear : design and build a UAV that can fly before christmas 2026 - and we are the 5th of november 2026.
+So I only have 50 days !!! 
+
+The idea is to make a first protype with off the shelf components - Fly controller, PDB, ESC, Motors, Propellers, Frame, Battery - 
+but small particularity: The drone will be controlled via an XBOX controller using ESP-NOW wireless communication. Why? Because its 
+fun! But also because I do not want to just build an FPV drone, I want to learn wireless communication and how the famous ESP32 works.
+We can also say that I do not have enough money right now to buy a RF controller. 
+
+{\Large\hl{The rest of the introduction need to be written according to what has been done}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%COMPONENT SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Component Selection}
+
+The first thing I have selected is the size of the drone. I want it to look like a racing drone, so I will go for a 5-inch drone.
+After having made some research on the weight of these kind of drones, i roughly estimate the weight of the drone to be around 500g.
+These first estimation give us a frist idea of the thrust force that I need: For a 500g quadrotor and considering a thrust to weight 
+ratio of 3, I will need thrust of:
+
+\begin{equation}
+    F_{\text{thrust}} = \frac{3 \times 500}{4} 
+    = 375\, \text{gf}
+\end{equation}
+
+So I need a combo motor+propeller that can provide at least 375gf of thrust. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%MOTOR SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Motor Selection}
+
+2205-2207 motors are the most common motors for 5-inch drones. After some research, I have selected the following motor:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/GEPRC_SPEEDX2_2207E_1960KV.png}
+    \caption{\href{https://geprc.com/product/geprc-speedx2-2207e-motor/}{\textcolor{blue}{\underline{GEPRC SPEEDX2 2207E 1960KV Motor}}}}
+    \label{fig:motor}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{SPEEDX2 2207E motor specifications.}
+    \label{tab:motor-specifications}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1}
+    \begin{tabular}{|l|p{0.55\textwidth}|}
+        \hline
+        \textbf{Specification} & \textbf{Value} \\
+        \hline
+        Model & SPEEDX2 2207E Motor \\
+        \hline
+        KV rating & 1960 \\
+        \hline
+        Maximum power & 1104.7 W \\
+        \hline
+        Peak current & 44.57 A \\
+        \hline
+        Interphase resistance & $69.85\,\mathrm{m}\Omega$ \\
+        \hline
+        Propeller & 4--5 inch, 3 blades \\
+        \hline
+        Magnet & N52H \\
+        \hline
+        Bearing & NMB/NSK \\
+        \hline
+        Stator configuration & 12N14P \\
+        \hline
+        Dimensions & $28 \times 19.6$ mm \\
+        \hline
+        Shaft diameter & 5 mm \\
+        \hline
+        Shaft length & 13.5 mm \\
+        \hline
+        Mounting hole spacing & $16 \times 16$ mm \\
+        \hline
+        Wire specification & 20 AWG, 150 mm \\
+        \hline
+        Compatible ESC & 50 A / 6S \\
+        \hline
+        Input voltage & 6S \\
+        \hline
+        Winding & Single-strand copper winding \\
+        \hline
+        Color & Black \\
+        \hline
+        Weight & 34.5 g (including wire) \\
+        \hline
+        Compatible models & 4--5 inch racing FPV quadcopters \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/GEPRC_SPEEDX2_2207E_1960KV_Thrust.png}
+    \caption{SPEEDX2 2207E Thrust}
+    \label{fig:motor_specifications}
+\end{figure}
+
+\newpage
+
+So the selected motor can provide a thrust of ~1400gf, which is almost 4 times the thrust force that we set to have a 3:1 thrust to 
+weight ratio. This is a good thing, because it means that the drone will be able to carry additional payloads, such as a camera or 
+other sensors, and still be able to fly.
+
+But to have this thrust force we need to select a 5-inch 3 blades propeller, a 6S battery and an ESC that can drive at least 50A. 
+
+The maximum speed of the unloaded motor at nominal voltage can be calculated as follow:
+\begin{equation}
+    N_0 = KV \times V = 1960 \times 22.2 = 43,512\,\text{RPM}
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%PROPELLER SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Propeller Selection}
+
+From the motor specifications, I need a 5 inch 3 blades propeller. I found the following one on GEPRC that matches my needs for low cost.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/GEMFAN_Vannystyle_5136-3_Propellers.png}
+    \caption{\href{https://geprc.com/product/gemfan-vannystyle-5136-3-propellers/}{\textcolor{blue}{\underline{GEMFAN Vannystyle 5136-3 Propellers}}}}
+    \label{fig:propeller}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Specifications of the selected propeller.}
+    \label{tab:propeller-specifications}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|l|p{0.55\textwidth}|}
+        \hline
+        \textbf{Specification} & \textbf{Value} \\
+        \hline
+        Diameter & 5.15 inches \\
+        \hline
+        Weight & 4.3 g \\
+        \hline
+        Material & PC (polycarbonate) \\
+        \hline
+        Pitch & 3.6 inches \\
+        \hline
+        Mount & M5 \\
+        \hline
+        Compatible motor & 2207 and above \\
+        \hline
+        Recommended quadcopter weight & 450--600 g \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%ESC SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ESC Selection}
+
+From the motor specifications, I need an ESC that can drive at least 50A and that support 6S battery. I found the following one on GEPRC 
+that matches my needs for low cost. Its 4in1 architecture simplified wiring, reduce weight and allows a more cxompact avionics stack. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/GEPRC_TAKER_H60_BLS_60A_4IN1_ESC.png}
+    \caption{\href{https://geprc.com/product/geprc-taker-h60_bls-60a-4in1-esc/}{\textcolor{blue}{\underline{GEPRC TAKER H60 BLS 60A 4IN1 ESC}}}}
+    \label{fig:ESC}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Specifications of the selected ESC.}
+    \label{tab:esc-specifications}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|l|p{0.55\textwidth}|}
+        \hline
+        \textbf{Specification} & \textbf{Value} \\
+        \hline
+        Input voltage & 3--6S LiPo \\
+        \hline
+        Current measurement & Supported \\
+        \hline
+        Continuous current & 60 A \\
+        \hline
+        Burst current & 65 A for 5 seconds \\
+        \hline
+        Supported protocols & DShot 150/300/600 \\
+        \hline
+        Dimensions & $42 \times 45.7$ mm \\
+        \hline
+        Mounting hole spacing & $30.5 \times 30.5$ mm \\
+        \hline
+        Mounting hole diameter &
+        4 mm; reduced to 3 mm with silicone
+        shock-absorbing rings \\
+        \hline
+        Weight & 14.9 g \\
+        \hline
+        Firmware target & \texttt{B\_X\_30} \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+
+From the motor specifications, the maximum peak current is 44.57A, with this ESC we have 34.6\% of safety margin. This ESC
+is controlled through \href{https://betaflight.com/docs/development/API/Dshot?utm_source=chatgpt.com}{\textcolor{blue}{\underline{Dshot}}} protocol by the FC. 
+
+Becarefull: The wiring inductance can produce a voltage spike that can damage the ESC. To avoid this, I will add 
+a 100uF low ESR capacitor in parallel with the battery.
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BATTERY SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Battery Selection}
+
+From the motor and ESC specification, I need a 6S LiPo battery that can provide at least $50 \times 4 = 200$. To provide this amount of current
+found the following battery. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/GEPRC_Storm2.0_6S_1400mAh_150C_LiPo.png}
+    \caption{\href{https://geprc.com/product/geprc-storm2.0-6s-1400mah-150c-lipo/}{\textcolor{blue}{\underline{GEPRC Storm2.0 6S 1400mAh 150C LiPo}}}}
+    \label{fig:battery}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Specifications of the selected battery.}
+    \label{tab:battery-specifications}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Specification} & \textbf{Value} \\
+        \hline
+        Product name & Storm2.0 6S 1400mAh 150C LiPo Battery \\
+        \hline
+        Capacity & 1400 mAh \\
+        \hline
+        Configuration & 6S1P \\
+        \hline
+        Nominal voltage & 22.2 V \\
+        \hline
+        Battery type & LiPo \\
+        \hline
+        Energy & 31.08 Wh \\
+        \hline
+        Dimensions & $78 \times 38 \times 40$ mm \\
+        \hline
+        Weight & 224 g \\
+        \hline
+        Maximum discharge rate & 150C \\
+        \hline
+        Balance connector & XH2.54 7-pin \\
+        \hline
+        Discharge connector & XT60 (female) \\
+        \hline
+        Recommended charge rate & 1C \\
+        \hline
+        Maximum charge rate & 3C \\
+        \hline
+        Applications & RC toys, boats, quadcopters \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+
+This battery can provide a maximum current of $1.4 \times 150 = 210$ A, which give us a safety margin of
+\begin{equation}
+    Margin_{battery} = \frac{210 - 44.57 \times 4}{44.57 \times 4} \times 100\% = 17\%
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Flight Controller Selection%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Flight Controller Selection}
+
+For the flight controller, I was looking for STM32 MCU because I have already worked with it and I know how to program it. 
+The goal is to be able to program it myself later. I was also looking for an integrated IMU, a connector for an RF receiver 
+-even though I will connect an ESP32 to it for the first prototype- and a connectior toward a potential camera that I might add later. 
+
+After some research I found the following one. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/GEP-F405-HD_V3_Flight_Controller.png}
+    \caption{\href{https://geprc.com/product/gep-f405-hd-v3-flight-controller/}{\textcolor{blue}{\underline{GEP-F405-HD V3 Flight Controller}}}}
+    \label{fig:flight_controller}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Specifications of the selected flight controller.}
+    \label{tab:flight-controller-specifications}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Specification} & \textbf{Value} \\
+        \hline
+        MCU & STM32F405 \\
+        \hline
+        IMU & ICM42688-P (SPI) \\
+        \hline
+        Air unit connection & Direct connection to DJI Air Unit \\
+        \hline
+        Black box & 16M onboard \\
+        \hline
+        Barometer & Supported \\
+        \hline
+        Motor outputs & M1--M6 \\
+        \hline
+        USB interface & Type-C \\
+        \hline
+        OSD & Betaflight OSD with AT7456E chip \\
+        \hline
+        BEC outputs & 5 V at 3 A and 12 V at 2.5 A (dual BEC) \\
+        \hline
+        Firmware target & \texttt{GEPRCF405} \\
+        \hline
+        Mounting hole spacing & $30.5 \times 30.5$ mm \\
+        \hline
+        Mounting hole diameter &
+        4 mm; reduced to 3 mm with silicone
+        shock-absorbing rings \\
+        \hline
+        Input voltage & 3--6S LiPo \\
+        \hline
+        UARTs & 6 \\
+        \hline
+        Power filter & Integrated LC filter \\
+        \hline
+        Weight & 7.3 g \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Controller Selection%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Controller Selection}
+
+In order to not spend hundreds of euros on a RF controller, I will use an XBOX controller that I already own. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/Xbox_Controller.png}
+    \caption{XBOX Controller}
+    \label{fig:xbox_controller}
+\end{figure}
+
+
+The goal is to connect it to an ESP32 that will send the control commands to the flight controller via ESP-NOW wireless communication.
+I will use two \textbf{ESP32-S3-DevKitC-1-N32R16V}, one will be connected to the XBOX controller and the other one will be connected
+to the flight controller.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/ESP32-S3-DevKitC-1-N32R16V.png}
+    \caption{\href{https://www.mouser.fr/en/ProductDetail/Espressif-Systems/ESP32-S3-DevKitC-1-N32R16V?qs=sqEgtWRSLJ3pTWIVKUeIew\%3D\%3D}{\textcolor{blue}{\underline{ESP32-S3-DevKitC-1-N32R16V}}}}
+    \label{fig:esp32}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%FRAME SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Frame Selection}
+
+At first I was planning to design and 3D print my own frame, but after some research I found that it would be more efficient 
+to buy a ready made frame. It will save me time and money, and I will be able to focus on the electronics and software part of the project.
+I found a cheap 5-inch carbon fiber frame that matches my needs.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/5-inch_Mark4_carbon_fiber_frame_FPV.png}
+    \caption{\href{https://www.amazon.fr/carbone-Empattement-longue-port\%C3\%A9e-Quadcopter/dp/B0D1VGHNQK/ref=sr_1_10?__mk_fr_FR=\%C3\%85M\%C3\%85\%C5\%BD\%C3\%95\%C3\%91&crid=DGUOAMBMRCV0&dib=eyJ2IjoiMSJ9.7GX1gxjyupsvG4UrCU9a4-b1n_Me-IRcKmEgefgZZehgt6feHJshCQ4veQ-LC_LoMOwYQe_1vM7m6zzgf9Np8jc4psBAfhV66OYk7ys6yYHHzXt2U_W0EighZrbutW0E2E0d_Qdo_Jlb87GsvN8irLJMzPDmYaRJsNPV_o4hgGnIhQL15XFjxYimw2aQmR1Orjzm_M2R-_hgNHIaZVqgn1ZsbV2lO7Ei50VnU_s1OAdu96Dd84ZxJJugpjGBaU7gCaSnIvwyshYV4P6pK_nwMTM4fnkCqSenWpwuWr3kwFU.kfl62PuFWYU7Y18YtpMAi6nvznoEsSnvRmb6gnJeaA8&dib_tag=se&keywords=drone\%2Bframe&qid=1792932414&sprefix=drone\%2Bframe\%2Caps\%2C110&sr=8-10&th=1}{\textcolor{blue}{\underline{5-inch Mark4 carbon fiber frame FPV}}}}
+    \label{fig:frame}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Specifications of the Mark4 carbon fibre frame.}
+    \label{tab:frame-specifications}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1}
+    \begin{tabular}{|p{0.35\textwidth}|p{0.55\textwidth}|}
+        \hline
+        \textbf{Specification} & \textbf{Value} \\
+        \hline
+        Model & Mark4 \\
+        \hline
+        Material & Carbon fibre \\
+        \hline
+        Propeller size & 5 inches (12.7 cm) \\
+        \hline
+        Weight & 128 g, including protection kit \\
+        \hline
+        Wheelbase & 225 mm \\
+        \hline
+        Frame dimensions & $145 \times 172$ mm \\
+        \hline
+        Arm plate thickness & 5 mm \\
+        \hline
+        Top plate thickness & 2.5 mm \\
+        \hline
+        Bottom plate thickness & 2.5 mm \\
+        \hline
+        Side plate thickness & 2.5 mm \\
+        \hline
+        Camera mounting width & 19 mm \\
+        \hline
+        Motor mounting hole spacing & $16 \times 19$ mm \\
+        \hline
+        Recommended flight controllers & RF / Kiss / F3 / F4 / F7 \\
+        \hline
+        Recommended motors & 2205 / 2206 / 2207 / 2305 / 2306 \\
+        \hline
+        Recommended ESC rating & 30--60 A \\
+        \hline
+        Recommended battery options &
+        4S 1500 mAh or 6S 1150 mAh \\
+        \hline
+        Edge finish & Chamfered and polished corners \\
+        \hline
+        Package contents & One Mark4 carbon fibre frame kit \\
+        \hline
+        Assembly & Supplied as separate parts;
+        assembly required \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%DRONE SCHEMATICS%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Drone Schematics}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/High_level_electrical_architecture.png}
+    \caption{High level electrical architecture of the drone.}
+    \label{fig:high_level_electrical_architecture}
+\end{figure}
+
+{\Large\hl{The exact schematics of the drone will be drawn later, but the high level architecture is shown in figure}}
+\ref{fig:high_level_electrical_architecture}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%ESP-NOW COMMUNICATION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{ESP-NOW Communication}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%CONTROLLER CHECK%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Controller Check}
+
+Before doing anything I need to check if my XBOX controller is working properly. For that I will use 
+\href{https://deformed.gg/}{\textcolor{blue}{\underline{DEFORMED.GG}}}, a free online tool that allows to check the status 
+of the controller. I will connect the controller to my computer via USB and check if all the buttons and sticks are working properly.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{images/XBOX_Controller_Tester.png}
+    \caption{\href{https://deformed.gg/xbox-controller-tester/}{\textcolor{blue}{\underline{XBOX Controller Tester}}}}
+    \label{fig:XBOX_controller_tester}
+\end{figure}
+
+All the buttons and sticks are working properly, so I can move on to the next step. The result are presented below and are
+also available in JSON format inside the \\ $Xbox\_controller\_test$ folder. 
+
+\begin{center}
+\begin{tabular}{@{}l p{0.85\linewidth}@{}}
+    \textbf{Status} & \textbf{Test result} \\
+    \hline
+    OK & Buttons: All 17 buttons were received. \\
+
+    OK & LT: Full travel, 0 to 1.00. \\
+
+    OK & RT: Full travel, 0 to 1.00. \\
+
+    INFO. & Left stick at rest: Rests off centre toward the upper right,
+    steadily. Offset 3.1\%, wander $\pm 0$\%, largest 3.1\%.
+    Hidden by a 5\% deadzone, visible in games using less than 5\%.
+    Suggested deadzone: 6\%. \\
+
+    INFO. & Right stick at rest: Stays at centre. Offset 1.2\%,
+    wander $\pm 0$\%, largest 1.2\%.
+    Well within any game's deadzone. \\
+
+    OK & Left stick range: Reaches 1.009 to 1.146
+    across 36 directions. \\
+
+    OK & Right stick range: Reaches 1.014 to 1.216
+    across 36 directions. \\
+
+    OK & Button mapping: Every button matched its position. \\
+
+    OK & Vibration: Sent, and you felt it. \\
+\end{tabular}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%DATA RECOVERY%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Data Recovery}
+
+The idea here is to see the data send by the XBOX controller to the PC. 
+The first thing I will do is to recover the data directly from the Windows interprets
+and stream it as a text on PuTTY.
+
+
+
+
+\subsection{Windows Controller Driver}
+I have created a script (\verb|.\Xbox_controller_test\Data_recovery\Xbox-PuTTY.ps1|) that 
+retrieves the controller state that Windows has already interpreted. It calls XInputGetState 
+and prints the values Windows returns. The script’s own work is deciding when to print a 
+line, adding a timestamp, and formatting the values for PuTTY.
+
+The workflow is: \textbf{Xbox controller → USB input reports → Windows controller driver 
+→ XInput controller state → PowerShell script → local TCP → PuTTY}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/Data_Recovery_Windows_Driver.png}
+    \caption{Data Recovered from the Windows Driver}
+    \label{fig:data_recovery_windows_driver}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Xbox controller buttons and their bitmasks.}
+    \label{tab:xinput-buttons}
+
+    \begingroup
+    \renewcommand{\arraystretch}{1}
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Device button} & \textbf{Bitmask} \\
+        \hline
+        \verb|XINPUT_GAMEPAD_DPAD_UP|        & \texttt{0x0001} \\ \hline
+        \verb|XINPUT_GAMEPAD_DPAD_DOWN|      & \texttt{0x0002} \\ \hline
+        \verb|XINPUT_GAMEPAD_DPAD_LEFT|      & \texttt{0x0004} \\ \hline
+        \verb|XINPUT_GAMEPAD_DPAD_RIGHT|     & \texttt{0x0008} \\ \hline
+        \verb|XINPUT_GAMEPAD_START|          & \texttt{0x0010} \\ \hline
+        \verb|XINPUT_GAMEPAD_BACK|           & \texttt{0x0020} \\ \hline
+        \verb|XINPUT_GAMEPAD_LEFT_THUMB|     & \texttt{0x0040} \\ \hline
+        \verb|XINPUT_GAMEPAD_RIGHT_THUMB|    & \texttt{0x0080} \\ \hline
+        \verb|XINPUT_GAMEPAD_LEFT_SHOULDER|  & \texttt{0x0100} \\ \hline
+        \verb|XINPUT_GAMEPAD_RIGHT_SHOULDER| & \texttt{0x0200} \\ \hline
+        \verb|XINPUT_GAMEPAD_A|              & \texttt{0x1000} \\ \hline
+        \verb|XINPUT_GAMEPAD_B|              & \texttt{0x2000} \\ \hline
+        \verb|XINPUT_GAMEPAD_X|              & \texttt{0x4000} \\ \hline
+        \verb|XINPUT_GAMEPAD_Y|              & \texttt{0x8000} \\ \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+
+\begin{itemize}
+    \item LT and RT are the left and right triggers, from 0 to 255.
+    \item LX, LY, RX, and RY are the horizontal and vertical axes
+          of the left and right sticks, from $-32768$ to $32767$.
+\end{itemize}
+
+
+
+
+\subsection{Wireskark USB analysis}
+\label{sec:wireshark-usb-analysis}
+
+Here the goal is the see the exact frame runing on the USB comunication and decode it to identify
+which bytes contain the data I need. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/Data_Recovery_Wireshark.png}
+    \caption{USB Data Annalysed through Wireshark}
+    \label{fig:data_recovery_wireshark}
+\end{figure}
+
+\begin{center}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{c|c|c|c|c|c|c|c}
+    \texttt{20 00 E0 2C} &
+    \texttt{00 00} &
+    \texttt{00 00} &
+    \texttt{00 00} &
+    \texttt{87 00} &
+    \texttt{73 02} &
+    \texttt{4C 00} &
+    \texttt{E5 01} \\[4pt]
+    header & buttons & LT & RT & LX & LY & RX & RY
+  \end{tabular}
+\end{center}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Byte index (from 0)} &
+        \textbf{Bytes} &
+        \textbf{Meaning in this report} \\
+        \midrule
+
+        0 & \texttt{20} &
+        Gamepad input report. \\
+
+        1 & \texttt{00} &
+        Flags for this single-packet report. \\
+
+        2 & \texttt{E0} &
+        Sequence ID. Nearby reports go
+        \texttt{DF}, \texttt{E0}, \texttt{E1}, \texttt{E2}. \\
+
+        3 & \texttt{2C} &
+        Payload length. \texttt{0x2C} is 44 bytes,
+        following the four-byte header. \\
+
+        4--5 & \texttt{00 00} &
+        Button mask. No buttons in this mask were pressed. \\
+
+        6--7 & \texttt{00 00} &
+        Left trigger = 0. \\
+
+        8--9 & \texttt{00 00} &
+        Right trigger = 0. \\
+
+        10--11 & \texttt{87 00} &
+        Left stick X = 135. \\
+
+        12--13 & \texttt{73 02} &
+        Left stick Y = 627. \\
+
+        14--15 & \texttt{4C 00} &
+        Right stick X = 76. \\
+
+        16--17 & \texttt{E5 01} &
+        Right stick Y = 485. \\
+
+        18--47 & Remaining 30 bytes &
+        Additional data beyond the standard button,
+        trigger, and stick fields. \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \caption{Byte-by-byte interpretation of the captured gamepad report.}
+    \label{tab:gamepad-report}
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%DATA PUSHED TO ESP32%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Data Pushed to ESP32}
+
+I have written a powershell script that captures the wired Xbox controller's raw USB input reports on the
+laptop (the same way as in section ~\ref{sec:wireshark-usb-analysis} \nameref{sec:wireshark-usb-analysis}), 
+displays them in PuTTY, and forwards the USB frame starting with 20 00 through COM4. COM4 is connected to the 
+USB port of the ESP32.
+
+I have written an ESP32 firmware that decodes the USB frame send by the PC through COM4 process the data according to 
+table~\ref{tab:gamepad-report}, and send the result to PuTTY on COM3 through UART.
+
+Why not directly connecting the XBOX controller? Because I do not want to manage the GIP protocol and
+startup for now, moreover I want to have a clear contol and view on the USB frame send to the ESP32.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/Results_XBOX_toPC_toESP32.png}
+    \caption{Results XBOX-PC-ESP32}
+    \label{fig:results-xbox-topc-toesp32}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/XBOX_toPC_toESP32.png}
+    \caption{XBOX-PC-ESP32 configuration}
+    \label{fig:xbox-topc-toesp32}
+\end{figure}
+
+Everything work properly, the data are displayed in real time on PuTTY. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%XBOX CONTROLLER ESP32 CONNECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{XBOX Controller-ESP32 Connection}
+
+The objective of this bench test was to verify that the ESP32-S3 could receive and decode input 
+reports from a wired Xbox controller. The controller was connected to the board’s native USB port, 
+and the board’s USB-to-UART bridge carried the decoded output to PuTTY on the PC at 115200 baud. 
+Figure 3.6 shows the test setup.
+
+The firmware uses two application tasks under FreeRTOS. The USB host task initializes the USB host 
+stack and processes bus events such as device enumeration. The USB client task identifies the controller, 
+sends its startup commands, and receives input reports. It checks each report’s length and header before 
+decoding the buttons, triggers, and joystick axes and printing their values to the serial console. 
+Figure 3.7 shows this processing loop.
+
+In the capture shown in Figure 3.8, the left-trigger value reached 1023 and returned to 0 after release. 
+The decoded button field also changed from A,B,RB to none. This capture demonstrates that the ESP32-S3 
+decoded and displayed those input changes. Repeatability during slow trigger releases and recovery after 
+unplugging and reconnecting the controller still require verification.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/XBOX_toESP32.png}
+    \caption{XBOX to ESP32 Connection}
+    \label{fig:xbox_toesp32}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/XBOX_toESP32_Firmware_diag.png}
+    \caption{XBOX to ESP32 firmware diagram}
+    \label{fig:xbox_toesp32_firmware_diag}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/XBOX_toESP32_Results.png}
+    \caption{XBOX to ESP32 Results}
+    \label{fig:xbox_toesp32_results}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%ESP-NOW BENCH TEST%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section{ESP-NOW Protocol}
+\label{sec:esp-now-bench-test}
+
+After checking the direct connection between the XBOX controller and the ESP32-S3, I tested
+the ESO-NOW wireless communication between two ESP32-S3 boards. The objective was to send the 
+controller inputs wirelessly and display the received values on the PC before connecting the 
+receiver to the flight controller.
+
+Both of the board are supplied by a portable battery pack made of 1.5V alcaline cells, 3S1P and 3S2P.
+The receiver ESP32 board generate a 3.3V PWM signal with 50\% of duty cycle on GPIO47 to activate the buzzer.
+This signal activates only when A is pressed.
+The received data are pushed to UART0 and wired to a FTDI232 UART-to-USB bridge that send the data directly on PuTTY.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ESP_NOW_Transmitter_XBOX_Controller.jpeg}
+        \caption{ESP-NOW transmitter connected to the XBOX controller.}
+        \label{fig:esp-now-transmitter}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/ESP_NOW_Receiver_Bench_Setup.jpeg}
+        \caption{ESP-NOW receiver and serial monitoring setup.}
+        \label{fig:esp-now-receiver}
+    \end{minipage}
+\end{figure}
+
+
+In this test, the transmitter decodes the USB input reports into button states, trigger values,
+and joystick coordinates, then sends these data through ESP-NOW. The receiver displays the
+recovered values in PuTTY.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/ESP_NOW_Received_Controller_Reports.jpeg}
+    \caption{Received controller reports during repeated A-button presses and releases.}
+    \label{fig:esp-now-received-reports}
+\end{figure}
+
+This bench test validates the basic transmission of controller data between the two boards:
+the button changes are recovered and displayed on the receiver side. It completes the first
+functional check of the XBOX--ESP32-S3--ESP-NOW--ESP32-S3 chain. Range, latency, packet loss,
+and the behaviour after a link interruption still need dedicated tests before flight use.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\end{document}

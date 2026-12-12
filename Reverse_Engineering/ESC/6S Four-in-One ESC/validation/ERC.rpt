@@ -1,0 +1,30 @@
+ERC report (2026-12-05T22:14:11, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /Battery input, rails and current sense/
+
+***** Sheet /Motor 1 controller and gate driver/
+
+***** Sheet /Motor 1 inverter and phase feedback/
+
+***** Sheet /Motor 2 controller and gate driver/
+
+***** Sheet /Motor 2 inverter and phase feedback/
+
+***** Sheet /Motor 3 controller and gate driver/
+
+***** Sheet /Motor 3 inverter and phase feedback/
+
+***** Sheet /Motor 4 controller and gate driver/
+
+***** Sheet /Motor 4 inverter and phase feedback/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

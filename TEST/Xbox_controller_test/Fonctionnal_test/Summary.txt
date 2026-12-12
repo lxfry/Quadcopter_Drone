@@ -1,0 +1,22 @@
+Controller test — deformed.gg — 11/6/2026, 7:46:06 PM
+Browser: Chrome 157 on Windows · timer 0.1 ms
+17 of 17 buttons received. Controller reports: Xbox 360 Controller (XInput STANDARD GAMEPAD)
+
+[ok] Buttons: All 17 buttons were received.
+[ok] LT: Full travel, 0 to 1.00.
+[ok] RT: Full travel, 0 to 1.00.
+[i] Left stick at rest: Rests off centre toward the upper right, steadily. Offset 3.1%, wander ±0%, largest 3.1%. Hidden by a 5% deadzone, visible in games using less than 5%. Suggested deadzone: 6%.
+[i] Right stick at rest: Stays at centre. Offset 1.2%, wander ±0%, largest 1.2%. Well within any game's deadzone.
+[ok] Left stick range: Reaches 1.009 to 1.146 across 36 directions.
+[ok] Right stick range: Reaches 1.014 to 1.216 across 36 directions.
+[ok] Button mapping: Every button matched its position.
+[ok] Vibration: Sent, and you felt it.
+
+What a browser cannot test:
+- Browsers only see controllers after a button press, and only what the system reports: some drivers and apps (Steam Input, DS4Windows) apply their own deadzone first, which can hide small drift.
+- Gyro, touchpad position, light bar and battery are not available to web pages through the standard controller interface.
+- The Home / Guide / PS and Share / Capture buttons are often taken by the system.
+- Browsers cannot measure controller latency or polling rate.
+- Vibration can only be sent; only you can confirm you felt it.
+
+Results describe what this browser received, not a hardware measurement. Nothing was uploaded.

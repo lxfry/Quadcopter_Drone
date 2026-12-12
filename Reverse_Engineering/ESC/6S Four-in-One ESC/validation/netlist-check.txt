@@ -1,0 +1,23 @@
+Rev A extracted KiCad XML connectivity check
+Current baseline after the J003 eight-pin update: 246 BOM references, 163 connected nets and 15 explicitly open terminals. A fresh export matched all 178 saved named nets and their endpoints. ERC reproduced zero violations with the saved project settings.
+
+Earlier checks before the J003 eight-pin update
+246 BOM references, 163 connected nets, 14 explicitly open terminals
+PASS: battery/shunt, buck, LDO, amplifier and FC port nodes
+PASS: four controllers, four gate drivers, 24 MOSFETs, 12 phase pads
+PASS: MCU-to-driver PWM and fault/enable map, phase and BEMF isolation, bridge drain/source assignments
+PASS: each exported numbered terminal exists on its assigned footprint, and BOM references match
+Open terminals: PGOOD, LDO NC, four gate-driver NC pins and eight spare MCU pins.
+This checks net topology and footprint pad numbers. It does not certify geometric land patterns, transient margin or operation.
+
+Power-sheet redraw: before/after KiCad XML comparison confirmed identical endpoint membership for all 177 named nets, including open terminals. Values, footprints and sourcing fields match for all 246 components.
+
+Battery and current-sense redraw: before/after KiCad XML comparison confirmed identical endpoint membership for all 177 named nets, including open terminals. Values, footprints and sourcing fields match for all 246 components.
+
+Motor sheet redraw: reviewed all eight rendered pages and compared the before/after KiCad XML. All 177 named nets, including open terminals, have identical endpoint membership. Values, footprints and sourcing fields match for all 246 components.
+
+Wired root sheet: placed the battery pads, FC header and twelve phase pads on page 1. Verified the four C2 headers remain on their respective controller sheets. The before/after XML comparison confirmed identical endpoint groups for all 177 nets, including open terminals, and the same values, footprint assignments and sourcing fields for 246 components. The 56 rerouted channel signals now use hierarchical net names. KiCad ERC found zero errors and zero warnings.
+
+J003 alignment: all 177 named nets and 246 component records matched the prior export. KiCad ERC found zero errors and zero warnings.
+
+J003 eight-pin update: verified PACK+ feeds BAT on pin 2, pin 8 is open, and pins 3-7 retain the prior command and current connections. There are now 163 connected nets and 15 explicitly open terminals. ERC reported zero errors and zero warnings.

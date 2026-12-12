@@ -1,0 +1,222 @@
+{
+  "tool": "controller",
+  "schema": 1,
+  "generatedAt": "2026-11-06T18:46:55.374Z",
+  "environment": {
+    "browser": "Chrome 157",
+    "os": "Windows",
+    "timerResolutionMs": 0.1,
+    "capabilities": {
+      "keyboardLock": true,
+      "layoutMap": true,
+      "coalescedEvents": true,
+      "pointerRawUpdate": true,
+      "pointerLock": true,
+      "gamepad": true,
+      "vibration": true,
+      "webHID": true,
+      "fullscreen": true,
+      "reducedMotion": false,
+      "finePointer": true
+    },
+    "controller": {
+      "id": "Xbox 360 Controller (XInput STANDARD GAMEPAD)",
+      "mapping": "standard",
+      "buttons": 17,
+      "axes": 4
+    }
+  },
+  "coverage": {
+    "text": "17 of 17 buttons received. Controller reports: Xbox 360 Controller (XInput STANDARD GAMEPAD)"
+  },
+  "checks": [
+    {
+      "status": "ok",
+      "evidence": {},
+      "label": "Buttons",
+      "wording": "All 17 buttons were received."
+    },
+    {
+      "status": "ok",
+      "evidence": {},
+      "label": "LT",
+      "wording": "Full travel, 0 to 1.00."
+    },
+    {
+      "status": "ok",
+      "evidence": {},
+      "label": "RT",
+      "wording": "Full travel, 0 to 1.00."
+    },
+    {
+      "status": "info",
+      "evidence": {
+        "samples": 2280,
+        "centerX": 0.019,
+        "centerY": -0.024,
+        "meanX": 0.019,
+        "meanY": -0.024,
+        "offset": 0.031,
+        "jitter": 0,
+        "maxRadius": 0.031,
+        "p99Radius": 0.031,
+        "exactZeroShare": 0,
+        "suggestedDeadzone": 0.06,
+        "hiddenBy": [
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ]
+      },
+      "label": "Left stick at rest",
+      "wording": "Rests off centre toward the upper right, steadily. Offset 3.1%, wander ±0%, largest 3.1%. Hidden by a 5% deadzone, visible in games using less than 5%. Suggested deadzone: 6%.",
+      "why": null
+    },
+    {
+      "status": "info",
+      "evidence": {
+        "samples": 2280,
+        "centerX": 0.011,
+        "centerY": -0.004,
+        "meanX": 0.011,
+        "meanY": -0.004,
+        "offset": 0.012,
+        "jitter": 0,
+        "maxRadius": 0.012,
+        "p99Radius": 0.012,
+        "exactZeroShare": 0,
+        "suggestedDeadzone": 0.04,
+        "hiddenBy": [
+          0.02,
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ]
+      },
+      "label": "Right stick at rest",
+      "wording": "Stays at centre. Offset 1.2%, wander ±0%, largest 1.2%. Well within any game's deadzone.",
+      "why": null
+    },
+    {
+      "status": "ok",
+      "evidence": {
+        "sectors": [
+          1.015,
+          1.056,
+          1.069,
+          1.049,
+          1.05,
+          1.039,
+          1.029,
+          1.018,
+          1.009,
+          1.015,
+          1.036,
+          1.108,
+          1.146,
+          1.11,
+          1.111,
+          1.143,
+          1.062,
+          1.014,
+          1.013,
+          1.064,
+          1.099,
+          1.127,
+          1.07,
+          1.064,
+          1.047,
+          1.03,
+          1.013,
+          1.015,
+          1.064,
+          1.085,
+          1.097,
+          1.097,
+          1.12,
+          1.142,
+          1.048,
+          1.015
+        ],
+        "covered": 36,
+        "of": 36,
+        "min": 1.009,
+        "max": 1.146,
+        "mean": 1.064
+      },
+      "label": "Left stick range",
+      "wording": "Reaches 1.009 to 1.146 across 36 directions."
+    },
+    {
+      "status": "ok",
+      "evidence": {
+        "sectors": [
+          1.014,
+          1.062,
+          1.127,
+          1.134,
+          1.158,
+          1.188,
+          1.102,
+          1.063,
+          1.014,
+          1.015,
+          1.063,
+          1.129,
+          1.216,
+          1.192,
+          1.163,
+          1.131,
+          1.06,
+          1.015,
+          1.015,
+          1.059,
+          1.085,
+          1.122,
+          1.148,
+          1.184,
+          1.152,
+          1.06,
+          1.015,
+          1.015,
+          1.063,
+          1.123,
+          1.131,
+          1.12,
+          1.105,
+          1.086,
+          1.06,
+          1.015
+        ],
+        "covered": 36,
+        "of": 36,
+        "min": 1.014,
+        "max": 1.216,
+        "mean": 1.095
+      },
+      "label": "Right stick range",
+      "wording": "Reaches 1.014 to 1.216 across 36 directions."
+    },
+    {
+      "status": "ok",
+      "evidence": {},
+      "label": "Button mapping",
+      "wording": "Every button matched its position."
+    },
+    {
+      "status": "ok",
+      "evidence": {},
+      "label": "Vibration",
+      "wording": "Sent, and you felt it."
+    }
+  ],
+  "limitations": [
+    "Browsers only see controllers after a button press, and only what the system reports: some drivers and apps (Steam Input, DS4Windows) apply their own deadzone first, which can hide small drift.",
+    "Gyro, touchpad position, light bar and battery are not available to web pages through the standard controller interface.",
+    "The Home / Guide / PS and Share / Capture buttons are often taken by the system.",
+    "Browsers cannot measure controller latency or polling rate.",
+    "Vibration can only be sent; only you can confirm you felt it."
+  ]
+}

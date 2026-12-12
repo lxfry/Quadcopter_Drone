@@ -1,0 +1,5810 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "67141cb6-738a-5869-be0b-b9738af5702c")
+	(paper "A2")
+	(title_block
+		(title "6S four-in-one sensorless ESC")
+		(rev "A")
+		(comment 1 "6S sensorless ESC | prototype schematic")
+	)
+	(lib_symbols
+		(symbol "ESC_RevA:Header8"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Header8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Header8_0_1"
+				(rectangle
+					(start -7.62 11.43)
+					(end 7.62 -11.43)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Header8_1_1"
+				(pin passive line
+					(at 11.43 8.89 180)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 6.35 180)
+					(length 3.81)
+					(name "BAT"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 1.27 180)
+					(length 3.81)
+					(name "CMD1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 -1.27 180)
+					(length 3.81)
+					(name "CMD2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 -3.81 180)
+					(length 3.81)
+					(name "CMD3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 -6.35 180)
+					(length 3.81)
+					(name "CMD4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 3.81 180)
+					(length 3.81)
+					(name "CUR"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 11.43 -8.89 180)
+					(length 3.81)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ESC_RevA:Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Pad"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Pad_0_1"
+				(rectangle
+					(start -1.27 0.76)
+					(end 0.76 -0.76)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Pad_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Rev A | 25.2 V fully charged | four independent sensorless three-phase channels"
+		(exclude_from_sim no)
+		(at 25.4 30.48 0)
+		(effects
+			(font
+				(size 1.65 1.65)
+			)
+			(justify left)
+		)
+		(uuid "01690644-462b-592d-ab45-3e135e675d84")
+	)
+	(text "MOTOR 1 PHASE PADS"
+		(exclude_from_sim no)
+		(at 496.57 130.81 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "21a5b26d-7080-5d0f-a8e7-21bb384f3a29")
+	)
+	(text "Prototype | firmware, transient and thermal validation pending"
+		(exclude_from_sim no)
+		(at 25.4 36.83 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "308af938-6691-57ca-aed6-a78b1b88b39d")
+	)
+	(text "6S FOUR-IN-ONE ESC"
+		(exclude_from_sim no)
+		(at 25.4 21.59 0)
+		(effects
+			(font
+				(size 3.8 3.8)
+			)
+			(justify left)
+		)
+		(uuid "40ac5a42-62a7-56b0-8732-b9e6b6a044b2")
+	)
+	(text "MOTOR 4 PHASE PADS"
+		(exclude_from_sim no)
+		(at 496.57 321.31 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "45d4570a-a10d-5c99-8b32-31a214f147ba")
+	)
+	(text "MOTOR 3 PHASE PADS"
+		(exclude_from_sim no)
+		(at 496.57 257.81 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "4fbe9700-322c-51d0-9884-cd53d14f1266")
+	)
+	(text "NC: reserved for a future revision"
+		(exclude_from_sim no)
+		(at 25.4 120.65 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "525b0cfa-e9f5-5a1e-b601-44a55f0cf5f5")
+	)
+	(text "FLIGHT CONTROLLER"
+		(exclude_from_sim no)
+		(at 25.4 81.28 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "7e415d7c-b6e5-5185-95f9-a4b655b29f37")
+	)
+	(text "BAT: raw 6S pack voltage"
+		(exclude_from_sim no)
+		(at 25.4 116.84 0)
+		(effects
+			(font
+				(size 1.35 1.35)
+			)
+			(justify left)
+		)
+		(uuid "bde8fa7b-4062-5854-b556-7f410c6d6047")
+	)
+	(text "MOTOR 2 PHASE PADS"
+		(exclude_from_sim no)
+		(at 496.57 194.31 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "e5f2fbed-c9b7-5a2f-ab9a-4ceed329e4f0")
+	)
+	(junction
+		(at 81.28 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "017f4ccb-0318-5535-862c-8f5b90ed5fbc")
+	)
+	(junction
+		(at 101.6 299.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09100949-d44c-534b-8e82-186ac083ae15")
+	)
+	(junction
+		(at 228.6 299.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0e816b5f-1699-5660-b9c5-217c9aecde63")
+	)
+	(junction
+		(at 487.68 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "12329fc2-3e93-5e36-83fc-2ddb003c3b2b")
+	)
+	(junction
+		(at 464.82 349.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "123ccd8a-caa9-519f-a040-025f2664cb43")
+	)
+	(junction
+		(at 187.96 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "136f3fce-56f0-5519-ab74-a97517eb6c10")
+	)
+	(junction
+		(at 476.25 149.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1744beb5-d951-5689-ab83-c434de04584d")
+	)
+	(junction
+		(at 247.65 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1c6d8a4c-ee63-5bb7-bd13-929c5e727757")
+	)
+	(junction
+		(at 101.6 172.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "225fe45b-7f0c-5416-aeb1-9e8883ba6165")
+	)
+	(junction
+		(at 476.25 340.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2854283a-a1f9-5ea7-bbec-6cce6935249e")
+	)
+	(junction
+		(at 187.96 148.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2f99cc9c-3d55-5fd5-a9ae-af735d0d7566")
+	)
+	(junction
+		(at 487.68 267.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "32f6b0ed-c288-5250-aec1-f2231f838a03")
+	)
+	(junction
+		(at 487.68 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "38a50e9b-fd1f-5b50-9a6a-9afd2cc1ad02")
+	)
+	(junction
+		(at 81.28 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "43833a00-3972-5d72-a204-d650fd382ab5")
+	)
+	(junction
+		(at 101.6 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4c87940b-9383-5cc9-826f-5d3dd5760f43")
+	)
+	(junction
+		(at 464.82 222.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "61d18c80-349d-5793-8be6-3f933ee17e50")
+	)
+	(junction
+		(at 464.82 158.75)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "68000034-1c25-543a-a5c0-1b22a20ac5c4")
+	)
+	(junction
+		(at 247.65 368.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "79919000-6b80-5815-9678-e099f664f364")
+	)
+	(junction
+		(at 228.6 363.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7fd6e214-db0b-5ae8-a63a-12c34daa4710")
+	)
+	(junction
+		(at 487.68 204.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91d8207d-d611-58c8-8e90-8daba13c6242")
+	)
+	(junction
+		(at 247.65 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9361dcc8-6300-5243-9862-3f19c2567a3f")
+	)
+	(junction
+		(at 187.96 275.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "98f4ee24-2f05-5558-a2a8-a39a3c818702")
+	)
+	(junction
+		(at 464.82 285.75)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9f431ccc-5bb4-54c2-b1bb-fe81589cb6bc")
+	)
+	(junction
+		(at 228.6 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a34c26c5-8b34-5440-be8c-8bd2021a6fae")
+	)
+	(junction
+		(at 81.28 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a75b5337-dead-5db8-9413-213880f93282")
+	)
+	(junction
+		(at 101.6 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a8c849df-30f2-50af-b39e-0fbfd43dbc52")
+	)
+	(junction
+		(at 59.69 54.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b4a4b9a8-c870-5977-871d-ab57e1fb0ac4")
+	)
+	(junction
+		(at 476.25 213.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b513fce2-495b-5f82-8a7b-0808e1432f5d")
+	)
+	(junction
+		(at 191.77 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbae5a4a-7ff8-5b14-a5b4-1835983974f1")
+	)
+	(junction
+		(at 247.65 304.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c2e6391f-4fc8-563f-ada2-e849493da45f")
+	)
+	(junction
+		(at 476.25 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c369ed18-0d87-5ef2-9542-26feae290ea2")
+	)
+	(junction
+		(at 187.96 212.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf7c07b5-0575-5528-bde4-73bfed5647fc")
+	)
+	(junction
+		(at 81.28 304.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d02d9b0f-5ee8-5dfb-ab40-1a8c7b72a383")
+	)
+	(junction
+		(at 81.28 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e14445b9-c4e6-55c2-a599-bc0d661a3278")
+	)
+	(junction
+		(at 228.6 172.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eb890759-4c85-59fa-a3a1-65d14a36b2a7")
+	)
+	(junction
+		(at 81.28 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f6a8adcb-4f01-567f-984b-3cc57afcca08")
+	)
+	(no_connect
+		(at 44.45 104.14)
+		(uuid "62175b02-781b-5d9d-946d-b43c63b2b4e9")
+	)
+	(wire
+		(pts
+			(xy 278.13 327.66) (xy 363.22 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00ee6b40-79ba-50d4-8bbe-40cbc808b13d")
+	)
+	(wire
+		(pts
+			(xy 187.96 275.59) (xy 205.74 275.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01cd90cd-6df6-5e12-a193-6deb0414536a")
+	)
+	(wire
+		(pts
+			(xy 278.13 157.48) (xy 363.22 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04ba5db3-5e47-556d-818f-890f9d18c63a")
+	)
+	(wire
+		(pts
+			(xy 387.35 363.22) (xy 387.35 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05135ab4-19c7-5107-ac55-a4aee138e25e")
+	)
+	(wire
+		(pts
+			(xy 187.96 339.09) (xy 205.74 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05dbbc39-1541-5832-9e61-3b9a9bbfd910")
+	)
+	(wire
+		(pts
+			(xy 487.68 267.97) (xy 496.57 267.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "085e2e0e-7bc7-5eca-84a8-9fc282993a5b")
+	)
+	(wire
+		(pts
+			(xy 247.65 229.87) (xy 247.65 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0946361f-cd13-5049-9444-c79c6294852f")
+	)
+	(wire
+		(pts
+			(xy 199.39 54.61) (xy 215.9 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d27fada-1266-5dcc-be42-f9f7f8392d1e")
+	)
+	(wire
+		(pts
+			(xy 278.13 266.7) (xy 363.22 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fb327fe-1743-5e16-95e7-422680c62603")
+	)
+	(wire
+		(pts
+			(xy 438.15 349.25) (xy 464.82 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11a14a9b-5039-5d5d-84a6-85c794bf33be")
+	)
+	(wire
+		(pts
+			(xy 406.4 368.3) (xy 406.4 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11bd39be-6456-5743-b185-06a8784dff7e")
+	)
+	(wire
+		(pts
+			(xy 187.96 111.76) (xy 187.96 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14a97339-9eba-5b45-addb-a4d83f98d8a8")
+	)
+	(wire
+		(pts
+			(xy 387.35 299.72) (xy 387.35 293.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15ed1d48-fed8-5ea0-a25b-49acedde8460")
+	)
+	(wire
+		(pts
+			(xy 101.6 80.01) (xy 101.6 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1849d07c-d50c-5244-950a-5b034d0795c1")
+	)
+	(wire
+		(pts
+			(xy 438.15 140.97) (xy 487.68 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18ef96f9-d994-5f94-b7af-e6a67778c4c0")
+	)
+	(wire
+		(pts
+			(xy 278.13 218.44) (xy 363.22 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19905006-acfc-5e95-8f00-3fc12895c173")
+	)
+	(wire
+		(pts
+			(xy 464.82 285.75) (xy 464.82 252.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a093683-54f3-52f5-8de2-3cd3d982859e")
+	)
+	(wire
+		(pts
+			(xy 101.6 299.72) (xy 101.6 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b41c3eb-e085-5d5f-8c53-23c283199c4d")
+	)
+	(wire
+		(pts
+			(xy 187.96 119.38) (xy 196.85 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c499c64-4034-559b-86fc-5b13cea6bf35")
+	)
+	(wire
+		(pts
+			(xy 242.57 185.42) (xy 242.57 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cb850be-61e6-5189-bbfb-ad98b911d646")
+	)
+	(wire
+		(pts
+			(xy 476.25 340.36) (xy 496.57 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d032aba-7034-562e-b11b-6b3d8a129991")
+	)
+	(wire
+		(pts
+			(xy 464.82 158.75) (xy 496.57 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d909904-d8f4-53d1-ae8e-ad053f409af8")
+	)
+	(wire
+		(pts
+			(xy 278.13 340.36) (xy 363.22 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e04ee70-9776-5f55-8940-489d9379505e")
+	)
+	(wire
+		(pts
+			(xy 387.35 172.72) (xy 387.35 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fb2565e-d0ae-5824-b373-a7920dc6b7d9")
+	)
+	(wire
+		(pts
+			(xy 278.13 330.2) (xy 363.22 330.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21edd8a1-c7f5-5873-a43d-d54d23bc0eb5")
+	)
+	(wire
+		(pts
+			(xy 81.28 241.3) (xy 247.65 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21ffe5a3-ff38-5405-adb8-a0ba1afd3303")
+	)
+	(wire
+		(pts
+			(xy 247.65 356.87) (xy 247.65 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25a769a1-dd6e-53e1-9b40-945791d26ac2")
+	)
+	(wire
+		(pts
+			(xy 81.28 86.36) (xy 81.28 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "295e799a-9a97-5785-868e-fe10fa0e7870")
+	)
+	(wire
+		(pts
+			(xy 476.25 121.92) (xy 242.57 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29bb6ebe-63a3-5467-891e-ba83aed5ba76")
+	)
+	(wire
+		(pts
+			(xy 464.82 349.25) (xy 464.82 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a4169a8-dea0-5997-9db3-ac42a01416fa")
+	)
+	(wire
+		(pts
+			(xy 81.28 177.8) (xy 81.28 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cac7f58-78d6-5914-aeca-60e2e34703a2")
+	)
+	(wire
+		(pts
+			(xy 247.65 368.3) (xy 406.4 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2eec0092-28ee-59bc-9552-49f09a04ed10")
+	)
+	(wire
+		(pts
+			(xy 278.13 139.7) (xy 363.22 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30411337-6cc8-53c0-9d2f-6664fe6805cc")
+	)
+	(wire
+		(pts
+			(xy 148.59 328.93) (xy 205.74 328.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "305f017b-9b06-55f8-9c43-8fefc9e5021c")
+	)
+	(wire
+		(pts
+			(xy 81.28 177.8) (xy 247.65 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31e8ea7c-9302-543e-9369-dbfe1a9b477e")
+	)
+	(wire
+		(pts
+			(xy 101.6 172.72) (xy 228.6 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3377298c-e324-59e8-a334-d13e85a9737b")
+	)
+	(wire
+		(pts
+			(xy 175.26 138.43) (xy 205.74 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33fdab50-42c4-5978-a821-d13ce93bea50")
+	)
+	(wire
+		(pts
+			(xy 476.25 213.36) (xy 496.57 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "343266ae-2838-5a76-b80b-dfbbfb579c9b")
+	)
+	(wire
+		(pts
+			(xy 278.13 200.66) (xy 363.22 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35690707-8f31-5faa-9ba6-40ee67f7e0f8")
+	)
+	(wire
+		(pts
+			(xy 81.28 67.31) (xy 114.3 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "371a32d4-96ab-5434-b0d7-3b491f79d9cb")
+	)
+	(wire
+		(pts
+			(xy 278.13 350.52) (xy 363.22 350.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39b74c6c-454e-58fb-9385-c8d7aeefce29")
+	)
+	(wire
+		(pts
+			(xy 228.6 236.22) (xy 387.35 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a685f52-ca7e-5090-80cb-417b720a3415")
+	)
+	(wire
+		(pts
+			(xy 81.28 241.3) (xy 81.28 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ad6695e-31e4-5b12-b5b8-027c49f79ec3")
+	)
+	(wire
+		(pts
+			(xy 278.13 210.82) (xy 363.22 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ba04479-abd3-5d93-93b0-a77ced23ea23")
+	)
+	(wire
+		(pts
+			(xy 224.79 308.61) (xy 224.79 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c9f86bb-ca2e-5807-9684-904ee5b50300")
+	)
+	(wire
+		(pts
+			(xy 228.6 166.37) (xy 228.6 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cbcbd5f-f87d-5c25-a541-f8118488117a")
+	)
+	(wire
+		(pts
+			(xy 278.13 279.4) (xy 363.22 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d6f4d5d-bf72-5546-b33a-50835cb88d16")
+	)
+	(wire
+		(pts
+			(xy 438.15 285.75) (xy 464.82 285.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f54183c-d619-5412-a2f1-1df6f1aed361")
+	)
+	(wire
+		(pts
+			(xy 278.13 152.4) (xy 363.22 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "402c762f-8dbf-50ff-affc-e4abf521f6ca")
+	)
+	(wire
+		(pts
+			(xy 187.96 212.09) (xy 187.96 275.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4048e07c-663f-5c67-8ce0-30e88b632ea1")
+	)
+	(wire
+		(pts
+			(xy 101.6 236.22) (xy 101.6 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "412db5ec-1971-58aa-81a7-9d20fd522dff")
+	)
+	(wire
+		(pts
+			(xy 260.35 252.73) (xy 260.35 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41338993-4f02-58b7-9acb-eb2c774ff477")
+	)
+	(wire
+		(pts
+			(xy 44.45 93.98) (xy 175.26 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42a26c08-0834-5970-9be2-9196ff947059")
+	)
+	(wire
+		(pts
+			(xy 464.82 189.23) (xy 260.35 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44650af9-59b2-5e2f-a313-85e403a17720")
+	)
+	(wire
+		(pts
+			(xy 464.82 316.23) (xy 260.35 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "448ec4ec-187d-583e-902c-6023c18e3bc4")
+	)
+	(wire
+		(pts
+			(xy 438.15 204.47) (xy 487.68 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46384a27-2ea1-546e-8b7b-b77554682ace")
+	)
+	(wire
+		(pts
+			(xy 101.6 119.38) (xy 111.76 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4756dcec-ff62-5d67-8fd7-057abc96ca21")
+	)
+	(wire
+		(pts
+			(xy 487.68 331.47) (xy 487.68 308.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47813542-0f61-523f-ab18-183a107008b4")
+	)
+	(wire
+		(pts
+			(xy 278.13 264.16) (xy 363.22 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "478aeccb-1772-5c7e-9c8f-fef8167d2a24")
+	)
+	(wire
+		(pts
+			(xy 157.48 265.43) (xy 205.74 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49f8c651-4043-5c64-a494-a22eacd9f607")
+	)
+	(wire
+		(pts
+			(xy 487.68 245.11) (xy 224.79 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49fec565-edc3-5762-bd6a-340c652eac84")
+	)
+	(wire
+		(pts
+			(xy 228.6 172.72) (xy 387.35 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50365e41-17a3-5059-900f-45d479e64b09")
+	)
+	(wire
+		(pts
+			(xy 209.55 91.44) (xy 191.77 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5052fcfc-1e0e-5b06-ad28-7400c7cbac62")
+	)
+	(wire
+		(pts
+			(xy 199.39 63.5) (xy 232.41 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51ff2362-fad4-5c45-b52f-fedb97b46a3f")
+	)
+	(wire
+		(pts
+			(xy 81.28 304.8) (xy 81.28 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "531da923-814e-5a37-a032-32656f585854")
+	)
+	(wire
+		(pts
+			(xy 406.4 177.8) (xy 406.4 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "581050ea-e0b3-51e3-a694-3db75ed4d34b")
+	)
+	(wire
+		(pts
+			(xy 187.96 212.09) (xy 205.74 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a79db23-b1a8-5d88-9351-13e46868b98f")
+	)
+	(wire
+		(pts
+			(xy 228.6 293.37) (xy 228.6 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c5b28e7-199e-5e5e-b809-05c27df6f689")
+	)
+	(wire
+		(pts
+			(xy 476.25 248.92) (xy 242.57 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d267e46-c1e7-53e9-81ce-3db3c73a7ade")
+	)
+	(wire
+		(pts
+			(xy 232.41 111.76) (xy 187.96 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "608515a1-af14-591e-854d-f99a23bb72f4")
+	)
+	(wire
+		(pts
+			(xy 175.26 93.98) (xy 175.26 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6271eeaa-13c3-5070-abd1-0ba86cecd7da")
+	)
+	(wire
+		(pts
+			(xy 278.13 213.36) (xy 363.22 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63066d0b-3bed-586f-9b8f-717175aa1d32")
+	)
+	(wire
+		(pts
+			(xy 278.13 203.2) (xy 363.22 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63101a14-e0e2-5cb7-a500-e6639b019339")
+	)
+	(wire
+		(pts
+			(xy 157.48 99.06) (xy 157.48 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6436afff-aaaa-5bd0-93b9-cae125ac2767")
+	)
+	(wire
+		(pts
+			(xy 387.35 236.22) (xy 387.35 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6615b3b1-118c-537f-922d-35784a0c0184")
+	)
+	(wire
+		(pts
+			(xy 278.13 144.78) (xy 363.22 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67aa22f7-3b94-57e8-9d25-689030917b23")
+	)
+	(wire
+		(pts
+			(xy 487.68 204.47) (xy 496.57 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68b0c64b-3705-5b5b-916e-dea92ca69a72")
+	)
+	(wire
+		(pts
+			(xy 476.25 276.86) (xy 496.57 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a990587-cb50-543d-9c91-dd13574e8a79")
+	)
+	(wire
+		(pts
+			(xy 438.15 158.75) (xy 464.82 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ae695cd-dadf-5992-a8b9-61ad612276be")
+	)
+	(wire
+		(pts
+			(xy 232.41 63.5) (xy 232.41 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6be4dadc-6cc1-5b0b-b65f-eea78f75ee9e")
+	)
+	(wire
+		(pts
+			(xy 44.45 101.6) (xy 148.59 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e87876b-eaa5-5b0b-bda4-b3949f1edaaa")
+	)
+	(wire
+		(pts
+			(xy 228.6 363.22) (xy 387.35 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fcceade-85a9-572a-b483-c86d8e1056d4")
+	)
+	(wire
+		(pts
+			(xy 487.68 140.97) (xy 487.68 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72c55cdf-8433-5dfb-88a6-e297b81c6539")
+	)
+	(wire
+		(pts
+			(xy 464.82 349.25) (xy 496.57 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b0377aa-4026-5f22-98a0-953a05ea690b")
+	)
+	(wire
+		(pts
+			(xy 101.6 172.72) (xy 101.6 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b9f1259-da7f-5391-b47b-9a5d56c51559")
+	)
+	(wire
+		(pts
+			(xy 278.13 137.16) (xy 363.22 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bd10697-c74a-59f7-8ed3-9ec1b01eab1b")
+	)
+	(wire
+		(pts
+			(xy 278.13 276.86) (xy 363.22 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f8e0840-beff-5ccb-b44f-21e189619969")
+	)
+	(wire
+		(pts
+			(xy 199.39 72.39) (xy 209.55 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "809ef75b-76b0-54e8-8857-e884d92709b9")
+	)
+	(wire
+		(pts
+			(xy 44.45 86.36) (xy 81.28 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80e406f2-0fd2-5945-86bf-9b049a540b1f")
+	)
+	(wire
+		(pts
+			(xy 101.6 119.38) (xy 101.6 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "827fc124-7be6-5a12-a6be-7fa8c3b5e8c1")
+	)
+	(wire
+		(pts
+			(xy 278.13 271.78) (xy 363.22 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82a3a459-b49a-577f-8c91-27e0f5d285c4")
+	)
+	(wire
+		(pts
+			(xy 476.25 340.36) (xy 476.25 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83ceb2b9-56d6-5469-b56d-438fbe63c8af")
+	)
+	(wire
+		(pts
+			(xy 187.96 148.59) (xy 187.96 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84e1e051-2e4f-58bd-b4b6-a649d1714017")
+	)
+	(wire
+		(pts
+			(xy 247.65 177.8) (xy 406.4 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86f349e6-00aa-50e8-b47f-3cd4232f34b8")
+	)
+	(wire
+		(pts
+			(xy 476.25 185.42) (xy 242.57 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86fac569-ebf6-5965-926a-eeedebcd7bff")
+	)
+	(wire
+		(pts
+			(xy 438.15 222.25) (xy 464.82 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89d34d3c-3dcc-5343-9a16-478ab444e894")
+	)
+	(wire
+		(pts
+			(xy 464.82 252.73) (xy 260.35 252.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f1d7656-0396-5351-b3f9-192fe0ddac28")
+	)
+	(wire
+		(pts
+			(xy 406.4 241.3) (xy 406.4 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f58e4f8-b23d-53b7-aa42-4de99cb7af05")
+	)
+	(wire
+		(pts
+			(xy 278.13 205.74) (xy 363.22 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "901fb22a-77e7-5912-98e4-ea0197d077bd")
+	)
+	(wire
+		(pts
+			(xy 260.35 189.23) (xy 260.35 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94c0177a-ee21-5f14-96ca-1728c210f352")
+	)
+	(wire
+		(pts
+			(xy 476.25 213.36) (xy 476.25 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94c25c3d-76a2-531f-915c-a82b66e04ff6")
+	)
+	(wire
+		(pts
+			(xy 247.65 241.3) (xy 406.4 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "964b2ade-b586-5507-b002-57bfa35c793f")
+	)
+	(wire
+		(pts
+			(xy 278.13 274.32) (xy 363.22 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "965fce6c-fc2e-5146-9bf3-24951660ac3f")
+	)
+	(wire
+		(pts
+			(xy 228.6 356.87) (xy 228.6 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "971168d1-eb61-5555-9b99-302bdd9f451a")
+	)
+	(wire
+		(pts
+			(xy 242.57 248.92) (xy 242.57 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97701a3c-77b5-531d-97d0-dfb2b61cabc8")
+	)
+	(wire
+		(pts
+			(xy 215.9 80.01) (xy 101.6 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "978facc8-9e58-510e-9761-3576fccf2383")
+	)
+	(wire
+		(pts
+			(xy 464.82 125.73) (xy 260.35 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98dd7e33-fb35-507d-8a69-f393f6087434")
+	)
+	(wire
+		(pts
+			(xy 487.68 118.11) (xy 224.79 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9989a53a-5167-50fd-a2af-93e0d66c3685")
+	)
+	(wire
+		(pts
+			(xy 464.82 222.25) (xy 464.82 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9babc407-2b7e-593b-bacd-b9b7024f5111")
+	)
+	(wire
+		(pts
+			(xy 278.13 220.98) (xy 363.22 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c0b36ed-89b2-556f-abec-e315dd583825")
+	)
+	(wire
+		(pts
+			(xy 242.57 312.42) (xy 242.57 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c8e958e-52d9-5d5c-99dd-04733e419ba6")
+	)
+	(wire
+		(pts
+			(xy 278.13 284.48) (xy 363.22 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e7c6286-1751-538f-abf4-412e257fc6b4")
+	)
+	(wire
+		(pts
+			(xy 191.77 91.44) (xy 191.77 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9eaacaf7-ab55-51c3-a1fb-5c7cc609410a")
+	)
+	(wire
+		(pts
+			(xy 187.96 275.59) (xy 187.96 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f734279-f96d-5be1-bf9b-798e3b0f4a87")
+	)
+	(wire
+		(pts
+			(xy 278.13 332.74) (xy 363.22 332.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a02c840a-866e-5213-a4c9-4719af057213")
+	)
+	(wire
+		(pts
+			(xy 278.13 337.82) (xy 363.22 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0f522e1-2c8e-5356-b66c-ffb199fc91ae")
+	)
+	(wire
+		(pts
+			(xy 476.25 149.86) (xy 496.57 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2cbbf71-a8d0-5879-b426-d42cfda4f0e3")
+	)
+	(wire
+		(pts
+			(xy 487.68 204.47) (xy 487.68 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a32211c1-a05d-5c7f-a8cc-f28224831b57")
+	)
+	(wire
+		(pts
+			(xy 278.13 287.02) (xy 363.22 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3f171ce-9975-551d-8053-bb1d17824cbc")
+	)
+	(wire
+		(pts
+			(xy 148.59 101.6) (xy 148.59 328.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4cc4b61-22f7-510a-a829-9e661f1fea88")
+	)
+	(wire
+		(pts
+			(xy 487.68 331.47) (xy 496.57 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9578f42-ce33-5f17-a146-a1dbff71ee0a")
+	)
+	(wire
+		(pts
+			(xy 278.13 345.44) (xy 363.22 345.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9f6013c-8cbd-520f-9311-3708b5ca67ed")
+	)
+	(wire
+		(pts
+			(xy 278.13 223.52) (xy 363.22 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aee70851-9b70-50f7-8177-d05dca6162bf")
+	)
+	(wire
+		(pts
+			(xy 278.13 269.24) (xy 363.22 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b002c19c-d021-5214-bfbb-012e02d8841f")
+	)
+	(wire
+		(pts
+			(xy 260.35 125.73) (xy 260.35 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b09c96f3-f97e-5e0d-94e8-ee83ea8cc423")
+	)
+	(wire
+		(pts
+			(xy 81.28 304.8) (xy 247.65 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5b5096d-b9c4-551f-903e-d8f0f487a5b6")
+	)
+	(wire
+		(pts
+			(xy 81.28 368.3) (xy 247.65 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5d1a8cc-aa07-5f1a-bf24-5bdac071bb60")
+	)
+	(wire
+		(pts
+			(xy 278.13 160.02) (xy 363.22 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8e3d5ee-e6fe-5601-a18b-0e98a38f2ea3")
+	)
+	(wire
+		(pts
+			(xy 278.13 149.86) (xy 363.22 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9337c00-f336-5b97-9ea4-b9b79811af95")
+	)
+	(wire
+		(pts
+			(xy 166.37 201.93) (xy 205.74 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba91fa2a-4064-5ca2-957b-347dd5e2dae4")
+	)
+	(wire
+		(pts
+			(xy 101.6 363.22) (xy 228.6 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb626743-da1a-5233-9af8-0f79f7aac107")
+	)
+	(wire
+		(pts
+			(xy 278.13 335.28) (xy 363.22 335.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb89c045-48ba-5c38-8217-88e4ef730c3d")
+	)
+	(wire
+		(pts
+			(xy 278.13 142.24) (xy 363.22 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bea41372-0d7e-5f0e-be22-e4d58d00370b")
+	)
+	(wire
+		(pts
+			(xy 278.13 154.94) (xy 363.22 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c00453de-2864-59ea-945c-c6e9766379cc")
+	)
+	(wire
+		(pts
+			(xy 406.4 304.8) (xy 406.4 293.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0a93f95-4aa3-5fbd-8a28-f2e1a7517c49")
+	)
+	(wire
+		(pts
+			(xy 278.13 147.32) (xy 363.22 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2153582-8c12-5ca2-9a64-da8009c6dd90")
+	)
+	(wire
+		(pts
+			(xy 187.96 148.59) (xy 205.74 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c27e59fb-ea8f-5f86-9a52-bb96f9965a6b")
+	)
+	(wire
+		(pts
+			(xy 438.15 267.97) (xy 487.68 267.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2ddef61-e95a-5749-bf01-f56f8bbdf06a")
+	)
+	(wire
+		(pts
+			(xy 247.65 293.37) (xy 247.65 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c41a5e3c-e39e-51f5-ae3b-8d1a5695f432")
+	)
+	(wire
+		(pts
+			(xy 38.1 67.31) (xy 81.28 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c589435e-5ee2-5c19-903f-ffa60f13d17a")
+	)
+	(wire
+		(pts
+			(xy 438.15 276.86) (xy 476.25 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c69060b2-eb5c-5fed-9d20-63a4befeea3c")
+	)
+	(wire
+		(pts
+			(xy 228.6 299.72) (xy 387.35 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6ecf1d3-8527-5983-a937-385e3d291e4b")
+	)
+	(wire
+		(pts
+			(xy 464.82 222.25) (xy 496.57 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7f6b20b-6853-5689-875e-f92cd06ae2da")
+	)
+	(wire
+		(pts
+			(xy 487.68 140.97) (xy 496.57 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8557d8f-d2ec-54a4-9dbc-ecef074387e3")
+	)
+	(wire
+		(pts
+			(xy 260.35 316.23) (xy 260.35 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c97f01a5-028e-5644-b434-9dde763812c7")
+	)
+	(wire
+		(pts
+			(xy 487.68 267.97) (xy 487.68 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cafbf18b-fea7-5157-9183-1d0970a9faeb")
+	)
+	(wire
+		(pts
+			(xy 438.15 213.36) (xy 476.25 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb45860b-7338-553c-a4cc-237497e0a1e7")
+	)
+	(wire
+		(pts
+			(xy 278.13 281.94) (xy 363.22 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb4f5f6b-0d13-5fde-b4fd-9e3f72790d66")
+	)
+	(wire
+		(pts
+			(xy 224.79 118.11) (xy 224.79 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb9ae1dc-bd86-5f25-9845-935378d02e1f")
+	)
+	(wire
+		(pts
+			(xy 278.13 342.9) (xy 363.22 342.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ccb39d50-9a5b-59f8-b42c-7b71471b5837")
+	)
+	(wire
+		(pts
+			(xy 224.79 245.11) (xy 224.79 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd672b89-d5c2-5945-8996-3235ccb9dab0")
+	)
+	(wire
+		(pts
+			(xy 476.25 149.86) (xy 476.25 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd969574-f113-53ec-8bdb-2a514c76c006")
+	)
+	(wire
+		(pts
+			(xy 278.13 215.9) (xy 363.22 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d06f0a3e-37aa-5198-8b33-01a757107926")
+	)
+	(wire
+		(pts
+			(xy 81.28 119.38) (xy 81.28 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0efd787-f0d8-5e49-8905-d8afc0eb107a")
+	)
+	(wire
+		(pts
+			(xy 81.28 67.31) (xy 81.28 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1d99ba2-1b60-5ca6-9e48-682bebe58788")
+	)
+	(wire
+		(pts
+			(xy 59.69 54.61) (xy 114.3 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d295abb1-033e-509b-bab7-2ed7c0690379")
+	)
+	(wire
+		(pts
+			(xy 278.13 347.98) (xy 363.22 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d43f550f-4208-517e-856e-f5cb0e6d3f78")
+	)
+	(wire
+		(pts
+			(xy 101.6 236.22) (xy 228.6 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d526826b-66c9-5537-92b2-09f145c84bbd")
+	)
+	(wire
+		(pts
+			(xy 59.69 88.9) (xy 59.69 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d74cc046-5b53-59dd-ad66-d882467e6244")
+	)
+	(wire
+		(pts
+			(xy 464.82 158.75) (xy 464.82 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7c0183b-cf58-545c-b785-b58548951aa3")
+	)
+	(wire
+		(pts
+			(xy 476.25 276.86) (xy 476.25 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da391908-9fe3-5d7d-875c-8f873ddc1b8a")
+	)
+	(wire
+		(pts
+			(xy 187.96 119.38) (xy 187.96 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dab8e0f5-b0b9-5742-9a15-ab10cbe97aa1")
+	)
+	(wire
+		(pts
+			(xy 209.55 72.39) (xy 209.55 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd9b7a02-b54a-5196-b1ec-9ce291ca89d3")
+	)
+	(wire
+		(pts
+			(xy 487.68 181.61) (xy 224.79 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dde46fba-7907-58f4-a801-76f198492b55")
+	)
+	(wire
+		(pts
+			(xy 476.25 312.42) (xy 242.57 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df139818-518e-57ae-ab3b-2719862a3603")
+	)
+	(wire
+		(pts
+			(xy 224.79 181.61) (xy 224.79 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e136b9f9-bcb1-53bb-ad64-5bd858f4f7db")
+	)
+	(wire
+		(pts
+			(xy 166.37 96.52) (xy 166.37 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1724627-2d7d-56b5-b5d1-04151c861429")
+	)
+	(wire
+		(pts
+			(xy 44.45 96.52) (xy 166.37 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1911812-31ee-5e33-8d8e-042534fd38bd")
+	)
+	(wire
+		(pts
+			(xy 215.9 54.61) (xy 215.9 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2c85ff3-f4ab-547c-92de-8e4e900bdddd")
+	)
+	(wire
+		(pts
+			(xy 438.15 340.36) (xy 476.25 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3ab591d-dcd7-52a0-b003-a397af035d54")
+	)
+	(wire
+		(pts
+			(xy 101.6 299.72) (xy 228.6 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e703e964-7a65-5b93-b40b-1caaea87d5d7")
+	)
+	(wire
+		(pts
+			(xy 38.1 54.61) (xy 59.69 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eac58fbf-0d9b-5444-88e4-67bf9afef03a")
+	)
+	(wire
+		(pts
+			(xy 44.45 99.06) (xy 157.48 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb061195-4efa-5ffd-81e8-111b076357cc")
+	)
+	(wire
+		(pts
+			(xy 487.68 308.61) (xy 224.79 308.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebce86f3-568a-50cd-9e74-413547f3e906")
+	)
+	(wire
+		(pts
+			(xy 191.77 91.44) (xy 44.45 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed1db7c0-84c2-533a-a710-be3c104eb30b")
+	)
+	(wire
+		(pts
+			(xy 242.57 121.92) (xy 242.57 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f01f35e1-4137-5dc3-b1bb-0723a32fbb61")
+	)
+	(wire
+		(pts
+			(xy 228.6 229.87) (xy 228.6 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3d641ae-04df-52c4-8ec4-94e31de18ab0")
+	)
+	(wire
+		(pts
+			(xy 278.13 208.28) (xy 363.22 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5c73648-cd02-5965-bc92-5835f4636049")
+	)
+	(wire
+		(pts
+			(xy 247.65 304.8) (xy 406.4 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7281a56-1e2e-5663-82da-b0302819187a")
+	)
+	(wire
+		(pts
+			(xy 44.45 88.9) (xy 59.69 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb6d7373-309e-5cf5-87c1-3ebd442cfb74")
+	)
+	(wire
+		(pts
+			(xy 438.15 149.86) (xy 476.25 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fba41014-f717-57b4-b369-d0cb94dba20b")
+	)
+	(wire
+		(pts
+			(xy 464.82 285.75) (xy 496.57 285.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbc98b2c-d2cd-55cb-addb-59ab61c9fb3b")
+	)
+	(wire
+		(pts
+			(xy 81.28 119.38) (xy 69.85 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbf4773b-75b7-5271-af55-7d7e6de29e23")
+	)
+	(wire
+		(pts
+			(xy 247.65 166.37) (xy 247.65 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc996ae8-04e6-5dde-a157-38d512bdc799")
+	)
+	(wire
+		(pts
+			(xy 438.15 331.47) (xy 487.68 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffbbc9dc-4244-548d-be60-825db4d72f18")
+	)
+	(global_label "3V3"
+		(shape passive)
+		(at 196.85 119.38 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "3271b2c2-bb09-5256-b5dd-fa469bf9c38e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 196.85 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 69.85 119.38 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid "5c98a830-129f-52f6-9837-8110a0d60652")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 69.85 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CUR"
+		(shape passive)
+		(at 191.77 87.63 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "74928a62-5a87-5ee0-9d38-90f670dc0362")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "BUS+"
+		(shape passive)
+		(at 111.76 119.38 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid "e0d7b56e-3227-590f-bcc0-981a4475fe78")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 111.76 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 33.02 54.61 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "135460f3-335d-503a-8cf1-7072db86923f")
+		(property "Reference" "J001"
+			(at 33.02 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PACK+ wire pad"
+			(at 33.02 49.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 33.02 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 33.02 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 33.02 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dcc5d293-bc05-5790-82b2-7848d0dc1cd2")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 349.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1862e969-e39e-5c4d-9acb-91764a1114a4")
+		(property "Reference" "J019"
+			(at 501.65 345.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M4 phase C wire pad"
+			(at 501.65 347.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 349.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92441969-cdd2-5a8b-bc2c-8347395a2eb9")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 267.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2f75c426-c6bd-5fa3-9558-4f608a11d069")
+		(property "Reference" "J013"
+			(at 501.65 264.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 phase A wire pad"
+			(at 501.65 266.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 267.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0fe2ae83-c993-5d97-acdd-9afc13873380")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 276.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3408b76a-731f-51b4-b4db-300afaf97e47")
+		(property "Reference" "J014"
+			(at 501.65 273.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 phase B wire pad"
+			(at 501.65 275.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c5cfa3b2-14b6-5cc3-bebc-0612e980cf66")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 285.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ba852ea-68aa-5a4e-a49d-c60a4f06327c")
+		(property "Reference" "J015"
+			(at 501.65 281.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 phase C wire pad"
+			(at 501.65 283.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 285.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f39b181-2c61-5490-be12-1118fd0f6c1e")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a520743-4cc4-5fea-97b1-b5e928ee7efa")
+		(property "Reference" "J018"
+			(at 501.65 336.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M4 phase B wire pad"
+			(at 501.65 338.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 340.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9fbb25df-7955-56ac-9577-8b367edceb33")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7138830d-9aa8-5600-9699-68ef10c53b4c")
+		(property "Reference" "J005"
+			(at 501.65 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M1 phase A wire pad"
+			(at 501.65 139.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f2220705-96e0-5fe6-82f9-878a899572be")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Header8")
+		(at 33.02 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8cbfb19b-d7a7-5962-901e-4d0b010209af")
+		(property "Reference" "J003"
+			(at 33.02 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SM08B-GHS-TB(LF)(SN)"
+			(at 33.02 111.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal"
+			(at 33.02 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SM08B-GHS-TB(LF)(SN)"
+			(at 33.02 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "https://www.mouser.com/en/ProductDetail/JST-Commercial/SM08B-GHS-TBLFSN?qs=cdbOS8ANM9A1Hx7ztP%2FXhw%3D%3D"
+			(at 33.02 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c022dd9-b141-5304-8b9a-4b19530946e5")
+		)
+		(pin "2"
+			(uuid "ef457d86-15d1-54ef-8045-97dc17729228")
+		)
+		(pin "7"
+			(uuid "afa20b4a-b45a-5ffb-83c6-89b8eb9d5360")
+		)
+		(pin "3"
+			(uuid "aa3f5a73-2fcf-5c1b-8dea-64882d2e1d75")
+		)
+		(pin "4"
+			(uuid "4943e204-3722-5329-856d-a47b87422431")
+		)
+		(pin "5"
+			(uuid "b7a3540d-6926-5d0b-8143-848c545346f4")
+		)
+		(pin "6"
+			(uuid "069ca769-557b-5783-98ff-b7e8b55d55ed")
+		)
+		(pin "8"
+			(uuid "aaa11223-6493-503b-b92f-2c06cf2c99a4")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 331.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "90863e2e-3497-54df-8665-0cf11ee5870a")
+		(property "Reference" "J017"
+			(at 501.65 327.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M4 phase A wire pad"
+			(at 501.65 329.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 331.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 331.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 331.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 331.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 331.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2e58477d-259c-5979-8427-b7e88ebc1e54")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 158.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c4416d0d-1366-5eb2-a8b7-b9761eaf4443")
+		(property "Reference" "J007"
+			(at 501.65 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M1 phase C wire pad"
+			(at 501.65 156.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 158.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6c13fc7-1994-5d7f-bc8d-becb4604f621")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5535bf7-a395-55de-8ef1-bf7017608a98")
+		(property "Reference" "J006"
+			(at 501.65 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M1 phase B wire pad"
+			(at 501.65 148.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6742509b-a79c-5c15-90fe-dc5a41426b43")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J006")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 222.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "da453b0e-7151-51e4-a889-13625ad5f3f5")
+		(property "Reference" "J011"
+			(at 501.65 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 phase C wire pad"
+			(at 501.65 220.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "142a56b9-1e51-57cc-8193-38725702b36f")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 33.02 67.31 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ddd5f3bb-9b6c-57d4-a50b-f5b935a9966c")
+		(property "Reference" "J002"
+			(at 33.02 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PACK- wire pad"
+			(at 33.02 73.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 33.02 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 33.02 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 33.02 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 33.02 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cf2c2478-3979-5341-9748-ed294ef3043c")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f41bb8b6-7455-56b6-9db1-33f911553563")
+		(property "Reference" "J010"
+			(at 501.65 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 phase B wire pad"
+			(at 501.65 211.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a96b8a1-fda1-59b6-9a4f-0d89e11ec29b")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ESC_RevA:Pad")
+		(at 501.65 204.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f8bc92be-1000-5c7e-a0a7-36b36cffbf29")
+		(property "Reference" "J009"
+			(at 501.65 200.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2 phase A wire pad"
+			(at 501.65 202.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D4.0mm"
+			(at 501.65 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 501.65 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 501.65 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 501.65 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" ""
+			(at 501.65 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fecdc506-3467-5373-962d-84ddaf0b6ec8")
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(reference "J009")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 205.74 259.08)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1cf054bd-f063-5849-ac08-3ed4a013c376")
+		(property "Sheetname" "Motor 3 controller and gate driver"
+			(at 241.94 276.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-3-control.kicad_sch"
+			(at 205.74 294.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "CMD" input
+			(at 205.74 265.43 180)
+			(uuid "d9e4fd2e-c23d-5e64-a987-7de90fbb0155")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "3V3" input
+			(at 205.74 275.59 180)
+			(uuid "9a1758c1-cfa6-569b-a67a-efcf89ea25f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BUS+" input
+			(at 228.6 293.37 270)
+			(uuid "088f4aa8-0151-551c-b0ab-32bd1a7aa398")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 247.65 293.37 270)
+			(uuid "78078c8f-355c-5ed1-a901-53b0bc030d55")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" output
+			(at 278.13 264.16 0)
+			(uuid "939d7216-c171-592d-bc10-b9a05947d6e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_A" output
+			(at 278.13 266.7 0)
+			(uuid "25119539-722e-5d30-ab54-0cac5d2af323")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_B" output
+			(at 278.13 269.24 0)
+			(uuid "1a3af266-fea0-55fc-aad2-e8a431e16dd5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_B" output
+			(at 278.13 271.78 0)
+			(uuid "ee3e2f15-cfed-50c0-b0bd-b358c7ddb33f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_C" output
+			(at 278.13 274.32 0)
+			(uuid "e6959512-efa3-50e3-8db7-de6cc9e78757")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_C" output
+			(at 278.13 276.86 0)
+			(uuid "783e9917-ddf9-5d13-b04d-7816e14ba214")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_A" input
+			(at 278.13 279.4 0)
+			(uuid "f3ff76e1-fea3-5977-8e3d-29c924c8fa98")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_B" input
+			(at 278.13 281.94 0)
+			(uuid "53a7a003-88a9-559d-8db9-cd21e0a5c7b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_C" input
+			(at 278.13 284.48 0)
+			(uuid "82c67cd2-cf33-59f1-aaa5-583d43346492")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HALF_BUS" input
+			(at 278.13 287.02 0)
+			(uuid "d8e41c06-6179-5b0c-916b-c2567c2762c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_A" input
+			(at 224.79 259.08 90)
+			(uuid "ab566a7c-1c3c-5c31-ac7c-cc6b0e620c06")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_B" input
+			(at 242.57 259.08 90)
+			(uuid "76f4527a-a8af-5158-b3c5-2a56a817f1d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_C" input
+			(at 260.35 259.08 90)
+			(uuid "cfa717ec-d01f-592c-af5f-605f91bd7fba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 205.74 132.08)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2f3d7e53-ba62-5b6a-999e-a7c6ca6fea40")
+		(property "Sheetname" "Motor 1 controller and gate driver"
+			(at 241.94 149.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-1-control.kicad_sch"
+			(at 205.74 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "CMD" input
+			(at 205.74 138.43 180)
+			(uuid "95d97c67-aa31-5064-a1c2-ce69dee647de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "3V3" input
+			(at 205.74 148.59 180)
+			(uuid "645feb28-79a6-5cf7-aa7c-71819cd88ccd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BUS+" input
+			(at 228.6 166.37 270)
+			(uuid "4f6cd403-3486-5fd7-8981-692b0d48027a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 247.65 166.37 270)
+			(uuid "341ba33f-a337-5aad-b218-e7ae5d5d5746")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" output
+			(at 278.13 137.16 0)
+			(uuid "ce1cb08f-2c2c-5b91-a85d-de30574a0788")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_A" output
+			(at 278.13 139.7 0)
+			(uuid "b118cd6b-7170-52ec-b866-e610060a8e4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_B" output
+			(at 278.13 142.24 0)
+			(uuid "2b0e50f5-2601-59e8-a800-1460868264aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_B" output
+			(at 278.13 144.78 0)
+			(uuid "a9bf007e-66c6-5d3b-a792-efad31ab3834")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_C" output
+			(at 278.13 147.32 0)
+			(uuid "1b1d91f4-9b25-5bd0-9782-083980abe1ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_C" output
+			(at 278.13 149.86 0)
+			(uuid "6f70b815-cc36-5c58-a1a4-dd9805d00597")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_A" input
+			(at 278.13 152.4 0)
+			(uuid "57e6799d-c97b-5f94-b8f3-6921c6eb85a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_B" input
+			(at 278.13 154.94 0)
+			(uuid "d289df1e-601c-5ad7-91fd-ca7b937828b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_C" input
+			(at 278.13 157.48 0)
+			(uuid "c568ac97-7501-5756-98bf-fcf5715917b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HALF_BUS" input
+			(at 278.13 160.02 0)
+			(uuid "90f1cf8a-5d79-5187-ae8e-ab932736ef7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_A" input
+			(at 224.79 132.08 90)
+			(uuid "c1fa30ca-bf47-5d77-9c86-f8ce41b614f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_B" input
+			(at 242.57 132.08 90)
+			(uuid "71947160-e5da-5844-9a68-33b3b862a557")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_C" input
+			(at 260.35 132.08 90)
+			(uuid "95246572-cf53-552d-875b-9bc4b5e9db57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 205.74 195.58)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3ae0a1ca-df97-5408-a304-047dd1307376")
+		(property "Sheetname" "Motor 2 controller and gate driver"
+			(at 241.94 212.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-2-control.kicad_sch"
+			(at 205.74 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "CMD" input
+			(at 205.74 201.93 180)
+			(uuid "046f5e9e-7750-5e45-8b32-f81088f52ed2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "3V3" input
+			(at 205.74 212.09 180)
+			(uuid "1121be10-8116-5185-87f9-fe369ac0c581")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BUS+" input
+			(at 228.6 229.87 270)
+			(uuid "a74a45d6-6948-54d8-a406-e8b9c87e6c55")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 247.65 229.87 270)
+			(uuid "7b9be6cf-2340-5a5e-a51f-21f13eac19e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" output
+			(at 278.13 200.66 0)
+			(uuid "123f96c9-201a-5a01-8ead-1ae01696efa8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_A" output
+			(at 278.13 203.2 0)
+			(uuid "2957df3c-922d-50b1-91ef-4a07d57c5938")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_B" output
+			(at 278.13 205.74 0)
+			(uuid "b7a885a5-7fdd-5163-9fb4-5e2021e25b5c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_B" output
+			(at 278.13 208.28 0)
+			(uuid "f0e8fc08-e3d8-5d1c-b224-0b19b6281859")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_C" output
+			(at 278.13 210.82 0)
+			(uuid "61047f80-4d5a-5c58-9231-69604b6e33ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_C" output
+			(at 278.13 213.36 0)
+			(uuid "ab5dce26-fbed-5022-b0ae-b247d47f862e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_A" input
+			(at 278.13 215.9 0)
+			(uuid "0a3b2c02-99d3-5e2a-8972-5bd109f80146")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_B" input
+			(at 278.13 218.44 0)
+			(uuid "126161de-2549-5b21-9d95-a787d3527089")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_C" input
+			(at 278.13 220.98 0)
+			(uuid "cf546207-f802-5d74-a003-e5914c119ff0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HALF_BUS" input
+			(at 278.13 223.52 0)
+			(uuid "db73cf05-c45a-5956-a821-79a440d6fd8f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_A" input
+			(at 224.79 195.58 90)
+			(uuid "62a8c255-57cd-5f8b-8312-501740fcf6c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_B" input
+			(at 242.57 195.58 90)
+			(uuid "6e45c0ed-1047-519f-aa14-0fea4965f7c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_C" input
+			(at 260.35 195.58 90)
+			(uuid "0826d904-176c-5f6f-a7d6-b0ec7827b3a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 363.22 259.08)
+		(size 74.93 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5f2a5a31-1140-5501-aab7-8dc2ec44c163")
+		(property "Sheetname" "Motor 3 inverter and phase feedback"
+			(at 400.69 276.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-3-bridge.kicad_sch"
+			(at 363.22 294.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "BUS+" input
+			(at 387.35 293.37 270)
+			(uuid "29c41ca8-d9be-55f8-99dc-1e56883c4ffc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 406.4 293.37 270)
+			(uuid "7d72ea8a-77e5-5aa3-8e4e-13a6babb2327")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" input
+			(at 363.22 264.16 180)
+			(uuid "433dacb4-b039-5030-9e06-4fd60b3dbd3d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_A" input
+			(at 363.22 266.7 180)
+			(uuid "5f9de651-c72f-5f78-9727-eb64288dc7af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_B" input
+			(at 363.22 269.24 180)
+			(uuid "ea1f07f8-6a1a-5fd4-91e9-ff5deb3718d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_B" input
+			(at 363.22 271.78 180)
+			(uuid "5ee22093-41cb-5567-9c2c-054330398c9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_C" input
+			(at 363.22 274.32 180)
+			(uuid "0bc29e94-f229-598e-b9a9-63ca7aae73f4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_C" input
+			(at 363.22 276.86 180)
+			(uuid "bacc65d9-7178-568e-b793-b34fabc7bbe1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_A" output
+			(at 363.22 279.4 180)
+			(uuid "980153e8-c85d-523a-8255-a6ef507d488f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_B" output
+			(at 363.22 281.94 180)
+			(uuid "4802d769-9b4c-596f-96a9-7229e9f53ee6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_C" output
+			(at 363.22 284.48 180)
+			(uuid "cfce2ba6-f01d-52ed-a7c9-f4ea7c6e32c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "HALF_BUS" output
+			(at 363.22 287.02 180)
+			(uuid "f490eea6-0a81-5b92-adb0-7d742c25e95f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PH_A" bidirectional
+			(at 438.15 267.97 0)
+			(uuid "de72eca2-a59b-5957-8c3b-3527a65ddedf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_B" bidirectional
+			(at 438.15 276.86 0)
+			(uuid "2d585304-8cfd-5008-9997-8e5cbda253d5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_C" bidirectional
+			(at 438.15 285.75 0)
+			(uuid "4aec9f91-c040-5e56-b0c7-cbc7ed98928e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 363.22 195.58)
+		(size 74.93 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6bc8bef4-a1f8-5c63-a1b0-1064a05d2430")
+		(property "Sheetname" "Motor 2 inverter and phase feedback"
+			(at 400.69 212.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-2-bridge.kicad_sch"
+			(at 363.22 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "BUS+" input
+			(at 387.35 229.87 270)
+			(uuid "44d5bb6d-ed4f-5f35-8aa2-e01529ec73be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 406.4 229.87 270)
+			(uuid "de8e16db-6827-59c9-9066-ad90a159f11a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" input
+			(at 363.22 200.66 180)
+			(uuid "65c2fd97-e126-591c-9119-93c5c697e9ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_A" input
+			(at 363.22 203.2 180)
+			(uuid "1bb67ebd-1c54-5bd0-a224-ddac5525a2f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_B" input
+			(at 363.22 205.74 180)
+			(uuid "ac7c1ba5-5796-5a2a-91e7-7233ee349f02")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_B" input
+			(at 363.22 208.28 180)
+			(uuid "7e58dcad-2f50-5e1d-9f7d-f08d1b9281af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_C" input
+			(at 363.22 210.82 180)
+			(uuid "ee8ec56b-6748-5c29-83cc-6129c6c770b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_C" input
+			(at 363.22 213.36 180)
+			(uuid "e34b3cf1-4b1a-5189-8506-934367b871ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_A" output
+			(at 363.22 215.9 180)
+			(uuid "1d561e19-45d6-5e1b-9b29-5a45fdcdfdcf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_B" output
+			(at 363.22 218.44 180)
+			(uuid "8d32b1d1-4c61-5b33-a639-d2c9c5229f85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_C" output
+			(at 363.22 220.98 180)
+			(uuid "412dd4c6-c5a9-5979-95d8-49fa86e647ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "HALF_BUS" output
+			(at 363.22 223.52 180)
+			(uuid "7acccd5f-97d2-5e37-9512-cca64dcd8226")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PH_A" bidirectional
+			(at 438.15 204.47 0)
+			(uuid "fa5e8f03-d744-5b43-8f7d-49182475db92")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_B" bidirectional
+			(at 438.15 213.36 0)
+			(uuid "6f99aa73-42de-5e6e-8453-f816d635c59a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_C" bidirectional
+			(at 438.15 222.25 0)
+			(uuid "f04bcdd7-2f00-54cb-b3ad-aae282265027")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 114.3 44.45)
+		(size 85.09 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7c5c8c1c-19c4-599a-b2d7-5acf903f65b6")
+		(property "Sheetname" "Battery input, rails and current sense"
+			(at 156.84 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 114.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "PACK+" input
+			(at 114.3 54.61 180)
+			(uuid "74ceed09-a166-5726-99ac-fd2a43e4bfcc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 114.3 67.31 180)
+			(uuid "5921580d-1ba8-5d8f-8524-7e064b6a1476")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BUS+" output
+			(at 199.39 54.61 0)
+			(uuid "1369b78a-6c2b-521b-9d45-42fd8e2ef421")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "3V3" output
+			(at 199.39 63.5 0)
+			(uuid "b17f2e92-e495-5f62-8543-e9faeacaa3cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CUR" output
+			(at 199.39 72.39 0)
+			(uuid "3efb3323-78f7-54b1-9ec9-ab9730d18926")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 205.74 322.58)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d2ba7f2a-e18e-5ba6-b2ba-2fb5fd665a8f")
+		(property "Sheetname" "Motor 4 controller and gate driver"
+			(at 241.94 339.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-4-control.kicad_sch"
+			(at 205.74 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "CMD" input
+			(at 205.74 328.93 180)
+			(uuid "33663ac7-ac35-5cb7-8781-1c46c5c97d22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "3V3" input
+			(at 205.74 339.09 180)
+			(uuid "4dcc84bc-4cc1-52f4-af58-81818e4c20dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BUS+" input
+			(at 228.6 356.87 270)
+			(uuid "02d375ef-5b2f-5dec-9059-32735fa4a27c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 247.65 356.87 270)
+			(uuid "548c13e1-5cac-596e-9f2a-037414d007b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" output
+			(at 278.13 327.66 0)
+			(uuid "bde8e763-c359-5372-abbc-f198265f2f16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_A" output
+			(at 278.13 330.2 0)
+			(uuid "371c5c6d-c56f-5189-b7fd-beba422ad3c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_B" output
+			(at 278.13 332.74 0)
+			(uuid "ee8f6ef3-05fd-596a-a61a-0d9b0ca77706")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_B" output
+			(at 278.13 335.28 0)
+			(uuid "bc31c4c6-3436-5773-8674-e588990db5f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GH_C" output
+			(at 278.13 337.82 0)
+			(uuid "75c689d8-c12d-560a-a124-30aa0bfa7af3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GL_C" output
+			(at 278.13 340.36 0)
+			(uuid "3a50805c-0fbd-5877-b58b-379f676c7d5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_A" input
+			(at 278.13 342.9 0)
+			(uuid "c33bb474-a621-5c5a-8231-3325ad958ed6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_B" input
+			(at 278.13 345.44 0)
+			(uuid "efb3a543-f050-58b5-9d7b-20c552c65247")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "EMF_C" input
+			(at 278.13 347.98 0)
+			(uuid "d19ef83a-c93c-579a-92f8-a5328f74bdf6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HALF_BUS" input
+			(at 278.13 350.52 0)
+			(uuid "bbd57cbf-86dc-554c-8874-a795a09c0c2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_A" input
+			(at 224.79 322.58 90)
+			(uuid "83a3f65e-4e09-58d9-af5e-2afe87e9ad0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_B" input
+			(at 242.57 322.58 90)
+			(uuid "347ed9ef-a993-5bd9-a98f-fb5a7bf2d282")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SENSE_C" input
+			(at 260.35 322.58 90)
+			(uuid "b778fa04-eb3a-5084-bcfc-ae3ab9c6fd3f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 363.22 132.08)
+		(size 74.93 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "deaf2db5-86bb-58d0-98d4-02ed32aba801")
+		(property "Sheetname" "Motor 1 inverter and phase feedback"
+			(at 400.69 149.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-1-bridge.kicad_sch"
+			(at 363.22 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "BUS+" input
+			(at 387.35 166.37 270)
+			(uuid "96ccfefd-e36a-5c6f-9a5b-1d4ebb93bb29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 406.4 166.37 270)
+			(uuid "5dc62ed5-2ab1-5b1e-868b-0cdf9e196832")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" input
+			(at 363.22 137.16 180)
+			(uuid "0fb58da1-d704-5a21-b33d-ade947780995")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_A" input
+			(at 363.22 139.7 180)
+			(uuid "e9dd0de2-a5d3-5cf2-81e7-6c1dc53384aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_B" input
+			(at 363.22 142.24 180)
+			(uuid "94de8c28-f5d8-5de9-afe5-7e8c8ad283d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_B" input
+			(at 363.22 144.78 180)
+			(uuid "dcf66de3-1411-5c28-a61a-ef657153e2ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_C" input
+			(at 363.22 147.32 180)
+			(uuid "dc3eb306-bf47-5625-9d9a-be2856ec9c11")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_C" input
+			(at 363.22 149.86 180)
+			(uuid "617e6d6d-e97a-555f-84b4-0792bc6009f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_A" output
+			(at 363.22 152.4 180)
+			(uuid "e4cf4e05-d32f-5868-aeca-55e7eecd628e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_B" output
+			(at 363.22 154.94 180)
+			(uuid "7a1ab458-4c8c-5a5f-a003-9f299150cf4e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_C" output
+			(at 363.22 157.48 180)
+			(uuid "286f67cd-cb6a-54b9-ba3b-cff29e888c84")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "HALF_BUS" output
+			(at 363.22 160.02 180)
+			(uuid "67a5bf88-deb2-58c5-8150-6798e9d41b61")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PH_A" bidirectional
+			(at 438.15 140.97 0)
+			(uuid "c07417e3-8915-5b67-bfdb-e61edf1cbcf6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_B" bidirectional
+			(at 438.15 149.86 0)
+			(uuid "760cd384-50dd-5be0-9030-c0e4a103bf09")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_C" bidirectional
+			(at 438.15 158.75 0)
+			(uuid "df8b52aa-6b4b-5065-b17d-38e0515c8d66")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 363.22 322.58)
+		(size 74.93 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ea9d6e24-b3b1-5499-8316-14d2987870b8")
+		(property "Sheetname" "Motor 4 inverter and phase feedback"
+			(at 400.69 339.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.7 1.7)
+				)
+			)
+		)
+		(property "Sheetfile" "motor-4-bridge.kicad_sch"
+			(at 363.22 358.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "BUS+" input
+			(at 387.35 356.87 270)
+			(uuid "555cc58c-2bd8-52b6-b251-367eb50bac19")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" passive
+			(at 406.4 356.87 270)
+			(uuid "5da94509-d972-579f-828d-0ec6eff3f185")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_A" input
+			(at 363.22 327.66 180)
+			(uuid "505951c6-129e-523f-9a80-e82e503b0075")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_A" input
+			(at 363.22 330.2 180)
+			(uuid "b0eb45b9-dcce-5250-be0f-8b0b6a9291f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_B" input
+			(at 363.22 332.74 180)
+			(uuid "f0a2cb75-5ab1-5650-8ce7-8213677c2001")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_B" input
+			(at 363.22 335.28 180)
+			(uuid "5b5250c5-9bc8-5ad8-b8c2-3dcd10d06863")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GH_C" input
+			(at 363.22 337.82 180)
+			(uuid "4a2f74e4-fa7f-59a7-9f4a-7c050ca0dc53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GL_C" input
+			(at 363.22 340.36 180)
+			(uuid "30ea64c6-7bea-5a99-917a-3a930f656cf7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_A" output
+			(at 363.22 342.9 180)
+			(uuid "e90f1e00-c236-5daf-a675-4902814a4f5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_B" output
+			(at 363.22 345.44 180)
+			(uuid "3117f0a3-e328-55dd-8018-7df4dd8aa3df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "EMF_C" output
+			(at 363.22 347.98 180)
+			(uuid "b1196589-6cad-5244-9954-0997ae33a4d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "HALF_BUS" output
+			(at 363.22 350.52 180)
+			(uuid "9e4bdd89-f8eb-5795-96fe-110c63dd08f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PH_A" bidirectional
+			(at 438.15 331.47 0)
+			(uuid "ef8747d0-ab47-5a4d-ad78-3d1b97164449")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_B" bidirectional
+			(at 438.15 340.36 0)
+			(uuid "50a34535-d2b9-5463-9c8b-95c59b35b2bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PH_C" bidirectional
+			(at 438.15 349.25 0)
+			(uuid "e2f47888-eeb9-5b4a-8c40-67146bdc7a0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "6S Four-in-One ESC"
+				(path "/67141cb6-738a-5869-be0b-b9738af5702c"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

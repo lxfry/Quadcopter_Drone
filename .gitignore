@@ -1,0 +1,34 @@
+# Local editor settings and caches
+.vscode/
+.cache/
+__pycache__/
+*.pyc
+
+# ESP-IDF build output, downloaded components, and config backups in Firmware and TEST
+/Firmware/**/build/
+/TEST/**/build/
+/TEST/**/build.stale-path-backup/
+/Firmware/**/managed_components/
+/TEST/**/managed_components/
+sdkconfig.old
+
+# KiCad local settings, caches, and automatic backups
+*.kicad_prl
+~*.lck
+fp-info-cache
+.history/
+*-backups/
+
+# Generated LaTeX report and build files
+/Report/LateX/*.aux
+/Report/LateX/*.fdb_latexmk
+/Report/LateX/*.fls
+/Report/LateX/*.log
+/Report/LateX/*.out
+/Report/LateX/*.synctex.gz
+/Report/LateX/*.toc
+/Report/LateX/main.pdf
+
+# Office temporary lock files
+~$*
+

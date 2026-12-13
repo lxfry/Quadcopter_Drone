@@ -1,6 +1,11 @@
 option(UAV_UART_LOOPBACK_TEST "Build the standalone UART hardware loopback app" OFF)
 option(UAV_CRSF_LOOPBACK_TEST "Build the standalone CRSF hardware integration test" OFF)
 option(UAV_CRSF_TELEMETRY_TEST "Build the receive-only CRSF telemetry diagnostic app" OFF)
+option(UAV_AUX5_BENCH_HOLD "Hold the last valid AUX5 sample for USB bench use only, unsuitable for powered propulsion" OFF)
+
+if(UAV_AUX5_BENCH_HOLD AND (UAV_UART_LOOPBACK_TEST OR UAV_CRSF_LOOPBACK_TEST OR UAV_CRSF_TELEMETRY_TEST))
+    message(FATAL_ERROR "UAV_AUX5_BENCH_HOLD requires the ESP-NOW receiver application")
+endif()
 
 if((UAV_UART_LOOPBACK_TEST AND UAV_CRSF_LOOPBACK_TEST) OR
    (UAV_CRSF_TELEMETRY_TEST AND (UAV_UART_LOOPBACK_TEST OR UAV_CRSF_LOOPBACK_TEST)))
@@ -37,3 +42,7 @@ idf_component_register(
         nvs_flash
         freertos
 )
+
+if(UAV_AUX5_BENCH_HOLD)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE UAV_AUX5_BENCH_HOLD=1)
+endif()

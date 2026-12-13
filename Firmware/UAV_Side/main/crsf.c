@@ -34,6 +34,39 @@ uint8_t crsf_crc8_dvb_s2(const uint8_t *data, size_t size)
     return crc;
 }
 
+bool crsf_encode_rc_channels(const uint16_t channels[CRSF_RC_CHANNEL_COUNT],
+                             uint8_t frame[CRSF_RC_FRAME_SIZE])
+{
+    if (channels == NULL || frame == NULL) {
+        return false;
+    }
+    for (size_t i = 0; i < CRSF_RC_CHANNEL_COUNT; ++i) {
+        if (channels[i] > CRSF_RC_CHANNEL_MAX) {
+            return false;
+        }
+    }
+
+    frame[0] = CRSF_SERIAL_SYNC_BYTE;
+    frame[1] = CRSF_RC_FRAME_SIZE - CRSF_FRAME_PREFIX_SIZE;
+    frame[2] = CRSF_FRAME_TYPE_RC_CHANNELS_PACKED;
+
+    uint32_t pending = 0;
+    unsigned int bits = 0;
+    size_t position = CRSF_SHORT_HEADER_SIZE;
+    for (size_t i = 0; i < CRSF_RC_CHANNEL_COUNT; ++i) {
+        pending |= (uint32_t)channels[i] << bits;
+        bits += CRSF_RC_CHANNEL_BITS;
+        // Channels and bytes are emitted least-significant bits first.
+        while (bits >= 8) {
+            frame[position++] = (uint8_t)pending;
+            pending >>= 8;
+            bits -= 8;
+        }
+    }
+    frame[position] = crsf_crc8_dvb_s2(frame + CRSF_FRAME_PREFIX_SIZE, 1 + CRSF_RC_PAYLOAD_SIZE);
+    return true;
+}
+
 bool crsf_validate_frame(const uint8_t *frame, size_t size)
 {
     if (frame == NULL || size < CRSF_FRAME_SIZE_MIN || size > CRSF_FRAME_SIZE_MAX) {

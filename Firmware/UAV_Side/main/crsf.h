@@ -40,9 +40,25 @@ bool crsf_parse_frame(const uint8_t *frame, size_t size, crsf_parsed_frame_t *ou
 
 enum {
     CRSF_FRAME_TYPE_BATTERY_SENSOR = 0x08,
+    CRSF_FRAME_TYPE_RC_CHANNELS_PACKED = 0x16,
     CRSF_FRAME_TYPE_ATTITUDE = 0x1E,
     CRSF_FRAME_TYPE_FLIGHT_MODE = 0x21,
 };
+
+enum {
+    CRSF_RC_CHANNEL_COUNT = 16,
+    CRSF_RC_CHANNEL_BITS = 11,
+    CRSF_RC_CHANNEL_MAX = (1 << CRSF_RC_CHANNEL_BITS) - 1,
+    CRSF_RC_PAYLOAD_SIZE = CRSF_RC_CHANNEL_COUNT * CRSF_RC_CHANNEL_BITS / 8,
+    CRSF_RC_FRAME_SIZE = CRSF_FRAME_SIZE_MIN + CRSF_RC_PAYLOAD_SIZE,
+};
+
+/* Encode 16 raw channel values in wire order for the flight controller.
+ * The caller supplies non-overlapping arrays of the indicated sizes.
+ * Return false for a NULL argument or a value above 11 bits, leaving frame unchanged.
+ */
+bool crsf_encode_rc_channels(const uint16_t channels[CRSF_RC_CHANNEL_COUNT],
+                             uint8_t frame[CRSF_RC_FRAME_SIZE]);
 
 /* Attitude angles in radians, within [-pi, pi]. */
 typedef struct {

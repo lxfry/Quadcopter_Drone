@@ -42,7 +42,8 @@ From an ESP-IDF-enabled terminal in the project directory, select a build below.
 
 | Mode | Build command |
 | --- | --- |
-| Default ESP-NOW receiver and buzzer | `idf.py -B build/esp-now build` |
+| Default ESP-NOW receiver and buzzer | `idf.py -B build/esp-now -D UAV_AUX5_BENCH_HOLD=OFF build` |
+| USB-only AUX5 bench hold | `idf.py -B build/aux5-bench -D UAV_AUX5_BENCH_HOLD=ON build` |
 | Raw UART hardware loopback | `idf.py -B build/uart-loopback -D UAV_UART_LOOPBACK_TEST=ON build` |
 | CRSF hardware integration loopback | `idf.py -B build/crsf-loopback -D UAV_CRSF_LOOPBACK_TEST=ON build` |
 | Receive-only CRSF telemetry | `idf.py -B build/crsf-telemetry -D UAV_CRSF_TELEMETRY_TEST=ON build` |
@@ -54,6 +55,12 @@ idf.py -B build/crsf-telemetry -p COM_PORT flash monitor
 ```
 
 The console uses UART0 at 115200 baud. All three diagnostics use UART1 with non-inverted 8N1, no flow control, and 420000 baud in the current source.
+
+### USB-only AUX5 bench hold
+
+**Unsuitable for powered propulsion.** Use USB power for the flight controller with propulsion power disconnected. Confirm AETR channel order and leave AUX5 unassigned in Betaflight's Modes tab. Leave the Betaflight failsafe configuration as set.
+
+Both receiver builds wait for a valid RT report before sending CRSF at 50 Hz. The default build stops sending when the latest valid report reaches 250 ms of age. The bench build repeats the last valid RT on AUX5 until a new valid report arrives or the receiver restarts. This keeps AUX5 visible when a stationary input produces no reports, and it also keeps CRSF frames flowing if the Xbox or ESP-NOW link is lost. The startup console identifies the bench build.
 
 ## ESP-NOW bench test
 

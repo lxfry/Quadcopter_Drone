@@ -12,9 +12,9 @@
  * The main loop processes queued reports, updates the buzzer, and prints
  * each report. Reception and processing therefore run separately.
  *
- * This is a communication bench-test application, not a flight controller.
- * The buzzer retains its last state until another report is processed;
- * no link-loss timeout is implemented.
+ * A separate task sends right-trigger samples as CRSF AUX5 on UART1.
+ * The default build expires old samples. The USB bench build holds the last sample.
+ * The buzzer retains its last state until another report is processed.
 */
 
 
@@ -27,16 +27,21 @@
 
 #include "freertos/FreeRTOS.h"      // FreeRTOS types and constants such as BaseType_t, pdPASS, and portMAX_DELAY.
 #include "freertos/queue.h"         // Task functions such as xTaskCreate().
+#include "freertos/task.h"
 
 #include "esp_err.h"                // ESP-IDF error codes and helpers such as ESP_OK, ESP_ERROR_CHECK(), and esp_err_to_name().
 #include "esp_event.h"              // Creates the default event loop used for Wi-Fi system notifications.
 #include "esp_mac.h"
 #include "esp_netif.h"              // Provides esp_netif_init() to initialize the network stack infrastructure
 #include "esp_now.h"                // Initializes ESP-NOW, registers the receiver, and sends controller reports
+#include "esp_timer.h"
 #include "esp_wifi.h"               // Configures and starts the Wi-Fi driver and radio required by ESP-NOW
 #include "nvs_flash.h"              // Initializes persistent flash storage used by the wireless subsystem. Allow you to use nvs_flash_init()
 
 #include "driver/ledc.h"            // LEDC Hardware peripheral allowing PWM generation
+
+#include "crsf.h"
+#include "uart_interface.h"
 
 
 
@@ -45,10 +50,111 @@
 
 typedef struct {
     char text[MESSAGE_BUFFER_SIZE];     // Buffer holding the message characters and final '\0'.
+    int64_t received_us;
 } received_message_t;                   // Name of this new type.
 
 static QueueHandle_t receive_queue;
 
+enum {
+    XBOX_RT_MAX = 1023,
+    CRSF_BAUD_RATE = 420000,
+    CRSF_TX_PERIOD_MS = 20,
+    CONTROLLER_TIMEOUT_US = 250000,
+    CRSF_CHANNEL_LOW = 172,
+    CRSF_CHANNEL_CENTER = 992,
+    CRSF_CHANNEL_HIGH = 1811,
+    CRSF_AUX5_INDEX = 8, // First four channels are flight controls. AUX5 is channel 9.
+};
+
+typedef struct {
+    uint16_t value;
+    int64_t received_us;
+} right_trigger_sample_t;
+
+static QueueHandle_t right_trigger_queue;
+
+static bool parse_right_trigger(const char *text, uint16_t *value)
+{
+    const char digits[] = "0123456789";
+    const char report_prefix[] = "Report=";
+    const char trigger_prefix[] = " | LT=";
+    const char rt_prefix[] = " RT=";
+    if (strncmp(text, report_prefix, sizeof(report_prefix) - 1) != 0) {
+        return false;
+    }
+
+    const char *sequence = text + sizeof(report_prefix) - 1;
+    size_t sequence_length = strspn(sequence, digits);
+    if (sequence_length == 0 ||
+        strncmp(sequence + sequence_length, trigger_prefix, sizeof(trigger_prefix) - 1) != 0) {
+        return false;
+    }
+
+    const char *lt = sequence + sequence_length + sizeof(trigger_prefix) - 1;
+    size_t lt_length = strspn(lt, digits);
+    if (lt_length == 0 || strncmp(lt + lt_length, rt_prefix, sizeof(rt_prefix) - 1) != 0) {
+        return false;
+    }
+
+    const char *rt = lt + lt_length + sizeof(rt_prefix) - 1;
+    size_t rt_length = strspn(rt, digits);
+    if (rt_length == 0 || strncmp(rt + rt_length, " | L=(", sizeof(" | L=(") - 1) != 0) {
+        return false;
+    }
+
+    unsigned int parsed = 0;
+    for (size_t i = 0; i < rt_length; ++i) {
+        parsed = parsed * 10 + (unsigned int)(rt[i] - '0');
+        if (parsed > XBOX_RT_MAX) {
+            return false;
+        }
+    }
+    *value = (uint16_t)parsed;
+    return true;
+}
+
+static void crsf_tx_task(void *arg)
+{
+    (void)arg;
+    uint16_t channels[CRSF_RC_CHANNEL_COUNT];
+    for (size_t i = 0; i < CRSF_RC_CHANNEL_COUNT; ++i) {
+        channels[i] = CRSF_CHANNEL_LOW;
+    }
+    // AETR wire order: roll, pitch and yaw centered, throttle low (channel 3).
+    channels[0] = CRSF_CHANNEL_CENTER;
+    channels[1] = CRSF_CHANNEL_CENTER;
+    channels[3] = CRSF_CHANNEL_CENTER;
+
+    const TickType_t period = pdMS_TO_TICKS(CRSF_TX_PERIOD_MS);
+    TickType_t last_wake = xTaskGetTickCount();
+    while (true) {
+        if (xTaskDelayUntil(&last_wake, period) == pdFALSE) {
+            // Skip a missed slot rather than sending catch-up frames.
+            last_wake = xTaskGetTickCount();
+            continue;
+        }
+
+        right_trigger_sample_t sample;
+        if (xQueuePeek(right_trigger_queue, &sample, 0) != pdTRUE) {
+            continue;
+        }
+#ifndef UAV_AUX5_BENCH_HOLD
+        if (esp_timer_get_time() - sample.received_us >= CONTROLLER_TIMEOUT_US) {
+            continue;
+        }
+#endif
+
+        const uint32_t span = CRSF_CHANNEL_HIGH - CRSF_CHANNEL_LOW;
+        channels[CRSF_AUX5_INDEX] = (uint16_t)(CRSF_CHANNEL_LOW +
+                                               (sample.value * span + XBOX_RT_MAX / 2) / XBOX_RT_MAX);
+        uint8_t frame[CRSF_RC_FRAME_SIZE];
+        if (crsf_encode_rc_channels(channels, frame) &&
+            uart_interface_write(UART_NUM_1, frame, sizeof(frame)) != (int)sizeof(frame)) {
+            // Leave a full interval after an incomplete write before the next frame.
+            last_wake = xTaskGetTickCount();
+        }
+    }
+}
 
 
 
@@ -153,6 +259,7 @@ static void receive_callback(const esp_now_recv_info_t *info, const uint8_t *dat
     }
 
     received_message_t message = {0};
+    message.received_us = esp_timer_get_time();
 
     // ESP-NOW supplies bytes and a length, not necessarily a C string.
     memcpy(message.text, data, (size_t)length);
@@ -213,6 +320,22 @@ void app_main(void)
     receive_queue = xQueueCreate(10, sizeof(received_message_t));       // Create a queue holding up to 10 message structures. 
     ESP_ERROR_CHECK(receive_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);   // Abort if allocating the queue failed.
 
+    // An empty mailbox represents inactive input until the first valid report.
+    right_trigger_queue = xQueueCreate(1, sizeof(right_trigger_sample_t));
+    ESP_ERROR_CHECK(right_trigger_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);
+
+    const uart_interface_config_t crsf_uart = {
+        .port = UART_NUM_1,
+        .tx_gpio = 17,
+        .rx_gpio = 16,
+        .baud_rate = CRSF_BAUD_RATE,
+    };
+    ESP_ERROR_CHECK(uart_interface_init(&crsf_uart));
+
+    const BaseType_t task_created = xTaskCreate(crsf_tx_task, "crsf_tx", 3072, NULL,
+                                              tskIDLE_PRIORITY + 2, NULL);
+    ESP_ERROR_CHECK(task_created == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
+
     wireless_init();    // Start Wi-Fi and ESP-NOW, and register the receive callback.
 
     uint8_t mac[6];
@@ -220,12 +343,19 @@ void app_main(void)
 
     printf("UAV station MAC: " MACSTR "\n", MAC2STR(mac));
     printf("Listening for ESP-NOW messages on channel %d\n", ESPNOW_CHANNEL);
+#ifdef UAV_AUX5_BENCH_HOLD
+    puts("AUX5 BENCH ONLY: unsuitable for powered propulsion. Holds the last valid RT after link loss.");
+#endif
 
     received_message_t message;
 
     while (1) {
         if (xQueueReceive(receive_queue, &message, portMAX_DELAY) == pdTRUE) {  // Wait for a queued message, copy it into message, and remove it from the queue.
-            
+            right_trigger_sample_t sample = {.received_us = message.received_us};
+            if (parse_right_trigger(message.text, &sample.value)) {
+                xQueueOverwrite(right_trigger_queue, &sample);
+            }
+
             // Buzz if A pressed
             buzzer_set(a_button_pressed(message.text));
             

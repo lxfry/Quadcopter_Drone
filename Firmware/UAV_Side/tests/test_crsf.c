@@ -18,6 +18,29 @@ static void test_crc(void)
     assert(crsf_crc8_dvb_s2(NULL, sizeof(check)) == 0);
 }
 
+static void test_encode_rc_channels(void)
+{
+    uint16_t channels[CRSF_RC_CHANNEL_COUNT] = {
+        0, 1, 172, 992, 1811, 2047, 0x555, 0x2AA, 42, 1023, 1024, 73, 1700, 2, 512, 1536,
+    };
+    // Fixed vector calculated from the concatenated 11-bit fields and polynomial CRC.
+    const uint8_t expected[] = {
+        0xC8, 0x18, 0x16, 0x00, 0x08, 0x00, 0x2B, 0xC0, 0x37, 0xF1, 0xFF, 0x57, 0x55,
+        0x55, 0x2A, 0xF8, 0x1F, 0x00, 0x93, 0x40, 0x6A, 0x01, 0x00, 0x08, 0xC0, 0xF8,
+    };
+    uint8_t frame[CRSF_RC_FRAME_SIZE];
+    assert(sizeof(frame) == sizeof(expected));
+    assert(crsf_encode_rc_channels(channels, frame));
+    assert(memcmp(frame, expected, sizeof(expected)) == 0);
+    assert(crsf_validate_frame(frame, sizeof(frame)));
+
+    assert(!crsf_encode_rc_channels(NULL, frame));
+    assert(!crsf_encode_rc_channels(channels, NULL));
+    channels[CRSF_RC_CHANNEL_COUNT - 1] = CRSF_RC_CHANNEL_MAX + 1;
+    assert(!crsf_encode_rc_channels(channels, frame));
+    assert(memcmp(frame, expected, sizeof(expected)) == 0);
+}
+
 static void test_valid_frames(void)
 {
     const uint8_t minimum[] = {0xC8, 2, 0x00, 0x00};
@@ -643,6 +666,7 @@ int main(void)
 {
     unsigned int passed = 0;
     RUN_TEST(test_crc, passed);
+    RUN_TEST(test_encode_rc_channels, passed);
     RUN_TEST(test_valid_frames, passed);
     RUN_TEST(test_corrupted_frames, passed);
     RUN_TEST(test_invalid_lengths, passed);

@@ -44,6 +44,7 @@ From an ESP-IDF-enabled terminal in the project directory, select a build below.
 | --- | --- |
 | Default ESP-NOW receiver and buzzer | `idf.py -B build/esp-now -D UAV_AUX5_BENCH_HOLD=OFF build` |
 | USB-only AUX5 bench hold | `idf.py -B build/aux5-bench -D UAV_AUX5_BENCH_HOLD=ON build` |
+| Supervised AETR throttle | `idf.py -B build/throttle -D UAV_OPERATIONAL_THROTTLE=ON -D UAV_XBOX_TX_MAC=XX:XX:XX:XX:XX:XX build` |
 | Raw UART hardware loopback | `idf.py -B build/uart-loopback -D UAV_UART_LOOPBACK_TEST=ON build` |
 | CRSF hardware integration loopback | `idf.py -B build/crsf-loopback -D UAV_CRSF_LOOPBACK_TEST=ON build` |
 | Receive-only CRSF telemetry | `idf.py -B build/crsf-telemetry -D UAV_CRSF_TELEMETRY_TEST=ON build` |
@@ -61,6 +62,14 @@ The console uses UART0 at 115200 baud. All three diagnostics use UART1 with non-
 **Unsuitable for powered propulsion.** Use USB power for the flight controller with propulsion power disconnected. Confirm AETR channel order and leave AUX5 unassigned in Betaflight's Modes tab. Leave the Betaflight failsafe configuration as set.
 
 Both receiver builds wait for a valid RT report before sending CRSF at 50 Hz. The default build stops sending when the latest valid report reaches 250 ms of age. The bench build repeats the last valid RT on AUX5 until a new valid report arrives or the receiver restarts. This keeps AUX5 visible when a stationary input produces no reports, and it also keeps CRSF frames flowing if the Xbox or ESP-NOW link is lost. The startup console identifies the bench build.
+
+### Supervised throttle
+
+Build the companion Xbox transmitter with `-D UAV_XBOX_SUPERVISED=ON`. Use its startup station MAC as `UAV_XBOX_TX_MAC` and verify the transmitter's `receiver_mac` matches the UAV. The first line of the report stays the same. A second line carries the USB-session ID and a sequence number, renewed only after a successful USB `GET_STATUS` transfer. A stationary input can then remain visible while the controller is responsive. MAC filtering identifies the intended board on the bench. The current ESP-NOW link is unencrypted.
+
+With the LiPo disconnected, use Betaflight's Receiver tab to verify AETR order, throttle on channel 3, the arm request on AUX1, and that roll, pitch and yaw remain centered. The receiver requires a released LB+RB chord to be observed first. Hold LB+RB with RT fully released for at least 100 ms before moving RT. Releasing either shoulder button lowers both throttle and AUX1. Betaflight owns the actual arming decision and its existing failsafe configuration.
+
+The receiver stops sending CRSF after 250 ms without a fresh, accepted update. An expired link or new session clears the arm request and requires a new release and press. The transmitter starts a new session after USB reconnect or releasing the chord, so a release between updates still clears the request. The receiver tolerates isolated packet loss within the timeout. USB unplug, transmitter reset, RF interruption, and stationary-input behavior still require LiPo-disconnected hardware verification before considering powered operation. A USB status response proves the device answers control transfers. It cannot certify that the controller's internal input-report logic is functioning.
 
 ## ESP-NOW bench test
 

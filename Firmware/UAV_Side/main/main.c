@@ -12,8 +12,8 @@
  * The main loop processes queued reports, updates the buzzer, and prints
  * each report. Reception and processing therefore run separately.
  *
- * A separate task sends right-trigger samples as CRSF AUX5 on UART1.
- * The default build expires old samples. The USB bench build holds the last sample.
+ * A separate task sends right-trigger samples on CRSF UART1. The default maps
+ * RT to AUX5 and expires old samples. USB bench hold and throttle are opt-in.
  * The buzzer retains its last state until another report is processed.
 */
 
@@ -42,6 +42,9 @@
 
 #include "crsf.h"
 #include "uart_interface.h"
+#ifdef UAV_OPERATIONAL_THROTTLE
+#include "throttle_control.h"
+#endif
 
 
 
@@ -64,14 +67,24 @@ enum {
     CRSF_CHANNEL_CENTER = 992,
     CRSF_CHANNEL_HIGH = 1811,
     CRSF_AUX5_INDEX = 8, // First four channels are flight controls. AUX5 is channel 9.
+#ifdef UAV_OPERATIONAL_THROTTLE
+    CRSF_THROTTLE_INDEX = 2, // AETR channel 3.
+    CRSF_ARM_INDEX = 4, // AUX1.
+    THROTTLE_QUEUE_DEPTH = 10,
+#endif
 };
 
+#ifdef UAV_OPERATIONAL_THROTTLE
+static uint8_t xbox_tx_mac[6];
+static QueueHandle_t throttle_queue;
+#else
 typedef struct {
     uint16_t value;
     int64_t received_us;
 } right_trigger_sample_t;
 
 static QueueHandle_t right_trigger_queue;
+#endif
 
 static bool parse_right_trigger(const char *text, uint16_t *value)
 {
@@ -113,6 +126,44 @@ static bool parse_right_trigger(const char *text, uint16_t *value)
     return true;
 }
 
+#ifdef UAV_OPERATIONAL_THROTTLE
+static bool read_hex_word(const char **cursor, uint32_t *value)
+{
+    uint32_t word = 0;
+    const char *text = *cursor;
+    for (size_t i = 0; i < 8; ++i) {
+        const char c = *text++;
+        if (c >= '0' && c <= '9') {
+            word = (word << 4) | (uint32_t)(c - '0');
+        } else if (c >= 'a' && c <= 'f') {
+            word = (word << 4) | (uint32_t)(c - 'a' + 10);
+        } else {
+            return false;
+        }
+    }
+    *cursor = text;
+    *value = word;
+    return true;
+}
+
+static bool parse_link_update(const char *text, throttle_sample_t *sample)
+{
+    const char *link = strchr(text, '\n');
+    if (link == NULL || strncmp(link, "\nLink=", sizeof("\nLink=") - 1) != 0) {
+        return false;
+    }
+    link += sizeof("\nLink=") - 1;
+    return read_hex_word(&link, &sample->session) && *link++ == ':' &&
+           read_hex_word(&link, &sample->sequence) && strcmp(link, "\n") == 0;
+}
+#endif
+
+static uint16_t scale_right_trigger(uint16_t rt)
+{
+    const uint32_t span = CRSF_CHANNEL_HIGH - CRSF_CHANNEL_LOW;
+    return (uint16_t)(CRSF_CHANNEL_LOW + (rt * span + XBOX_RT_MAX / 2) / XBOX_RT_MAX);
+}
+
 static void crsf_tx_task(void *arg)
 {
     (void)arg;
@@ -125,6 +176,9 @@ static void crsf_tx_task(void *arg)
     channels[1] = CRSF_CHANNEL_CENTER;
     channels[3] = CRSF_CHANNEL_CENTER;
 
+#ifdef UAV_OPERATIONAL_THROTTLE
+    throttle_control_t control = {0};
+#endif
     const TickType_t period = pdMS_TO_TICKS(CRSF_TX_PERIOD_MS);
     TickType_t last_wake = xTaskGetTickCount();
     while (true) {
@@ -134,6 +188,21 @@ static void crsf_tx_task(void *arg)
             continue;
         }
 
+#ifdef UAV_OPERATIONAL_THROTTLE
+        uint16_t rt;
+        bool arm_requested;
+        // Expire the previous state before processing a backlog of reports.
+        (void)throttle_control_output(&control, esp_timer_get_time(), &rt, &arm_requested);
+        throttle_sample_t sample;
+        for (size_t i = 0; i < THROTTLE_QUEUE_DEPTH && xQueueReceive(throttle_queue, &sample, 0) == pdTRUE; ++i) {
+            throttle_control_accept(&control, &sample, esp_timer_get_time());
+        }
+        if (!throttle_control_output(&control, esp_timer_get_time(), &rt, &arm_requested)) {
+            continue;
+        }
+        channels[CRSF_THROTTLE_INDEX] = scale_right_trigger(rt);
+        channels[CRSF_ARM_INDEX] = arm_requested ? CRSF_CHANNEL_HIGH : CRSF_CHANNEL_LOW;
+#else
         right_trigger_sample_t sample;
         if (xQueuePeek(right_trigger_queue, &sample, 0) != pdTRUE) {
             continue;
@@ -144,9 +213,8 @@ static void crsf_tx_task(void *arg)
         }
 #endif
 
-        const uint32_t span = CRSF_CHANNEL_HIGH - CRSF_CHANNEL_LOW;
-        channels[CRSF_AUX5_INDEX] = (uint16_t)(CRSF_CHANNEL_LOW +
-                                               (sample.value * span + XBOX_RT_MAX / 2) / XBOX_RT_MAX);
+        channels[CRSF_AUX5_INDEX] = scale_right_trigger(sample.value);
+#endif
         uint8_t frame[CRSF_RC_FRAME_SIZE];
         if (crsf_encode_rc_channels(channels, frame) &&
             uart_interface_write(UART_NUM_1, frame, sizeof(frame)) != (int)sizeof(frame)) {
@@ -194,8 +262,8 @@ static void pwm_init(void)
 }
 
 
-// Return true if the received button list contains button A.
-static bool a_button_pressed(const char *text)
+// Match a complete token in the received button list.
+static bool button_pressed(const char *text, const char *name)
 {
     const char *buttons = strstr(text, "Buttons=");         // Check if there is "Buttons=" inside the text, character per character
     if (buttons == NULL) {
@@ -203,11 +271,12 @@ static bool a_button_pressed(const char *text)
     }
 
     buttons += strlen("Buttons=");          // Move the pointer toward directly after "Buttons="
+    size_t name_length = strlen(name);
 
     while (*buttons != '\0' && *buttons != '\r' && *buttons != '\n') {
         size_t length = strcspn(buttons, ",\r\n");          // Return the length before a coma, carriage return (\r), and newline (\n)
 
-        if (length == 1 && buttons[0] == 'A') {
+        if (length == name_length && memcmp(buttons, name, length) == 0) {
             return true;
         }
 
@@ -257,6 +326,12 @@ static void receive_callback(const esp_now_recv_info_t *info, const uint8_t *dat
     if (info == NULL || data == NULL || length <= 0 || length >= MESSAGE_BUFFER_SIZE) {
         return;
     }
+#ifdef UAV_OPERATIONAL_THROTTLE
+    if (info->src_addr == NULL || memcmp(info->src_addr, xbox_tx_mac, sizeof(xbox_tx_mac)) != 0 ||
+        memchr(data, '\0', (size_t)length) != NULL) {
+        return;
+    }
+#endif
 
     received_message_t message = {0};
     message.received_us = esp_timer_get_time();
@@ -320,9 +395,18 @@ void app_main(void)
     receive_queue = xQueueCreate(10, sizeof(received_message_t));       // Create a queue holding up to 10 message structures. 
     ESP_ERROR_CHECK(receive_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);   // Abort if allocating the queue failed.
 
+#ifdef UAV_OPERATIONAL_THROTTLE
+    const int mac_parts = sscanf(UAV_XBOX_TX_MAC, "%2hhx:%2hhx:%2hhx:%2hhx:%2hhx:%2hhx",
+                                &xbox_tx_mac[0], &xbox_tx_mac[1], &xbox_tx_mac[2],
+                                &xbox_tx_mac[3], &xbox_tx_mac[4], &xbox_tx_mac[5]);
+    ESP_ERROR_CHECK(mac_parts == 6 ? ESP_OK : ESP_ERR_INVALID_MAC);
+    throttle_queue = xQueueCreate(THROTTLE_QUEUE_DEPTH, sizeof(throttle_sample_t));
+    ESP_ERROR_CHECK(throttle_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);
+#else
     // An empty mailbox represents inactive input until the first valid report.
     right_trigger_queue = xQueueCreate(1, sizeof(right_trigger_sample_t));
     ESP_ERROR_CHECK(right_trigger_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);
+#endif
 
     const uart_interface_config_t crsf_uart = {
         .port = UART_NUM_1,
@@ -346,18 +430,29 @@ void app_main(void)
 #ifdef UAV_AUX5_BENCH_HOLD
     puts("AUX5 BENCH ONLY: unsuitable for powered propulsion. Holds the last valid RT after link loss.");
 #endif
+#ifdef UAV_OPERATIONAL_THROTTLE
+    printf("AETR throttle with AUX1 arm request. Waiting for supervised Xbox transmitter %s.\n", UAV_XBOX_TX_MAC);
+#endif
 
     received_message_t message;
 
     while (1) {
         if (xQueueReceive(receive_queue, &message, portMAX_DELAY) == pdTRUE) {  // Wait for a queued message, copy it into message, and remove it from the queue.
+#ifdef UAV_OPERATIONAL_THROTTLE
+            throttle_sample_t sample = {.received_us = message.received_us};
+            if (parse_right_trigger(message.text, &sample.rt) && parse_link_update(message.text, &sample)) {
+                sample.arm_pressed = button_pressed(message.text, "LB") && button_pressed(message.text, "RB");
+                (void)xQueueSend(throttle_queue, &sample, 0);
+            }
+#else
             right_trigger_sample_t sample = {.received_us = message.received_us};
             if (parse_right_trigger(message.text, &sample.value)) {
                 xQueueOverwrite(right_trigger_queue, &sample);
             }
+#endif
 
             // Buzz if A pressed
-            buzzer_set(a_button_pressed(message.text));
+            buzzer_set(button_pressed(message.text, "A"));
             
             // The firmware of the sender already includes a newline.
             printf("%s", message.text);

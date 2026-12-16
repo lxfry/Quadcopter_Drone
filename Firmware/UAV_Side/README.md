@@ -65,7 +65,7 @@ Both receiver builds wait for a valid RT report before sending CRSF at 50 Hz. Th
 
 ### Supervised throttle
 
-Build the companion Xbox transmitter with `-D UAV_XBOX_SUPERVISED=ON`. Use its startup station MAC as `UAV_XBOX_TX_MAC` and verify the transmitter's `receiver_mac` matches the UAV. The first line of the report stays the same. A second line carries the USB-session ID and a sequence number, renewed only after a successful USB `GET_STATUS` transfer. A stationary input can then remain visible while the controller is responsive. MAC filtering identifies the intended board on the bench. The current ESP-NOW link is unencrypted.
+Build the companion Xbox transmitter with `idf.py build` from `Firmware/XBOX-Controller_Side`. USB supervision is built in. Use its startup station MAC as `UAV_XBOX_TX_MAC` and verify the transmitter's `receiver_mac` matches the UAV. The first line of the report stays the same. A second line carries the USB-session ID and a sequence number, renewed only after a successful USB `GET_STATUS` transfer. A stationary input can then remain visible while the controller is responsive. MAC filtering identifies the intended board on the bench. The current ESP-NOW link is unencrypted.
 
 With the LiPo disconnected, use Betaflight's Receiver tab to verify AETR order, throttle on channel 3, the arm request on AUX1, and that roll, pitch and yaw remain centered. The receiver requires a released LB+RB chord to be observed first. Hold LB+RB with RT fully released for at least 100 ms before moving RT. Releasing either shoulder button lowers both throttle and AUX1. Betaflight owns the actual arming decision and its existing failsafe configuration.
 

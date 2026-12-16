@@ -17,11 +17,9 @@
 
 /* The <...> are for the standard C library
 the "..." are for ESP-IDF, FreeRTOS or the USB Host*/
-#ifdef UAV_XBOX_SUPERVISED
 #include <inttypes.h>
 #include "esp_mac.h"
 #include "esp_random.h"
-#endif
 
 #include <stdio.h>                  // Standard C input/output, such as printf().
 #include <string.h>                 // memcpy(), used to copy Xbox startup bytes into the USB transfer buffer.
@@ -117,11 +115,7 @@ static int read_stick_axis(const uint8_t *bytes) {
 
 // Format and submit a validated controller report over ESP-NOW
 // The caller has already validated the report length and header.
-static void send_report(const uint8_t *report
-#ifdef UAV_XBOX_SUPERVISED
-                        , uint32_t session, uint32_t sequence
-#endif
-)
+static void send_report(const uint8_t *report, uint32_t session, uint32_t sequence)
 {
     static const struct {   // Structure of a button
         const char *name;
@@ -192,7 +186,6 @@ static void send_report(const uint8_t *report
         return;
     }
 
-#ifdef UAV_XBOX_SUPERVISED
     const size_t remaining = sizeof(message) - (size_t)length;
     const int link_length = snprintf(message + length, remaining, "Link=%08" PRIx32 ":%08" PRIx32 "\n",
                                      session, sequence);
@@ -200,7 +193,6 @@ static void send_report(const uint8_t *report
         return;
     }
     length += link_length;
-#endif
 
     esp_err_t err = esp_now_send(       // Send the message through ESP-NOW
         receiver_mac,
@@ -275,7 +267,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
     usb_transfer_t *output = NULL;
     bool input_pending = false;
     bool output_pending = false;
-#ifdef UAV_XBOX_SUPERVISED
     usb_transfer_t *probe = NULL;
     bool probe_pending = false;
     bool probe_started = false;
@@ -287,7 +278,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
     const TickType_t probe_period = pdMS_TO_TICKS(50);
     const TickType_t probe_deadline = pdMS_TO_TICKS(100);
     TickType_t probe_started_at = xTaskGetTickCount();
-#endif
     size_t command = 0;             // Index of the next startup command to send
 
     // Track this device so the USB event callback can flag its disconnection.
@@ -307,7 +297,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
     }
 
 
-#ifdef UAV_XBOX_SUPERVISED
     // Each supervised update is contingent on a new USB device response.
     const int status_size = sizeof(usb_setup_packet_t) + 2;
     err = usb_host_transfer_alloc((size_t)status_size, 0, &probe);
@@ -321,7 +310,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
     probe->context = &probe_pending;
     usb_setup_packet_t *setup = (usb_setup_packet_t *)probe->data_buffer;
     USB_SETUP_PACKET_INIT_GET_STATUS(setup);
-#endif
 
     // Give the completion callback the address of each transfer's pending flag
     // so it can clear that flag when the transfer finishes.
@@ -362,14 +350,10 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
 
         // Wait for USB events and run callbacks for completed transfers
         // or device notifications such as disconnection.
-#ifdef UAV_XBOX_SUPERVISED
         err = usb_host_client_handle_events(client, pdMS_TO_TICKS(10));
         if (err == ESP_ERR_TIMEOUT) {
             err = ESP_OK;
         }
-#else
-        err = usb_host_client_handle_events(client, portMAX_DELAY);
-#endif
         if (err != ESP_OK || xbox_disconnected) {
             break;
         }
@@ -392,7 +376,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
             const uint8_t *report = input->data_buffer;
 
             if (input->actual_num_bytes == 48 && report[0] == 0x20 && report[1] == 0x00 && report[3] == 0x2C) {
-#ifdef UAV_XBOX_SUPERVISED
                 const uint16_t arm_buttons = 0x3000; // LB and RB.
                 const bool arm_held = (read_u16_le(report + 4) & arm_buttons) == arm_buttons;
                 if (arm_was_held && !arm_held) {
@@ -403,9 +386,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
                 arm_was_held = arm_held;
                 memcpy(latest_report, report, sizeof(latest_report));
                 have_report = true;
-#else
-                send_report(report);
-#endif
             }
 
 
@@ -414,7 +394,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
             input_pending = (err == ESP_OK);
         }
 
-#ifdef UAV_XBOX_SUPERVISED
         if (err != ESP_OK) {
             break;
         }
@@ -437,7 +416,6 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
             probe_started = probe_pending;
             probe_started_at = now;
         }
-#endif
     }
 
     cleanup:
@@ -459,16 +437,12 @@ static void read_xbox_packets(usb_host_client_handle_t client, usb_device_handle
 
     // Process the callbacks before freeing the transfer objects they use.
     while (input_pending || output_pending
-#ifdef UAV_XBOX_SUPERVISED
            || probe_pending
-#endif
     ) {
         ESP_ERROR_CHECK(usb_host_client_handle_events(client, portMAX_DELAY));
     }
 
-#ifdef UAV_XBOX_SUPERVISED
     ESP_ERROR_CHECK(usb_host_transfer_free(probe));
-#endif
     ESP_ERROR_CHECK(usb_host_transfer_free(output));
     ESP_ERROR_CHECK(usb_host_transfer_free(input));
     ESP_ERROR_CHECK(usb_host_interface_release(client, device, 0));
@@ -649,11 +623,9 @@ void app_main(void)
     ESP_LOGI(TAG, "ESP32-S3 firmware started");
 
     wireless_init();                    // Initialise the ESP-NOW
-#ifdef UAV_XBOX_SUPERVISED
     uint8_t mac[6];
     ESP_ERROR_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac));
     ESP_LOGI(TAG, "Supervised Xbox transmitter station MAC: " MACSTR, MAC2STR(mac));
-#endif
 
     // Created USB Host FreeRTOS task
     BaseType_t result = xTaskCreate(   // Return pdPASS if success

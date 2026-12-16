@@ -48,7 +48,7 @@ The committed [dependency lockfile](dependencies.lock) records **ESP-IDF 6.1.0**
 
 1. Open an ESP-IDF terminal in this project directory.
 2. Update the receiver settings in `main/main.c`.
-3. Build, flash, and open the serial monitor:
+3. Build the transmitter with its built-in USB supervision, then flash and open the serial monitor:
 
    ```sh
    idf.py build
@@ -57,15 +57,16 @@ The committed [dependency lockfile](dependencies.lock) records **ESP-IDF 6.1.0**
 
    Replace `PORT` with the board's serial port, for example `COM5`. The committed `sdkconfig` already selects `esp32s3`; the UART0 console runs at **115200 baud**.
 
-4. Start the receiver firmware on the second board, then connect the controller to the transmitter's native USB host interface. Check for `USB client ready` and the matching VID/PID in the logs.
+4. Start the receiver firmware on the second board, then connect the controller to the transmitter's native USB host interface. Check for `USB client ready` and the matching VID/PID in the logs. For the UAV's supervised throttle build, use the transmitter station MAC printed at startup as `UAV_XBOX_TX_MAC`.
 5. Move the sticks, operate the triggers, and press buttons. Verify that matching messages appear at the receiver. Exit the ESP-IDF monitor with `Ctrl+]`.
 
 ## Message format
 
-Each accepted input report produces a text payload such as:
+The transmitter caches the latest valid USB input report. Once controller startup is complete and a valid input has arrived, it probes USB with `GET_STATUS` at a nominal 20 Hz. Each successful probe permits one ESP-NOW submission with two lines:
 
 ```text
 Report=12 | LT=0 RT=0 | L=(0,0) R=(0,0) | Buttons=A,LB
+Link=0123abcd:00000001
 ```
 
 | Field | Meaning |
@@ -74,6 +75,7 @@ Report=12 | LT=0 RT=0 | L=(0,0) R=(0,0) | Buttons=A,LB
 | `LT`, `RT` | Raw unsigned trigger values |
 | `L`, `R` | Raw signed joystick `(X,Y)` values, without dead zones or normalization |
 | `Buttons` | Comma-separated pressed buttons, or `none` |
+| `Link` | Two eight-digit lowercase hexadecimal values for the capture session and the transmitter update sequence |
 
 Supported buttons: `A`, `B`, `X`, `Y`, `Menu`, `View`, `Up`, `Down`, `Left`, `Right`, `LB`, `RB`, `LClick`, `RClick`.
 
@@ -88,10 +90,13 @@ All application logic is in [main/main.c](main/main.c):
 | `app_main()` / `wireless_init()` | Initialize wireless communication and start the USB host task. |
 | `usb_host_task()` | Install the USB Host library, register a client, start the client task, and service host events. |
 | `usb_client_task()` | Open detected devices, check controller IDs, run capture, and close the device afterward. |
-| `read_xbox_packets()` | Send startup commands, reuse USB transfers, validate reports, and clean up after capture. |
+| `read_xbox_packets()` | Send startup commands, validate and cache input, supervise periodic updates with USB status probes, and clean up after capture. |
 | USB callbacks | Record device events and mark transfers as complete. |
 | `send_report()` and decoding helpers | Extract input values, format the payload, and submit it to ESP-NOW. |
 
-## Current scope
+## Current scope and limitations
 
-This is a bench-test prototype for the USB-to-wireless input path. The `ESP-NOW queued` log confirms local submission only; verify reception on the receiving board. Flight control, link-loss failsafes, input calibration, and delivery acknowledgments are not implemented. Latency, range, and reliability measurements are not documented here.
+The `ESP-NOW queued` log confirms local submission. Link-loss handling is performed by the receiver and flight controller. See the [UAV firmware README](../UAV_Side/README.md#supervised-throttle) for the receiver behavior.
+
+- A successful `GET_STATUS` confirms that the USB control endpoint answered. The cached Xbox input has no age limit. If input reports stall while status probes still succeed, the transmitter can continue sending the last trigger and button values with new link sequence numbers.
+- The 100 ms probe deadline is checked when the client processes a completion. A control transfer that remains pending suppresses further updates and can keep USB cleanup waiting for the callback.

@@ -45,7 +45,7 @@ flowchart LR
 | **v1.1.2** | The receiver sends the Xbox right trigger (**RT**) to Betaflight as **AUX5** at 50 Hz while reports are fresh. A separate USB-only bench build holds the last valid value for display with propulsion power disconnected. |
 | **v1.1.3** | With supervision enabled, the transmitter sends periodic ESP-NOW updates even when inputs are stationary, provided the controller still responds to USB status checks. The matching receiver maps **RT** to AETR throttle and **LB + RB** to an arming request on **AUX1**. Roll, pitch, and yaw remain centered, and Betaflight decides whether to arm. Releasing either shoulder button clears the request and lowers throttle. After 250 ms without a fresh accepted update, the receiver clears the request and stops sending CRSF frames. |
 
-Build options and bench procedures are in the [UAV firmware README](Firmware/UAV_Side/README.md#build-and-flash).
+The v1.1.3 release offered separate event-driven and supervised transmitter builds. In the current source, a standard `idf.py build` in `Firmware/XBOX-Controller_Side` builds the single, supervised transmitter. See the [transmitter README](Firmware/XBOX-Controller_Side/README.md#build-and-run) for transmitter setup and the [UAV firmware README](Firmware/UAV_Side/README.md#build-and-flash) for receiver build options and bench procedures.
 
 ## Test results
 

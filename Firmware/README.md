@@ -12,7 +12,7 @@ Xbox controller ──USB──▶ ESP32-S3 ──ESP-NOW──▶ UAV ESP32-S3
 
 | Folder | Firmware role |
 | --- | --- |
-| [XBOX-Controller_Side](./XBOX-Controller_Side/README.md) | Initializes the USB controller, validates reports, decodes inputs, and sends text over ESP-NOW. Handles USB disconnection and transfer cleanup. |
+| [XBOX-Controller_Side](./XBOX-Controller_Side/README.md) | Initializes the USB controller, caches valid input, and sends periodic ESP-NOW updates after USB status checks. Handles USB disconnection and transfer cleanup. |
 | [UAV_Side](./UAV_Side/README.md) | Receives reports through a 10-message FreeRTOS queue, prints them, and enables 1 kHz, 50% duty-cycle PWM on GPIO47 when A is reported as pressed. |
 
 Each folder is a standalone ESP-IDF project with application logic in `main/main.c`. Follow the links for firmware details, wiring, and bench photos.
@@ -58,10 +58,11 @@ idf.py -p COM_PORT flash monitor
 
 ```text
 Report=12 | LT=0 RT=0 | L=(0,0) R=(0,0) | Buttons=A,LB
+Link=0123abcd:00000001
 ```
 
-Each accepted USB input report produces a newline-terminated text payload. `Report` is the controller's sequence byte; triggers are raw unsigned values, sticks are raw signed `(X,Y)` values, and `Buttons` lists pressed buttons or `none`. No dead zones or normalization are applied.
+The transmitter sends the latest valid USB input after a successful status probe, nominally at 20 Hz. `Report` is the controller's sequence byte. Triggers are raw unsigned values, sticks are raw signed `(X,Y)` values, and `Buttons` lists pressed buttons or `none`. The second line carries the USB session ID and transmitter update sequence. See the [transmitter README](XBOX-Controller_Side/README.md#message-format) for field details and USB supervision limits.
 
 ## Current limitations
 
-**No link-loss timeout is implemented: the buzzer retains its last state if reports stop.** The receiver does not filter sender MAC addresses and drops new reports if its queue is full. Flight control and application-level delivery acknowledgments are not implemented; range, latency, and reliability measurements are not documented.
+The buzzer retains its last state if reports stop. The default AUX5 and supervised throttle builds stop sending CRSF after 250 ms without a fresh accepted input. The USB-only AUX5 bench build holds the last sample. The supervised throttle build filters by transmitter MAC. The ESP-NOW link has no application-level delivery acknowledgments.

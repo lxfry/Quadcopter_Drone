@@ -13,7 +13,7 @@ bool receiver_control_accept(receiver_control_t *state, const uint8_t *payload, 
         return false;
     }
     if (result == CONTROLLER_LINK_DISCONTINUITY) {
-        state->simulated_throttle = (throttle_control_t){0};
+        state->throttle_state = (throttle_control_t){0};
     }
 
     const controller_link_sample_t *accepted = controller_link_current(&state->link, now_us);
@@ -26,7 +26,7 @@ bool receiver_control_accept(receiver_control_t *state, const uint8_t *payload, 
         .arm_pressed = controller_input_button_pressed(input, CONTROLLER_BUTTON_LB) &&
                        controller_input_button_pressed(input, CONTROLLER_BUTTON_RB),
     };
-    throttle_control_accept(&state->simulated_throttle, &sample, now_us);
+    throttle_control_accept(&state->throttle_state, &sample, now_us);
     return true;
 }
 
@@ -34,22 +34,22 @@ static bool encode_output(receiver_control_t *state, int64_t now_us, bool map_th
                           receiver_output_t *output)
 {
     output->buzzer_on = false;
-    output->simulated_rt = 0;
-    output->simulated_arm = false;
+    output->supervised_rt = 0;
+    output->arm_requested = false;
     const controller_link_sample_t *accepted = controller_link_current(&state->link, now_us);
     if (accepted == NULL) {
-        state->simulated_throttle = (throttle_control_t){0};
+        state->throttle_state = (throttle_control_t){0};
         return false;
     }
 
-    uint16_t simulated_throttle;
+    uint16_t supervised_rt;
     bool arm_requested;
     uint16_t channels[CRSF_RC_CHANNEL_COUNT];
     for (size_t channel = 0; channel < CRSF_RC_CHANNEL_COUNT; ++channel) {
         channels[channel] = CONTROLLER_CRSF_LOW;
     }
     const controller_input_t *input = &accepted->input;
-    if (!throttle_control_output(&state->simulated_throttle, now_us, &simulated_throttle, &arm_requested) ||
+    if (!throttle_control_output(&state->throttle_state, now_us, &supervised_rt, &arm_requested) ||
         !controller_axes_apply(input, channels)) {
         return false;
     }
@@ -57,7 +57,7 @@ static bool encode_output(receiver_control_t *state, int64_t now_us, bool map_th
     if (map_throttle_and_aux1) {
         const uint32_t span = CONTROLLER_CRSF_HIGH - CONTROLLER_CRSF_LOW;
         channels[CONTROLLER_AETR_THROTTLE] =
-            (uint16_t)(CONTROLLER_CRSF_LOW + (simulated_throttle * span + CONTROLLER_INPUT_TRIGGER_MAX / 2) /
+            (uint16_t)(CONTROLLER_CRSF_LOW + (supervised_rt * span + CONTROLLER_INPUT_TRIGGER_MAX / 2) /
                        CONTROLLER_INPUT_TRIGGER_MAX);
         channels[CONTROLLER_AUX1] = arm_requested ? CONTROLLER_CRSF_HIGH : CONTROLLER_CRSF_LOW;
     }
@@ -65,12 +65,12 @@ static bool encode_output(receiver_control_t *state, int64_t now_us, bool map_th
         return false;
     }
     output->buzzer_on = controller_input_button_pressed(input, CONTROLLER_BUTTON_A);
-    output->simulated_rt = simulated_throttle;
-    output->simulated_arm = arm_requested;
+    output->supervised_rt = supervised_rt;
+    output->arm_requested = arm_requested;
     return true;
 }
 
-bool receiver_encode_bench(receiver_control_t *state, int64_t now_us, receiver_output_t *output)
+bool receiver_encode_main(receiver_control_t *state, int64_t now_us, receiver_output_t *output)
 {
     return encode_output(state, now_us, true, output);
 }

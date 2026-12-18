@@ -1,6 +1,6 @@
 #include "crsf_joystick.h"
 
-#include "input_calibration.h"
+#include "controller_axes.h"
 
 enum {
     CHANNEL_LOW = 172,

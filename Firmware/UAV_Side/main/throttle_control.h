@@ -25,7 +25,10 @@ typedef struct {
     bool ready_to_arm;
 } throttle_control_t;
 
+// Zero-initialize control before accepting the first sample.
 void throttle_control_accept(throttle_control_t *control, const throttle_sample_t *sample, int64_t now_us);
+// Return supervised RT in input units and the receiver's arm request.
+// On expiry, clear the arm state and outputs and return false.
 bool throttle_control_output(throttle_control_t *control, int64_t now_us, uint16_t *rt, bool *arm_requested);
 
 #endif

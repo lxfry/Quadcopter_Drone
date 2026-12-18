@@ -83,7 +83,7 @@ esp_err_t uart_interface_init(const uart_interface_config_t *config)
 }
 
 esp_err_t uart_interface_init_with_events(const uart_interface_config_t *config,
-                                         int event_queue_length, QueueHandle_t *event_queue)
+                                          int event_queue_length, QueueHandle_t *event_queue)
 {
     if (event_queue == NULL) {
         return ESP_ERR_INVALID_ARG;

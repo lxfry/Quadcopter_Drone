@@ -3,7 +3,7 @@ set(transport_sources "${shared_dir}/crsf.c" "${shared_dir}/uart_interface.c")
 
 if(UAV_DIAG_PROFILE STREQUAL "xbox-input")
     set(app_sources controller_input_diagnostic.c
-        "${shared_dir}/controller_input.c" "${shared_dir}/input_calibration.c")
+        "${shared_dir}/controller_input.c" "${shared_dir}/controller_axes.c")
     set(transport_sources "")
 elseif(UAV_DIAG_PROFILE STREQUAL "uart-loopback")
     set(app_sources uart_loopback_test.c)
@@ -12,8 +12,8 @@ elseif(UAV_DIAG_PROFILE STREQUAL "crsf-loopback")
 elseif(UAV_DIAG_PROFILE STREQUAL "crsf-telemetry")
     set(app_sources crsf_telemetry_test.c crsf_telemetry_supervision.c)
 elseif(UAV_DIAG_PROFILE STREQUAL "crsf-joystick")
-    set(app_sources crsf_joystick_diagnostic.c
-        "${shared_dir}/crsf_joystick.c" "${shared_dir}/controller_input.c" "${shared_dir}/input_calibration.c")
+    set(app_sources crsf_joystick_diagnostic.c crsf_joystick.c
+        "${shared_dir}/controller_input.c" "${shared_dir}/controller_axes.c")
 elseif(UAV_DIAG_PROFILE STREQUAL "controller-qualification")
     set(app_sources
         controller_qualification.c
@@ -21,7 +21,6 @@ elseif(UAV_DIAG_PROFILE STREQUAL "controller-qualification")
         "${shared_dir}/receiver_control.c"
         "${shared_dir}/controller_input.c"
         "${shared_dir}/controller_axes.c"
-        "${shared_dir}/input_calibration.c"
         "${shared_dir}/controller_link.c"
         "${shared_dir}/throttle_control.c"
     )

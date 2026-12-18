@@ -26,7 +26,7 @@ typedef enum {
 static void revoke_input_evidence(controller_fixture_t *fixture)
 {
     fixture->input_verified = false;
-    fixture->receiver.simulated_throttle = (throttle_control_t){0};
+    fixture->receiver.throttle_state = (throttle_control_t){0};
 }
 
 static bool receive_candidate(controller_fixture_t *fixture, const uint8_t *payload, size_t length,
@@ -89,7 +89,7 @@ static void unpack_channels(const uint8_t frame[CRSF_RC_FRAME_SIZE], uint16_t ch
 // Exercise the proposed input-evidence check with the existing bench encoder.
 static bool preview_output(controller_fixture_t *fixture, int64_t now_us, receiver_output_t *output)
 {
-    if (fixture->input_verified && receiver_encode_bench(&fixture->receiver, now_us, output)) {
+    if (fixture->input_verified && receiver_encode_main(&fixture->receiver, now_us, output)) {
         return true;
     }
     revoke_input_evidence(fixture);
@@ -114,7 +114,7 @@ static void expect_bench_frame(receiver_control_t *state, int64_t at_us, uint16_
                                uint16_t yaw, uint16_t throttle, bool aux1, bool buzzer)
 {
     receiver_output_t output;
-    assert(receiver_encode_bench(state, at_us, &output));
+    assert(receiver_encode_main(state, at_us, &output));
     check_frame(&output, roll, pitch, yaw, throttle, aux1, buzzer);
 }
 
@@ -130,8 +130,8 @@ static void expect_silence(controller_fixture_t *fixture, int64_t at_us)
 {
     receiver_output_t output = {.buzzer_on = true};
     assert(!preview_output(fixture, at_us, &output));
-    assert(!fixture->receiver.simulated_throttle.arm_requested);
-    assert(!fixture->receiver.simulated_throttle.ready_to_arm);
+    assert(!fixture->receiver.throttle_state.arm_requested);
+    assert(!fixture->receiver.throttle_state.ready_to_arm);
     assert(!output.buzzer_on);
 }
 
@@ -365,7 +365,7 @@ static void test_combined_bench_channels(void)
 {
     receiver_control_t state = {0};
     receiver_output_t output = {.buzzer_on = true};
-    assert(!receiver_encode_bench(&state, 0, &output));
+    assert(!receiver_encode_main(&state, 0, &output));
     assert(!output.buzzer_on);
     assert(send_bench_update(&state, 10, 1, 1, 1, "RT=0 | L=(-3000,3000) R=(0,32767) | Buttons=none"));
     expect_bench_frame(&state, 10, CENTER, CENTER, CENTER, LOW, false, false);
@@ -381,7 +381,7 @@ static void test_combined_bench_channels(void)
     assert(!send_bench_update(&state, 200040, 2, 3, 6, RELEASED)); // Duplicate cannot refresh or clear the request.
     expect_bench_frame(&state, 350039, LOW, HIGH, LOW, HIGH, true, true);
     output.buzzer_on = true;
-    assert(!receiver_encode_bench(&state, 350040, &output));
+    assert(!receiver_encode_main(&state, 350040, &output));
     assert(!output.buzzer_on);
     assert(send_bench_update(&state, 400000, 3, 1, 7, CHORD_FULL));
     expect_bench_frame(&state, 400000, HIGH, CENTER, CENTER, LOW, false, false);
@@ -392,7 +392,7 @@ static void test_qualification_receiver(void)
     receiver_control_t state = {0};
     receiver_output_t output = {.buzzer_on = true};
     assert(!receiver_encode_qualification(&state, 0, &output));
-    assert(!output.buzzer_on && !output.simulated_arm && output.simulated_rt == 0);
+    assert(!output.buzzer_on && !output.arm_requested && output.supervised_rt == 0);
 
     assert(send_bench_update(&state, 10, 1, 1, 255, RELEASED));
     assert(state.link.latest.report_observation == CONTROLLER_REPORT_BASELINE);
@@ -408,7 +408,7 @@ static void test_qualification_receiver(void)
     assert(state.link.latest.report_first_seen_us == 100020);
 
     assert(receiver_encode_qualification(&state, 400019, &output));
-    assert(output.simulated_arm && output.simulated_rt == 1023 && output.buzzer_on);
+    assert(output.arm_requested && output.supervised_rt == 1023 && output.buzzer_on);
     uint16_t channels[CRSF_RC_CHANNEL_COUNT];
     unpack_channels(output.frame, channels);
     assert(channels[0] == HIGH && channels[1] == LOW && channels[3] == HIGH);
@@ -418,12 +418,12 @@ static void test_qualification_receiver(void)
     }
 
     assert(!receiver_encode_qualification(&state, 400020, &output));
-    assert(!output.buzzer_on && !output.simulated_arm && output.simulated_rt == 0);
+    assert(!output.buzzer_on && !output.arm_requested && output.supervised_rt == 0);
     assert(send_bench_update(&state, 410000, 2, 1, 1, CHORD_FULL));
     assert(state.link.latest.report_observation == CONTROLLER_REPORT_BASELINE);
     assert(state.link.latest.report_first_seen_us == 410000);
     assert(receiver_encode_qualification(&state, 410000, &output));
-    assert(!output.simulated_arm && output.simulated_rt == 0);
+    assert(!output.arm_requested && output.supervised_rt == 0);
 }
 
 int main(void)

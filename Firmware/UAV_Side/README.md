@@ -1,6 +1,6 @@
 ﻿# UAV-Side ESP32-S3 Firmware
 
-The root ESP-IDF project builds the combined controller application for an electrically isolated bench. It receives Xbox controller reports over ESP-NOW, sends AETR channels over CRSF, and controls the GPIO47 buzzer. A separate ESP-IDF project provides interlocked qualification, controller characterization, raw UART and CRSF loopback, and receive-only CRSF telemetry.
+The root ESP-IDF project builds the combined controller application for an electrically isolated bench. It receives Xbox controller reports over ESP-NOW, sends AETR channels over CRSF, and controls the GPIO47 buzzer. The independent diagnostics project builds interlocked qualification, Xbox input characterization, non-arming CRSF joystick output, UART loopback, CRSF loopback, and receive-only telemetry.
 
 The companion [Xbox-controller transmitter](../XBOX-Controller_Side/) reads a wired Xbox controller over USB and sends its button, trigger, and joystick states. No router is required.
 
@@ -13,7 +13,10 @@ The bench setup uses an ESP32-S3 receiver board with a buzzer connected directly
 | Framework | ESP-IDF v6.1.0 configuration |
 | Target | ESP32-S3 |
 | Radio channel | `ESPNOW_CHANNEL = 1` |
-| Serial baud rate | 115200 |
+| UART0 console | 115200 baud |
+| UART1 CRSF | GPIO17 TX, GPIO16 RX, 420000 baud, non-inverted 8N1, no flow control |
+| Controller output cadence | 20 ms per cycle, nominally 50 Hz |
+| Radio expiry | 250 ms since the last accepted update |
 | CPU / main crystal | 160 MHz / 40 MHz |
 | PWM output | GPIO47, LEDC channel 0, timer 0, low-speed mode |
 | PWM frequency / resolution | 1 kHz / 10 bits (1024 counts) |
@@ -62,7 +65,7 @@ function Build-UavFirmware {
 }
 ```
 
-The root application uses the transmitter station MAC `E8:F6:0A:A8:9C:F8` from [main/main.c](main/main.c). To pair a different transmitter with the root application, edit that array and rebuild. For interlocked qualification or the standalone CRSF joystick diagnostic, set `$stationMac` to the transmitter's station MAC in `XX:XX:XX:XX:XX:XX` format. Use fresh build directories when migrating from earlier releases. CMake rejects retired or misplaced UAV options.
+The root application uses the transmitter station MAC `E8:F6:0A:A8:9C:F8` from [main/main.c](main/main.c). To pair a different transmitter with the root application, edit that array and rebuild. For interlocked qualification or the standalone CRSF joystick diagnostic, set `$stationMac` to the transmitter's station MAC in `XX:XX:XX:XX:XX:XX` format. Use a fresh build directory per image. The root project builds a single application from a fixed source list. The diagnostics project selects one image with `UAV_DIAG_PROFILE`. Both use the tracked `sdkconfig` as the starting configuration.
 
 | Application | Build command |
 | --- | --- |
@@ -172,7 +175,7 @@ idf.py -C $uavProjectDir -B $uavBuildDir -p COM5 flash monitor
 3. Correlate the receiver log with a wired USB capture on the same controller. Observe endpoint 0 status completions separately from valid input reports on endpoint 0x82. Check the response to deliberate movement when input seems frozen. No receiver-side report-age cutoff is used because stationary input can legitimately go unreported.
 4. Interrupt ESP-NOW and verify that CRSF frames stop and the buzzer goes off after the 250 ms receive-time expiry is evaluated. Reconnect with LB+RB held. The simulated request must stay low until a release is received and a fresh zero-RT press occurs. UART silence and Betaflight's actual fallback behavior are separate observations.
 
-Operational Throttle and AUX1 remain blocked until controller-input validity can be established independently of USB status responses and the loss and recovery contract has been verified on the connected flight controller.
+Qualification keeps actual throttle and every AUX channel low. Future operational use requires independent evidence of controller-input freshness and physical verification of link loss and recovery on the flight controller.
 
 ## ESP-NOW bench test
 
@@ -190,42 +193,42 @@ The bench uses an **FTDI FT232 USB-to-UART bridge** to monitor **UART0** in **Pu
 
 ## Firmware architecture and files
 
-`main/` contains the combined controller entry point, shared controller and CRSF modules, the bench runtime, and the UART adapter. The separate `apps/diagnostics/` project builds the standalone entry points in `apps/diagnostics/main/`. The root entry point selects the bench encoder and the qualification entry point selects the fixed-low encoder. Both use the shared bench runtime for radio input, scheduling, UART and buzzer output. The `tests/` project builds six native CTest executables independently of ESP-IDF.
+```text
+Firmware/UAV_Side/
+|-- CMakeLists.txt, sdkconfig       # Root ESP-IDF build and board configuration
+|-- main/                          # Single combined controller app and shared modules
+|-- apps/diagnostics/              # Independent ESP-IDF project
+|   `-- main/                      # Six diagnostic entry points and local support
+|-- tests/                         # Independent native CMake/CTest project
+`-- docs/images/                   # Bench reference photos
+```
 
-In the combined application, the ESP-NOW callback queues reports from the configured transmitter. The main task consumes the queue, updates the buzzer, and sends CRSF frames while accepted radio data is fresh. In the telemetry application, UART1 feeds the bounded CRSF stream parser. Valid frames update per-type counts, and successful decodes update the battery, attitude, and flight-mode samples. The receive task also collects UART driver events. A separate reporting task prints roughly once per second using the latest snapshot, so serial logging does not block the receive task.
-
-| File | Responsibility |
+| Main module | Responsibility |
 | --- | --- |
-| [CMakeLists.txt](CMakeLists.txt) | Declares the ESP-IDF project and loads the ESP-IDF build system. |
-| [main/CMakeLists.txt](main/CMakeLists.txt) | Registers the fixed root application sources and dependencies. |
-| [main/main.c](main/main.c) | Starts the combined controller application with the bench encoder. |
-| [main/receiver_runtime.c](main/receiver_runtime.c) | Shares ESP-NOW filtering, scheduling, UART transmission, and buzzer handling between bench and qualification. |
-| [main/controller_input.h](main/controller_input.h) / [main/controller_input.c](main/controller_input.c) | Decode the full v1.1.4 payload, enforce field bounds, and expose raw values and named buttons. |
-| [main/input_calibration.h](main/input_calibration.h) / [main/input_calibration.c](main/input_calibration.c) | Normalize a joystick axis using its configured endpoints, center, and dead zone. |
-| [apps/diagnostics/main/controller_input_diagnostic.c](apps/diagnostics/main/controller_input_diagnostic.c) | Standalone receive and console application for input characterization. |
-| [apps/diagnostics/main/controller_qualification.c](apps/diagnostics/main/controller_qualification.c) | Starts the fixed-low qualification application and logs report observations and simulated outputs. |
-| [main/receiver_control.c](main/receiver_control.c) | Shared controller processing and CRSF frame generation tested by the host integration fixture. |
-| [main/controller_link.c](main/controller_link.c) / [main/controller_axes.c](main/controller_axes.c) | Shared accepted-input state and unpacked directional channel mapping. |
-| [main/crsf_joystick.h](main/crsf_joystick.h) / [main/crsf_joystick.c](main/crsf_joystick.c) | Validate fresh joystick reports and build non-arming AETR frames. |
-| [apps/diagnostics/main/crsf_joystick_diagnostic.c](apps/diagnostics/main/crsf_joystick_diagnostic.c) | Standalone ESP-NOW and UART1 application for the Betaflight joystick bench test. |
-| [tests/test_crsf_joystick.c](tests/test_crsf_joystick.c) | Host tests for packed channels, link expiry, and recovery. |
-| [tests/test_controller_input.c](tests/test_controller_input.c) / [tests/test_input_calibration.c](tests/test_input_calibration.c) | Host tests for payload validation and joystick calibration. |
-| [main/uart_interface.h](main/uart_interface.h) | Defines UART configuration and the initialization, read, write, event queue, and teardown APIs. |
-| [main/uart_interface.c](main/uart_interface.c) | Wraps the ESP-IDF UART driver and enables event delivery and framing-error interrupts when requested. |
-| [main/crsf.h](main/crsf.h) | Defines frame limits, parsed frame and telemetry types, stream state, and public APIs. |
-| [main/crsf.c](main/crsf.c) | Implements CRC-8/DVB-S2, length and header validation, bounded stream parsing and resynchronization, and telemetry decoders. |
-| [apps/diagnostics/main/crsf_telemetry_supervision.h](apps/diagnostics/main/crsf_telemetry_supervision.h) | Defines supervision thresholds, timestamps, link states, and measurement freshness APIs. |
-| [apps/diagnostics/main/crsf_telemetry_supervision.c](apps/diagnostics/main/crsf_telemetry_supervision.c) | Tracks link age and recoveries and classifies each measurement independently. |
-| [apps/diagnostics/main/uart_loopback_test.c](apps/diagnostics/main/uart_loopback_test.c) | Sends and compares raw byte patterns through the UART jumper. |
-| [apps/diagnostics/main/crsf_loopback_test.c](apps/diagnostics/main/crsf_loopback_test.c) | Sends six synthetic CRSF fixtures through the jumper and checks frame acceptance, rejection, and metadata. |
-| [apps/diagnostics/main/crsf_telemetry_test.c](apps/diagnostics/main/crsf_telemetry_test.c) | Receives Betaflight telemetry, runs the parser and decoders, tracks freshness, and reports frame rates and UART events. |
-| [tests/test_crsf.c](tests/test_crsf.c) | Runs host-side assertions for frame integrity, parsing, decoder reference vectors, and communication supervision. |
+| [main.c](main/main.c) | Defines the transmitter MAC and starts the isolated-bench application with `receiver_encode_main()`. |
+| [receiver_runtime](main/receiver_runtime.c) | Initializes ESP-NOW, UART and the buzzer. Filters the sender by MAC, timestamps and queues packets, then processes output on the CRSF schedule. Qualification shares this runtime. |
+| [receiver_control](main/receiver_control.c) | Admits parsed input through link supervision, updates throttle state, and prepares CRSF and buzzer output. Output metadata carries supervised RT in input units and the Boolean arm request alongside the packed frame. The main encoder maps those values to throttle and AUX1. Qualification keeps those wire channels low and reports the simulated values through UART0. |
+| [controller_input](main/controller_input.c) | Validates and parses the controller report and its `Link=` record, exposing raw input values and button flags. |
+| [controller_link](main/controller_link.c) | Tracks accepted reports, radio expiry, session and sequence ordering, and observations of the USB report byte. |
+| [controller_axes](main/controller_axes.c) | Validates calibration, normalizes raw stick input, and maps LX, LY and RX to the AETR directional channels. |
+| [throttle_control](main/throttle_control.c) | Supervises RT and the LB+RB arm request, including release gating, idle dwell, expiry and recovery. |
+| [crsf](main/crsf.c) | Encodes RC channels, computes CRC-8/DVB-S2, validates and parses frames, resynchronizes byte streams, and decodes telemetry. |
+| [uart_interface](main/uart_interface.c) | Wraps ESP-IDF UART configuration, reads, writes, event queues and teardown. |
 
-The CRSF parser, decoders, and supervision logic use standard C and run on the host without ESP-IDF or FreeRTOS.
+The diagnostics have their own [project CMake configuration](apps/diagnostics/CMakeLists.txt) and [component source list](apps/diagnostics/main/CMakeLists.txt).
+
+| Diagnostic profile | Purpose |
+| --- | --- |
+| `controller-qualification` | [Qualification application](apps/diagnostics/main/controller_qualification.c) sharing the receiver runtime with the main app. Throttle and all AUX channels stay low on the wire. UART0 logs report observations and supervised RT and arm state as simulated outputs. |
+| `xbox-input` | [Console characterization](apps/diagnostics/main/controller_input_diagnostic.c) of decoded Xbox reports and calibrated input values. |
+| `crsf-joystick` | [Non-arming joystick application](apps/diagnostics/main/crsf_joystick_diagnostic.c) with its [independent directional mapper](apps/diagnostics/main/crsf_joystick.c), also used by host parity tests. |
+| `uart-loopback` | [Raw UART test](apps/diagnostics/main/uart_loopback_test.c) of exact byte patterns through the jumper. |
+| `crsf-loopback` | [CRSF loopback test](apps/diagnostics/main/crsf_loopback_test.c) of six frame fixtures through the jumper. |
+| `crsf-telemetry` | [Receive-only telemetry](apps/diagnostics/main/crsf_telemetry_test.c) with frame rates, UART events, and [telemetry supervision](apps/diagnostics/main/crsf_telemetry_supervision.c) for per-measurement age and link recovery. |
 
 ## Software tests
 
-Run from `Firmware/UAV_Side` with CMake, Ninja, and a native GCC or Clang on PATH. The host project builds six executables covering controller input, controller integration, CRSF, CRSF joystick, input calibration, and throttle control. Compilation keeps assertions enabled in every build type, including Release.
+Run from `Firmware/UAV_Side` with CMake, Ninja, and a native GCC or Clang on PATH. The host project keeps assertions enabled in every build type, including Release. Its C tests run without ESP-IDF or FreeRTOS.
 
 ```powershell
 cmake -S tests -B build/host-tests -G Ninja -D CMAKE_C_COMPILER=gcc -D CMAKE_BUILD_TYPE=Release
@@ -235,11 +238,20 @@ ctest --test-dir build/host-tests --output-on-failure
 
 Expect six passing CTest entries. To see the individual cases and the final total of 27 from the CRSF executable, run `ctest --test-dir build/host-tests -R '^test_crsf$' -V`.
 
+| Host test | Coverage |
+| --- | --- |
+| [test_controller_input](tests/test_controller_input.c) | Report parsing, field bounds, and malformed payload rejection. |
+| [test_controller_integration](tests/test_controller_integration.c) | Link admission and recovery, packed channel mapping, buzzer state, fixed-low qualification output, and exhaustive mapper parity. |
+| [test_crsf](tests/test_crsf.c) | Encoder, parser, telemetry decoders, stream resynchronization, and telemetry supervision. |
+| [test_crsf_joystick](tests/test_crsf_joystick.c) | Non-arming joystick channel packing, link expiry, and recovery. |
+| [test_input_calibration](tests/test_input_calibration.c) | Endpoints, dead-zone boundaries, asymmetric ranges, and invalid calibration. |
+| [test_throttle_control](tests/test_throttle_control.c) | Release gating, zero-RT and idle-dwell protections, link loss, and recovery. |
+
 ### Controller integration fixture
 
-The integration fixture and combined bench image parse each payload once with `controller_input_parse()`. The link module in [controller_link.c](main/controller_link.c) owns the accepted sample and its receiver arrival timestamp. It rejects stale, duplicate, and backward updates, and reports a discontinuity on the first update, a session change, or recovery after expiry. This prototype assumes the caller has already selected the transmitter.
+The integration fixture and combined bench image parse each payload once with `controller_input_parse()`. The link module in [controller_link.c](main/controller_link.c) owns the accepted sample and its receiver arrival timestamp. It rejects stale, duplicate, and backward updates, and reports a discontinuity on the first update, a session change, or recovery after expiry. The caller filters incoming packets by transmitter MAC before passing them to the receiver control layer.
 
-The axis mapper applies the validated calibration and inclusive +/-3000-count dead zone. The fixture exercises the same encoder as the combined firmware, checking the packed AETR frame, the supervised LB+RB request on AUX1, and the separate buzzer flag used by the GPIO47 driver. A parity test compares all 65,536 stick counts against the standalone joystick diagnostic. [Axis mapper](main/controller_axes.c)
+The axis mapper applies the validated calibration and inclusive +/-3000-count dead zone. The fixture exercises the same encoder as the combined firmware, checking the packed AETR frame, the supervised LB+RB request on AUX1, and the separate buzzer flag used by the GPIO47 driver. A parity test compares all 65,536 stick counts against the independent mapper used by the standalone joystick diagnostic. Both mappers call the same axis normalization function in `controller_axes.c` and retain their own channel mapping logic. [Axis mapper](main/controller_axes.c)
 
 The cached-input case models successful USB status probes with an advancing `Link=` sequence and unchanged `Report=` and control values. A healthy stationary controller can produce the same trace. The bench display continues to show the cached values, while the host preview suppresses frames and clears the simulated request if independent input-freshness evidence is absent or revoked. The tests inject that evidence to exercise the proposed contract. The existing ESP-NOW payload carries no such evidence, and a successful `GET_STATUS` is insufficient.
 
@@ -251,7 +263,7 @@ Treat transport liveness and controller-input liveness as separate requirements.
 
 Preserve the 250 ms radio expiry. Once it expires or input validity is lost, the host contract suppresses CRSF, clears both arming flags, and turns the buzzer flag off. A valid release on a healthy link instead sends a frame with low throttle and low AUX1. The fixture covers an unverified release, duplicate delivery, a packet processed from the backlog after expiry, and recovery with LB+RB already held. Only a verified release and new press at zero RT can start another arm request. Actual arming, disarming, and fallback behavior are flight-controller decisions.
 
-Before migration, define how the freshness provider binds evidence to an accepted sample and revokes it between packets. Validate normal stationary commands, a frozen report path with responsive EP0, and USB recovery after a pending control transfer. Define how a delayed packet from a retired session is handled, because random session IDs carry no order. Then verify packet acceptance, the UART frame gap and Betaflight failsafe, valid-release disarming and held-chord recovery, and physical buzzer behavior with propulsion power physically disconnected. The combined diagnostic's physical buzzer is available for bench validation. Use the interlocked qualification build to gather the input and link evidence while actual throttle and AUX1 are fixed low. Once they are satisfied, the operational path can use the host-validated AETR map with supervised RT on throttle and the verified arm request on AUX1.
+Before any future operational integration, define how the freshness provider binds evidence to an accepted sample and revokes it between packets. Validate normal stationary commands, a frozen report path with responsive EP0, and USB recovery after a pending control transfer. Define how a delayed packet from a retired session is handled, because random session IDs carry no order. Then verify packet acceptance, the UART frame gap and Betaflight failsafe, valid-release disarming and held-chord recovery, and physical buzzer behavior with propulsion power physically disconnected. The combined diagnostic's physical buzzer is available for bench validation. Use the interlocked qualification build to gather the input and link evidence while actual throttle and AUX1 are fixed low. Once they are satisfied, the operational path can use the host-validated AETR map with supervised RT on throttle and the verified arm request on AUX1.
 
 ## Hardware diagnostic procedures
 
@@ -272,15 +284,18 @@ Before migration, define how the freshness provider binds evidence to an accepte
 
 The UART report counts hardware RX FIFO overflow, driver RX ring-buffer full, serial framing errors, parity errors, and RX breaks (the line held low). The CRSF report separately counts invalid length, CRC, header, truncation, and payload errors. A valid frame of an unsupported type still counts toward link activity.
 
-## Validated functionality
+## Validation results
+
+The hardware rows below record earlier isolated-bench runs.
 
 | Validation | Recorded result |
 | --- | --- |
-| CRSF host software tests | 27 of 27 passed with assertions enabled. |
+| Phase 4B firmware builds | The main application and all six diagnostic images built successfully with the Phase 4A SDK configuration. |
+| Phase 4B host software tests | All six CTest executables passed with assertions enabled, including 27 CRSF cases and exhaustive parity across 65,536 stick counts. |
 | Raw UART hardware loopback | Passed on the physical ESP32-S3 at 115200 and 420000 baud. The current loopback source selects 420000. |
 | CRSF hardware integration | All six synthetic frame loopback cases passed on the physical ESP32-S3. |
 | Betaflight 4.5.1 telemetry | Receive-only reception and battery, attitude, and flight-mode decoding verified. A recorded run received 58,994 valid frames with zero detected CRC, length, header, or payload errors. |
-| Link supervision | Physical interruption, stale measurements, and recovery verified. |
+| Telemetry link supervision | Physical interruption, stale measurements, and recovery verified. |
 | UART hardware monitoring | Counter reporting verified during normal receive operation. |
 
 The validated Betaflight setup produced the following approximate rates. Rates depend on the flight controller configuration and telemetry schedule.

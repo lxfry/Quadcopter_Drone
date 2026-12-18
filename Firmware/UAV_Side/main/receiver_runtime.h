@@ -5,8 +5,8 @@
 
 typedef bool (*receiver_encoder_t)(receiver_control_t *state, int64_t now_us, receiver_output_t *output);
 typedef void (*receiver_startup_t)(const uint8_t mac[6]);
-// sample is present when a frame is generated in a cycle that accepted an update.
-typedef void (*receiver_report_t)(int64_t now_us, bool sending, const controller_link_sample_t *sample,
+// frame_ready indicates successful encoding. sample is present only if that cycle also accepted an update.
+typedef void (*receiver_report_t)(int64_t now_us, bool frame_ready, const controller_link_sample_t *sample,
                                   const receiver_output_t *output);
 
 void receiver_run(const uint8_t expected_sender_mac[6], receiver_encoder_t encode,

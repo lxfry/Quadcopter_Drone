@@ -96,7 +96,7 @@ static bool read_hex_word(payload_reader_t *reader, uint32_t *out)
     return true;
 }
 
-static uint16_t find_button(const uint8_t *token, size_t length)
+static uint16_t find_button_mask(const uint8_t *token, size_t length)
 {
     for (unsigned int button = 0; button < CONTROLLER_BUTTON_COUNT; ++button) {
         const char *name = button_names[button];
@@ -120,11 +120,11 @@ static bool read_buttons(payload_reader_t *reader, uint16_t *out)
         while (reader->next != reader->end && *reader->next != ',' && *reader->next != '\n') {
             ++reader->next;
         }
-        const uint16_t button = find_button(token, (size_t)(reader->next - token));
-        if (button == 0 || (buttons & button) != 0) {
+        const uint16_t button_mask = find_button_mask(token, (size_t)(reader->next - token));
+        if (button_mask == 0 || (buttons & button_mask) != 0) {
             return false;
         }
-        buttons |= button;
+        buttons |= button_mask;
     } while (consume(reader, ","));
 
     *out = buttons;

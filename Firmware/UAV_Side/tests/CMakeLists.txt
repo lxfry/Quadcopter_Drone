@@ -26,14 +26,15 @@ add_uav_host_test(test_controller_input
 )
 add_uav_host_test(test_controller_integration
     "${firmware_dir}/controller_input.c"
-    "${firmware_dir}/input_calibration.c"
-    "${firmware_dir}/crsf_joystick.c"
+    "${diagnostic_dir}/crsf_joystick.c"
     "${firmware_dir}/throttle_control.c"
     "${firmware_dir}/crsf.c"
     "${firmware_dir}/controller_link.c"
     "${firmware_dir}/controller_axes.c"
     "${firmware_dir}/receiver_control.c"
 )
+target_include_directories(test_controller_integration PRIVATE "${diagnostic_dir}")
+
 add_uav_host_test(test_crsf
     "${firmware_dir}/crsf.c"
     "${diagnostic_dir}/crsf_telemetry_supervision.c"
@@ -41,13 +42,15 @@ add_uav_host_test(test_crsf
 target_include_directories(test_crsf PRIVATE "${diagnostic_dir}")
 
 add_uav_host_test(test_crsf_joystick
-    "${firmware_dir}/crsf_joystick.c"
+    "${diagnostic_dir}/crsf_joystick.c"
     "${firmware_dir}/controller_input.c"
-    "${firmware_dir}/input_calibration.c"
+    "${firmware_dir}/controller_axes.c"
     "${firmware_dir}/crsf.c"
 )
+target_include_directories(test_crsf_joystick PRIVATE "${diagnostic_dir}")
+
 add_uav_host_test(test_input_calibration
-    "${firmware_dir}/input_calibration.c"
+    "${firmware_dir}/controller_axes.c"
 )
 add_uav_host_test(test_throttle_control
     "${firmware_dir}/throttle_control.c"

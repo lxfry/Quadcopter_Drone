@@ -36,12 +36,12 @@ esp_err_t uart_interface_init(const uart_interface_config_t *config);
  *         for invalid queue arguments.
  */
 esp_err_t uart_interface_init_with_events(const uart_interface_config_t *config,
-                                         int event_queue_length, QueueHandle_t *event_queue);
+                                          int event_queue_length, QueueHandle_t *event_queue);
 
 /**
  * Write bytes from task context. May block while waiting for TX FIFO space.
  *
- * @param port Port initialized by uart_interface_init().
+ * @param port Port initialized through this interface.
  * @param data Source buffer with at least size bytes. NULL is allowed for size zero.
  * @param size Number of bytes to write, at most INT_MAX.
  * @return Number of bytes accepted, or -1 on invalid input, an uninitialized port,
@@ -53,7 +53,7 @@ int uart_interface_write(uart_port_t port, const uint8_t *data, size_t size);
 /**
  * Read bytes from task context.
  *
- * @param port Port initialized by uart_interface_init().
+ * @param port Port initialized through this interface.
  * @param data Destination buffer with room for size bytes. NULL is allowed for size zero.
  * @param size Maximum number of bytes to read, at most INT_MAX.
  * @param timeout_ticks ESP-IDF wait in FreeRTOS ticks. Use 0 to poll or portMAX_DELAY
@@ -67,7 +67,7 @@ int uart_interface_read(uart_port_t port, uint8_t *data, size_t size, TickType_t
  * Delete the driver from task context once reads, writes and event queue access have stopped.
  * Wait for TX completion first if pending bytes must reach the wire.
  *
- * @param port Port initialized by uart_interface_init().
+ * @param port Port initialized through this interface.
  * @return ESP_OK on success, ESP_ERR_INVALID_ARG for an invalid port,
  *         ESP_ERR_INVALID_STATE for a port this module did not initialize, or a driver error.
  */

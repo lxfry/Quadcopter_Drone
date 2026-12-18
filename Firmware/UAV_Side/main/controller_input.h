@@ -37,7 +37,8 @@ typedef struct {
     uint32_t link_sequence;
 } controller_input_t;
 
-// Parse one complete v1.1.4 payload, using its received byte length. On failure, out is unchanged.
+// Parse a complete controller report and its Link= record using the received byte length.
+// On failure, out is unchanged.
 bool controller_input_parse(const uint8_t *payload, size_t length, controller_input_t *out);
 
 const char *controller_input_button_name(controller_button_t button);

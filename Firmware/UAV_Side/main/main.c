@@ -18,5 +18,5 @@ static void print_startup(const uint8_t mac[6])
 
 void app_main(void)
 {
-    receiver_run(transmitter_mac, receiver_encode_bench, print_startup, NULL);
+    receiver_run(transmitter_mac, receiver_encode_main, print_startup, NULL);
 }

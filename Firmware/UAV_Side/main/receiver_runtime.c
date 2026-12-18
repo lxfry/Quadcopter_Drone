@@ -134,21 +134,21 @@ void receiver_run(const uint8_t expected_sender_mac[6], receiver_encoder_t encod
         }
 
         const int64_t now_us = esp_timer_get_time();
-        const bool send_frame = encode(&state, now_us, &output);
+        const bool frame_ready = encode(&state, now_us, &output);
         if (buzzer_on != output.buzzer_on) {
             buzzer_set(output.buzzer_on);
             buzzer_on = output.buzzer_on;
         }
 
-        if (send_frame &&
+        if (frame_ready &&
             uart_interface_write(UART_NUM_1, output.frame, sizeof(output.frame)) != (int)sizeof(output.frame)) {
             last_wake = xTaskGetTickCount();
         }
 
         if (report != NULL) {
-            const controller_link_sample_t *sample = send_frame && accepted_packet
+            const controller_link_sample_t *sample = frame_ready && accepted_packet
                 ? controller_link_current(&state.link, now_us) : NULL;
-            report(now_us, send_frame, sample, &output);
+            report(now_us, frame_ready, sample, &output);
         }
     }
 }

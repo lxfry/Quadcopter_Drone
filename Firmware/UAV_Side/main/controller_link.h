@@ -14,7 +14,7 @@ typedef enum {
 typedef struct {
     controller_input_t input;
     int64_t received_us;
-    // Receiver time when this Report byte was first observed in the current interval.
+    // Receiver time when this Report byte was first seen in the current continuity interval.
     int64_t report_first_seen_us;
     controller_report_observation_t report_observation;
 } controller_link_sample_t;
@@ -30,7 +30,7 @@ typedef enum {
     CONTROLLER_LINK_DISCONTINUITY,
 } controller_link_result_t;
 
-// Zero-initialize state. Use one state per trusted transmitter and pass parsed input.
+// Zero-initialize state. Filter the sender MAC and parse the report before passing it here.
 // A first sample, changed session, or expired link starts a new continuity interval.
 controller_link_result_t controller_link_accept(controller_link_t *state, const controller_input_t *input,
                                                 int64_t received_us, int64_t now_us);

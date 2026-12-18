@@ -1,9 +1,9 @@
 #ifndef CRSF_H
 #define CRSF_H
 
-#include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 
 enum {
     CRSF_SERIAL_SYNC_BYTE = 0xC8, // Default start byte for a serial stream.

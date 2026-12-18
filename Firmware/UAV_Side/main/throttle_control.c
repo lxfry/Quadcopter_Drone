@@ -14,8 +14,8 @@ void throttle_control_accept(throttle_control_t *control, const throttle_sample_
         if (advance == 0 || advance > UINT32_MAX / 2 || gap_us < 0) {
             return;
         }
-        // The transmitter starts a new session on arm release, including a release
-        // between updates. Isolated radio drops can be tolerated within the timeout.
+        // The transmitter starts a new session when the LB+RB chord is released, even between
+        // updates. Isolated radio drops can be tolerated within the timeout.
         continuous = gap_us < THROTTLE_LINK_TIMEOUT_US;
     }
     if (!continuous) {

@@ -1,6 +1,6 @@
 #include "controller_link.h"
 
-static bool is_fresh(int64_t received_us, int64_t now_us)
+static bool is_radio_fresh(int64_t received_us, int64_t now_us)
 {
     return received_us >= 0 && received_us <= now_us &&
            now_us - received_us < CONTROLLER_LINK_TIMEOUT_US;
@@ -9,7 +9,7 @@ static bool is_fresh(int64_t received_us, int64_t now_us)
 controller_link_result_t controller_link_accept(controller_link_t *state, const controller_input_t *input,
                                                 int64_t received_us, int64_t now_us)
 {
-    if (!is_fresh(received_us, now_us) ||
+    if (!is_radio_fresh(received_us, now_us) ||
         (state->have_sample && received_us < state->latest.received_us)) {
         return CONTROLLER_LINK_REJECTED;
     }
@@ -20,7 +20,7 @@ controller_link_result_t controller_link_accept(controller_link_t *state, const 
         if (advance == 0 || advance > UINT32_MAX / 2) {
             return CONTROLLER_LINK_REJECTED;
         }
-        if (is_fresh(state->latest.received_us, now_us)) {
+        if (is_radio_fresh(state->latest.received_us, now_us)) {
             result = CONTROLLER_LINK_CONTINUOUS;
         }
     }
@@ -48,7 +48,7 @@ controller_link_result_t controller_link_accept(controller_link_t *state, const 
 
 const controller_link_sample_t *controller_link_current(const controller_link_t *state, int64_t now_us)
 {
-    if (!state->have_sample || !is_fresh(state->latest.received_us, now_us)) {
+    if (!state->have_sample || !is_radio_fresh(state->latest.received_us, now_us)) {
         return NULL;
     }
     return &state->latest;

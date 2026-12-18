@@ -27,19 +27,19 @@ static void log_qualification(const controller_link_sample_t *sample, const rece
            " RT=%u simulated_RT=%u simulated_arm=%u\n",
            sample->received_us, input->link_session, input->link_sequence, (unsigned int)input->usb_report_sequence,
            observations[sample->report_observation], sample->received_us - sample->report_first_seen_us,
-           (unsigned int)input->rt, (unsigned int)output->simulated_rt, (unsigned int)output->simulated_arm);
+           (unsigned int)input->rt, (unsigned int)output->supervised_rt, (unsigned int)output->arm_requested);
 }
 
-static void report_cycle(int64_t now_us, bool sending, const controller_link_sample_t *sample,
+static void report_cycle(int64_t now_us, bool frame_ready, const controller_link_sample_t *sample,
                          const receiver_output_t *output)
 {
-    static bool was_sending;
+    static bool had_frame;
     if (sample != NULL) {
         log_qualification(sample, output);
-    } else if (was_sending && !sending) {
+    } else if (had_frame && !frame_ready) {
         printf("time_us=%" PRId64 " accepted radio data expired; CRSF and buzzer stopped\n", now_us);
     }
-    was_sending = sending;
+    had_frame = frame_ready;
 }
 
 void app_main(void)

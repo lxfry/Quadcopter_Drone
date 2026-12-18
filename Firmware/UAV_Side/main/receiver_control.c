@@ -1,6 +1,6 @@
-#include "controller_bench.h"
+#include "receiver_control.h"
 
-bool controller_bench_accept(controller_bench_t *state, const uint8_t *payload, size_t length,
+bool receiver_control_accept(receiver_control_t *state, const uint8_t *payload, size_t length,
                              int64_t received_us, int64_t now_us)
 {
     controller_input_t parsed;
@@ -30,8 +30,8 @@ bool controller_bench_accept(controller_bench_t *state, const uint8_t *payload, 
     return true;
 }
 
-static bool encode_output(controller_bench_t *state, int64_t now_us, bool map_throttle_and_aux1,
-                          controller_bench_output_t *output)
+static bool encode_output(receiver_control_t *state, int64_t now_us, bool map_throttle_and_aux1,
+                          receiver_output_t *output)
 {
     output->buzzer_on = false;
     output->simulated_rt = 0;
@@ -70,12 +70,12 @@ static bool encode_output(controller_bench_t *state, int64_t now_us, bool map_th
     return true;
 }
 
-bool controller_bench_encode(controller_bench_t *state, int64_t now_us, controller_bench_output_t *output)
+bool receiver_encode_bench(receiver_control_t *state, int64_t now_us, receiver_output_t *output)
 {
     return encode_output(state, now_us, true, output);
 }
 
-bool controller_qualification_encode(controller_bench_t *state, int64_t now_us, controller_bench_output_t *output)
+bool receiver_encode_qualification(receiver_control_t *state, int64_t now_us, receiver_output_t *output)
 {
     return encode_output(state, now_us, false, output);
 }

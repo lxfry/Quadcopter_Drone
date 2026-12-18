@@ -1,10 +1,6 @@
-#include "controller_bench.h"
+#include "receiver_runtime.h"
 #include "uart_interface.h"
 
-#ifdef UAV_CONTROLLER_QUALIFICATION
-#include <inttypes.h>
-#endif
-#include <stdio.h>
 #include <string.h>
 
 #include "driver/ledc.h"
@@ -96,29 +92,10 @@ static void buzzer_set(bool enabled)
     ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0));
 }
 
-#ifdef UAV_CONTROLLER_QUALIFICATION
-static void log_qualification(const controller_link_sample_t *sample, const controller_bench_output_t *output)
+void receiver_run(const uint8_t expected_sender_mac[6], receiver_encoder_t encode,
+                  receiver_startup_t print_startup, receiver_report_t report)
 {
-    static const char *const observations[] = {
-        [CONTROLLER_REPORT_BASELINE] = "baseline",
-        [CONTROLLER_REPORT_REPEATED] = "repeated",
-        [CONTROLLER_REPORT_CHANGED] = "changed",
-    };
-    const controller_input_t *input = &sample->input;
-    printf("arrival_us=%" PRId64 " Link=%08" PRIx32 ":%08" PRIx32 " Report=%u %s observed_age_us=%" PRId64
-           " RT=%u simulated_RT=%u simulated_arm=%u\n",
-           sample->received_us, input->link_session, input->link_sequence, (unsigned int)input->usb_report_sequence,
-           observations[sample->report_observation], sample->received_us - sample->report_first_seen_us,
-           (unsigned int)input->rt, (unsigned int)output->simulated_rt, (unsigned int)output->simulated_arm);
-}
-#endif
-
-void app_main(void)
-{
-    const int mac_parts = sscanf(UAV_XBOX_TX_MAC, "%2hhx:%2hhx:%2hhx:%2hhx:%2hhx:%2hhx",
-                                 &transmitter_mac[0], &transmitter_mac[1], &transmitter_mac[2],
-                                 &transmitter_mac[3], &transmitter_mac[4], &transmitter_mac[5]);
-    ESP_ERROR_CHECK(mac_parts == 6 ? ESP_OK : ESP_ERR_INVALID_MAC);
+    memcpy(transmitter_mac, expected_sender_mac, sizeof(transmitter_mac));
     receive_queue = xQueueCreate(RECEIVE_QUEUE_DEPTH, sizeof(received_packet_t));
     ESP_ERROR_CHECK(receive_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);
 
@@ -134,24 +111,11 @@ void app_main(void)
 
     uint8_t mac[6];
     ESP_ERROR_CHECK(esp_wifi_get_mac(WIFI_IF_STA, mac));
-#ifdef UAV_CONTROLLER_QUALIFICATION
-    puts("Xbox receiver qualification. Physically disconnect propulsion power.");
-    puts("Actual throttle and all AUX channels are fixed low. RT and simulated arm are logged on UART0.");
-    puts("Report observations measure received bytes. Controller-input validity is unverified.");
-    printf("Station MAC " MACSTR ", transmitter %s\n", MAC2STR(mac), UAV_XBOX_TX_MAC);
-    puts("LX=roll LY=pitch RX=yaw. A drives GPIO47 buzzer.");
-    bool was_sending = false;
-#else
-    printf("Combined CRSF controller bench diagnostic, station MAC " MACSTR ", transmitter %s\n",
-           MAC2STR(mac), UAV_XBOX_TX_MAC);
-    puts("Isolated bench only. Disconnect propulsion power and keep AUX1 unassigned in Betaflight.");
-    puts("AETR: LX=roll LY=pitch RX=yaw. Supervised RT=throttle. LB+RB request=AUX1.");
-    puts("A drives GPIO47 buzzer. USB input freshness is unverified.");
-#endif
+    print_startup(mac);
 
-    controller_bench_t state = {0};
+    receiver_control_t state = {0};
     received_packet_t packet;
-    controller_bench_output_t output;
+    receiver_output_t output;
     bool buzzer_on = false;
     const TickType_t period = pdMS_TO_TICKS(CRSF_PERIOD_MS);
     TickType_t last_wake = xTaskGetTickCount();
@@ -162,25 +126,15 @@ void app_main(void)
             continue;
         }
 
-#ifdef UAV_CONTROLLER_QUALIFICATION
         bool accepted_packet = false;
-#endif
         for (size_t i = 0; i < RECEIVE_QUEUE_DEPTH && xQueueReceive(receive_queue, &packet, 0) == pdTRUE; ++i) {
-            const bool accepted = controller_bench_accept(&state, packet.payload, packet.length,
+            const bool accepted = receiver_control_accept(&state, packet.payload, packet.length,
                                                           packet.received_us, esp_timer_get_time());
-#ifdef UAV_CONTROLLER_QUALIFICATION
             accepted_packet |= accepted;
-#else
-            (void)accepted;
-#endif
         }
 
         const int64_t now_us = esp_timer_get_time();
-#ifdef UAV_CONTROLLER_QUALIFICATION
-        const bool send_frame = controller_qualification_encode(&state, now_us, &output);
-#else
-        const bool send_frame = controller_bench_encode(&state, now_us, &output);
-#endif
+        const bool send_frame = encode(&state, now_us, &output);
         if (buzzer_on != output.buzzer_on) {
             buzzer_set(output.buzzer_on);
             buzzer_on = output.buzzer_on;
@@ -191,13 +145,10 @@ void app_main(void)
             last_wake = xTaskGetTickCount();
         }
 
-#ifdef UAV_CONTROLLER_QUALIFICATION
-        if (send_frame && accepted_packet) {
-            log_qualification(controller_link_current(&state.link, now_us), &output);
-        } else if (was_sending && !send_frame) {
-            printf("time_us=%" PRId64 " accepted radio data expired; CRSF and buzzer stopped\n", now_us);
+        if (report != NULL) {
+            const controller_link_sample_t *sample = send_frame && accepted_packet
+                ? controller_link_current(&state.link, now_us) : NULL;
+            report(now_us, send_frame, sample, &output);
         }
-        was_sending = send_frame;
-#endif
     }
 }

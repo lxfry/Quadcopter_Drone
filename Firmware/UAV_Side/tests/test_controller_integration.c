@@ -62,8 +62,8 @@ static bool send_verified_update(controller_fixture_t *fixture, int64_t at_us, u
     return receive_candidate(fixture, (const uint8_t *)payload, length, at_us, at_us, INPUT_VERIFIED_BY_TEST);
 }
 
-static bool send_bench_update(receiver_control_t *state, int64_t at_us, uint32_t session,
-                              uint32_t sequence, unsigned int usb_report, const char *fields)
+static bool submit_receiver_report(receiver_control_t *state, int64_t at_us, uint32_t session,
+                                   uint32_t sequence, unsigned int usb_report, const char *fields)
 {
     char payload[CONTROLLER_INPUT_MAX_PAYLOAD + 1];
     const size_t length = format_update(payload, session, sequence, usb_report, fields);
@@ -86,7 +86,7 @@ static void unpack_channels(const uint8_t frame[CRSF_RC_FRAME_SIZE], uint16_t ch
     }
 }
 
-// Exercise the proposed input-evidence check with the existing bench encoder.
+// Exercise the proposed input-evidence check with the main receiver encoder.
 static bool encode_with_test_input_evidence(controller_fixture_t *fixture, int64_t now_us,
                                             receiver_output_t *output)
 {
@@ -111,8 +111,8 @@ static void check_frame(const receiver_output_t *output, uint16_t roll, uint16_t
     assert(output->buzzer_on == buzzer);
 }
 
-static void expect_bench_frame(receiver_control_t *state, int64_t at_us, uint16_t roll, uint16_t pitch,
-                               uint16_t yaw, uint16_t throttle, bool aux1, bool buzzer)
+static void expect_receiver_frame(receiver_control_t *state, int64_t at_us, uint16_t roll, uint16_t pitch,
+                                  uint16_t yaw, uint16_t throttle, bool aux1, bool buzzer)
 {
     receiver_output_t output;
     assert(receiver_encode_main(state, at_us, &output));
@@ -223,7 +223,7 @@ static void test_cached_usb_input_limitation(void)
     assert(send_verified_update(&fixture, 50000, 1, 2, 41, CHORD_IDLE));
     assert(send_verified_update(&fixture, 150000, 1, 3, 42, CHORD_FULL ",A"));
     expect_frame(&fixture, 150000, HIGH, CENTER, CENTER, HIGH, true, true);
-    receiver_control_t bench = fixture.receiver;
+    receiver_control_t main_receiver = fixture.receiver;
 
     // Model GET_STATUS-only updates from a possibly frozen USB input path.
     // Stationary controls can produce the same trace, so the test supplies no freshness evidence.
@@ -231,8 +231,8 @@ static void test_cached_usb_input_limitation(void)
         const int64_t at_us = (int64_t)sequence * 50000;
         char payload[CONTROLLER_INPUT_MAX_PAYLOAD + 1];
         const size_t length = format_update(payload, 1, sequence, 42, CHORD_FULL ",A");
-        assert(receiver_control_accept(&bench, (const uint8_t *)payload, length, at_us, at_us));
-        expect_bench_frame(&bench, at_us, HIGH, CENTER, CENTER, HIGH, true, true);
+        assert(receiver_control_accept(&main_receiver, (const uint8_t *)payload, length, at_us, at_us));
+        expect_receiver_frame(&main_receiver, at_us, HIGH, CENTER, CENTER, HIGH, true, true);
 
         assert(receive_candidate(&fixture, (const uint8_t *)payload, length, at_us, at_us, INPUT_UNVERIFIED));
         assert(controller_link_current(&fixture.receiver.link, at_us) != NULL);
@@ -362,30 +362,30 @@ static void test_axis_mapper_parity(void)
     }
 }
 
-static void test_combined_bench_channels(void)
+static void test_receiver_channel_mapping_and_link_recovery(void)
 {
     receiver_control_t state = {0};
     receiver_output_t output = {.buzzer_on = true};
     assert(!receiver_encode_main(&state, 0, &output));
     assert(!output.buzzer_on);
-    assert(send_bench_update(&state, 10, 1, 1, 1, "RT=0 | L=(-3000,3000) R=(0,32767) | Buttons=none"));
-    expect_bench_frame(&state, 10, CENTER, CENTER, CENTER, LOW, false, false);
+    assert(submit_receiver_report(&state, 10, 1, 1, 1, "RT=0 | L=(-3000,3000) R=(0,32767) | Buttons=none"));
+    expect_receiver_frame(&state, 10, CENTER, CENTER, CENTER, LOW, false, false);
 
-    assert(send_bench_update(&state, 20, 1, 2, 2, "RT=512 | L=(32767,-32768) R=(32767,0) | Buttons=A,LB,RB"));
-    expect_bench_frame(&state, 20, HIGH, LOW, HIGH, LOW, false, true); // High RT denies the request.
-    assert(send_bench_update(&state, 30, 2, 1, 3, RELEASED));
-    assert(send_bench_update(&state, 40, 2, 2, 4, CHORD_IDLE));
-    expect_bench_frame(&state, 40, CENTER, CENTER, CENTER, LOW, true, false);
-    assert(send_bench_update(&state, 100040, 2, 3, 5, "RT=1023 | L=(-32768,32767) R=(-32768,0) | Buttons=A,LB,RB"));
-    expect_bench_frame(&state, 100040, LOW, HIGH, LOW, HIGH, true, true);
+    assert(submit_receiver_report(&state, 20, 1, 2, 2, "RT=512 | L=(32767,-32768) R=(32767,0) | Buttons=A,LB,RB"));
+    expect_receiver_frame(&state, 20, HIGH, LOW, HIGH, LOW, false, true); // High RT denies the request.
+    assert(submit_receiver_report(&state, 30, 2, 1, 3, RELEASED));
+    assert(submit_receiver_report(&state, 40, 2, 2, 4, CHORD_IDLE));
+    expect_receiver_frame(&state, 40, CENTER, CENTER, CENTER, LOW, true, false);
+    assert(submit_receiver_report(&state, 100040, 2, 3, 5, "RT=1023 | L=(-32768,32767) R=(-32768,0) | Buttons=A,LB,RB"));
+    expect_receiver_frame(&state, 100040, LOW, HIGH, LOW, HIGH, true, true);
 
-    assert(!send_bench_update(&state, 200040, 2, 3, 6, RELEASED)); // Duplicate cannot refresh or clear the request.
-    expect_bench_frame(&state, 350039, LOW, HIGH, LOW, HIGH, true, true);
+    assert(!submit_receiver_report(&state, 200040, 2, 3, 6, RELEASED)); // Duplicate cannot refresh or clear the request.
+    expect_receiver_frame(&state, 350039, LOW, HIGH, LOW, HIGH, true, true);
     output.buzzer_on = true;
     assert(!receiver_encode_main(&state, 350040, &output));
     assert(!output.buzzer_on);
-    assert(send_bench_update(&state, 400000, 3, 1, 7, CHORD_FULL));
-    expect_bench_frame(&state, 400000, HIGH, CENTER, CENTER, LOW, false, false);
+    assert(submit_receiver_report(&state, 400000, 3, 1, 7, CHORD_FULL));
+    expect_receiver_frame(&state, 400000, HIGH, CENTER, CENTER, LOW, false, false);
 }
 
 static void test_qualification_receiver(void)
@@ -395,17 +395,17 @@ static void test_qualification_receiver(void)
     assert(!receiver_encode_qualification(&state, 0, &output));
     assert(!output.buzzer_on && !output.arm_requested && output.supervised_rt == 0);
 
-    assert(send_bench_update(&state, 10, 1, 1, 255, RELEASED));
+    assert(submit_receiver_report(&state, 10, 1, 1, 255, RELEASED));
     assert(state.link.latest.report_observation == CONTROLLER_REPORT_BASELINE);
     assert(state.link.latest.report_first_seen_us == 10);
-    assert(send_bench_update(&state, 20, 1, 2, 0, CHORD_IDLE)); // GIP byte wrapped.
+    assert(submit_receiver_report(&state, 20, 1, 2, 0, CHORD_IDLE)); // GIP byte wrapped.
     assert(state.link.latest.report_observation == CONTROLLER_REPORT_CHANGED);
     assert(state.link.latest.report_first_seen_us == 20);
-    assert(send_bench_update(&state, 100020, 1, 3, 1, "RT=1023 | L=(32767,-32768) R=(32767,0) | Buttons=A,LB,RB"));
-    assert(send_bench_update(&state, 150020, 1, 4, 1, "RT=1023 | L=(32767,-32768) R=(32767,0) | Buttons=A,LB,RB"));
+    assert(submit_receiver_report(&state, 100020, 1, 3, 1, "RT=1023 | L=(32767,-32768) R=(32767,0) | Buttons=A,LB,RB"));
+    assert(submit_receiver_report(&state, 150020, 1, 4, 1, "RT=1023 | L=(32767,-32768) R=(32767,0) | Buttons=A,LB,RB"));
     assert(state.link.latest.report_observation == CONTROLLER_REPORT_REPEATED);
     assert(state.link.latest.report_first_seen_us == 100020);
-    assert(!send_bench_update(&state, 200020, 1, 4, 2, RELEASED)); // Duplicate radio update.
+    assert(!submit_receiver_report(&state, 200020, 1, 4, 2, RELEASED)); // Duplicate radio update.
     assert(state.link.latest.report_first_seen_us == 100020);
 
     assert(receiver_encode_qualification(&state, 400019, &output));
@@ -420,7 +420,7 @@ static void test_qualification_receiver(void)
 
     assert(!receiver_encode_qualification(&state, 400020, &output));
     assert(!output.buzzer_on && !output.arm_requested && output.supervised_rt == 0);
-    assert(send_bench_update(&state, 410000, 2, 1, 1, CHORD_FULL));
+    assert(submit_receiver_report(&state, 410000, 2, 1, 1, CHORD_FULL));
     assert(state.link.latest.report_observation == CONTROLLER_REPORT_BASELINE);
     assert(state.link.latest.report_first_seen_us == 410000);
     assert(receiver_encode_qualification(&state, 410000, &output));
@@ -436,7 +436,7 @@ int main(void)
     test_rejection_loss_and_recovery();
     puts("PASS malformed/duplicate rejection, expiry, and recovery without rearming");
     test_cached_usb_input_limitation();
-    puts("PASS cached USB input remains visible on the bench; the evidence-gated preview suppresses it");
+    puts("PASS main receiver accepts cached USB input and the test freshness gate suppresses it");
     test_freshness_revocation_and_disarm();
     puts("PASS input evidence revocation, release-to-disarm, buzzer off on loss, and held-chord recovery");
     test_link_admission();
@@ -445,8 +445,8 @@ int main(void)
     puts("PASS expiry clears arm before accepting a queued update");
     test_axis_mapper_parity();
     puts("PASS all 65536 stick counts match the host joystick reference");
-    test_combined_bench_channels();
-    puts("PASS bench Throttle and AUX1 mapping, buzzer output, unused channels, and loss/recovery");
+    test_receiver_channel_mapping_and_link_recovery();
+    puts("PASS receiver channel mapping, buzzer output, and link expiry and recovery");
     test_qualification_receiver();
     puts("PASS qualification report observations, simulated outputs isolated from CRSF, and recovery");
     return 0;

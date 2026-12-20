@@ -18,7 +18,7 @@ static float calibrate(const input_axis_calibration_t *calibration, int16_t raw)
 
 static void test_measured_neutral_offsets(void)
 {
-    // LX, LY, RX, RY neutral range endpoints from the controller bench test.
+    // LX, LY, RX, and RY neutral range endpoints measured on the wired controller.
     const int16_t neutral[] = {-1691, 1049, -900, 1000, -1500, 1600, -1900, 1600};
     for (size_t i = 0; i < sizeof(neutral) / sizeof(neutral[0]); ++i) {
         assert(calibrate(&nominal, neutral[i]) == 0.0f);

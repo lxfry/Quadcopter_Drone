@@ -1,4 +1,4 @@
-# Combined controller application for an electrically isolated bench.
+# UAV Receiver Firmware component.
 idf_component_register(
     SRCS
         main.c

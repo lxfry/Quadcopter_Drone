@@ -1,68 +1,43 @@
-# Xbox Controller → ESP-NOW → UAV
+# Quadcopter Controller Link Firmware
 
-Two ESP32-S3 boards relay wired Xbox controller inputs over ESP-NOW. The receiver prints the reports and drives a buzzer while **A** is pressed. This is a UAV communication bench-test prototype, not flight-control firmware.
+The quadcopter firmware consists of two ESP32-S3 projects. The transmitter reads a wired Xbox Series controller over USB and sends input over ESP-NOW. The UAV receiver validates the reports and converts them to CRSF RC channels for the flight controller over UART.
 
-```text
-Xbox controller ──USB──▶ ESP32-S3 ──ESP-NOW──▶ UAV ESP32-S3
-                        Read · Decode · Send   ├── Serial console
-                                               └── Buzzer (button A)
+```mermaid
+flowchart LR
+    Controller["Wired Xbox controller"] -->|"USB"| Transmitter["ESP32-S3<br/>Transmitter"]
+    Transmitter -->|"ESP-NOW"| Receiver["ESP32-S3<br/>UAV receiver"]
+    Receiver -->|"CRSF over UART"| FlightController["Flight controller"]
 ```
 
-## Repository structure
+## Firmware projects
 
-| Folder | Firmware role |
+| Project | Role |
 | --- | --- |
-| [XBOX-Controller_Side](./XBOX-Controller_Side/README.md) | Initializes the USB controller, caches valid input, and sends periodic ESP-NOW updates after USB status checks. Handles USB disconnection and transfer cleanup. |
-| [UAV_Side](./UAV_Side/README.md) | Receives reports through a 10-message FreeRTOS queue, prints them, and enables 1 kHz, 50% duty-cycle PWM on GPIO47 when A is reported as pressed. |
+| [Xbox Controller Transmitter](XBOX-Controller_Side/README.md) | Reads buttons, triggers, and sticks over USB Host. A successful USB status probe allows the latest valid report to be sent with a session ID and update sequence, nominally at 20 Hz. |
+| [UAV Receiver](UAV_Side/README.md) | Filters reports by sender MAC and checks their contents, session, sequence, and age. Outputs packed CRSF channels at a nominal 50 Hz and drives the buzzer when button A is pressed. |
 
-Each folder is a standalone ESP-IDF project with application logic in `main/main.c`. Follow the links for firmware details, wiring, and bench photos.
+### Xbox controller transmitter
 
-## Hardware and configuration
+![Wired Xbox controller, ESP32-S3 transmitter on a breadboard, and USB power bank](XBOX-Controller_Side/docs/images/xbox-controller-transmitter.png)
 
-- **Two ESP32-S3 boards**, with access to native USB Host on the transmitter.
-- **Wired Xbox controller** with USB VID/PID `045E:0B12`, a suitable data cable/host adapter, and controller power supply. Other controller variants require firmware changes.
-- **Buzzer output on GPIO47** of the receiver; UART0 serial consoles run at **115200 baud**.
-- **ESP-IDF 6.1.0** is recorded in the current configuration; the transmitter lockfile also records `espressif/usb` **1.6.1**.
+### UAV receiver
 
-Both boards use Wi-Fi channel **1**, with power saving disabled. Reports are sent directly to the configured receiver MAC without encryption or a router.
+![ESP32-S3 receiver with its red LED lit beside the quadcopter battery strap](UAV_Side/docs/images/receiver-location.png)
 
-## Bench setup
+## Hardware and setup
 
-**Controller side** — Wired Xbox controller connected to the ESP32-S3 USB Host interface.
+1. Use two ESP32-S3 boards and a supported wired Xbox Series controller (USB VID/PID `045E:0B12`). The transmitter needs a native USB Host connection that supplies power to the controller. Both projects record ESP-IDF 6.1.0.
+2. Set the transmitter's destination to the receiver's station MAC in [the transmitter radio configuration](XBOX-Controller_Side/main/espnow_tx.c). Set the receiver's sender filter to the transmitter's station MAC in [the receiver entry point](UAV_Side/main/main.c). Both boards use Wi-Fi channel 1 by default.
+3. Build and flash each project from its own directory. Follow the [receiver build and hardware isolation instructions](UAV_Side/README.md#build-and-flash) and the [transmitter build instructions](XBOX-Controller_Side/README.md#build-and-flash). Both serial consoles run at 115200 baud.
 
-![Xbox controller and ESP32-S3 transmitter bench setup](./XBOX-Controller_Side/docs/images/controller-bench-test.jpeg)
+## Diagnostics and host tests
 
-**UAV side** — Battery-powered ESP32-S3 receiver, buzzer, and USB-to-UART bridge.
+The receiver has four diagnostic profiles for inspecting Xbox input, verifying UART loopback, reading CRSF telemetry, and checking receiver behavior with throttle and auxiliary outputs held low. See the [receiver diagnostic profiles](UAV_Side/README.md#diagnostic-applications).
 
-![ESP32-S3 receiver with buzzer and serial connection](./UAV_Side/docs/images/bench-setup.jpeg)
+Both projects provide native CMake/CTest suites that run without ESP32 hardware or ESP-IDF. The transmitter tests cover USB report decoding, payload formatting, and compatibility with the receiver parser. The receiver tests cover report validation, link handling, channel mapping, throttle supervision, and CRSF encoding and decoding. See the [transmitter tests](XBOX-Controller_Side/README.md#unit-tests) and [receiver tests](UAV_Side/README.md#host-side-tests).
 
-**Received reports** — Controller inputs displayed in PuTTY over UART0 at 115200 baud.
+## Link behavior and validation limits
 
-![PuTTY displaying controller reports received over ESP-NOW](./UAV_Side/docs/images/putty-controller-reports.jpeg)
+The receiver stops sending CRSF frames and silences the buzzer after 250 ms without a fresh accepted radio report. The flight controller determines its own failsafe response. The timeout measures radio report freshness. Successful USB status probes can keep cached controller input circulating even if new USB input reports stop.
 
-## Quick start
-
-1. Open an ESP-IDF terminal. Build and flash `UAV_Side`, then note the **UAV station MAC** printed in the serial monitor.
-2. Set `receiver_mac` in `XBOX-Controller_Side/main/main.c` to that address. Keep `ESPNOW_CHANNEL` identical on both boards, currently `1`.
-3. Build and flash `XBOX-Controller_Side`, then connect the controller to its USB Host interface.
-4. Check reports on the receiver's console. Press **A** to enable the buzzer and release it to disable the output on the next report.
-
-Run these commands inside each firmware folder, replacing `COM_PORT` with the board's serial port.
-
-```sh
-idf.py build
-idf.py -p COM_PORT flash monitor
-```
-
-## Message format
-
-```text
-Report=12 | LT=0 RT=0 | L=(0,0) R=(0,0) | Buttons=A,LB
-Link=0123abcd:00000001
-```
-
-The transmitter sends the latest valid USB input after a successful status probe, nominally at 20 Hz. `Report` is the controller's sequence byte. Triggers are raw unsigned values, sticks are raw signed `(X,Y)` values, and `Buttons` lists pressed buttons or `none`. The second line carries the USB session ID and transmitter update sequence. See the [transmitter README](XBOX-Controller_Side/README.md#message-format) for field details and USB supervision limits.
-
-## Current limitations
-
-The buzzer retains its last state if reports stop. The default AUX5 and supervised throttle builds stop sending CRSF after 250 ms without a fresh accepted input. The USB-only AUX5 bench build holds the last sample. The supervised throttle build filters by transmitter MAC. The ESP-NOW link has no application-level delivery acknowledgments.
+The ESP-NOW peer is unencrypted, and successful local submission does not confirm delivery. End-to-end USB input freshness, radio range and latency, flight-controller failsafe behavior, and flight qualification remain open validation items in the project documentation. See [transmitter validation](XBOX-Controller_Side/README.md#validation-and-known-limitations) and [receiver validation](UAV_Side/README.md#validation-and-known-limitations).

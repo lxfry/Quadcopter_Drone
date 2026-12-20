@@ -1,1 +1,12 @@
-idf_component_register(SRCS "main.c")
+idf_component_register(
+    SRCS
+        "main.c"
+        "espnow_tx.c"
+        "xbox_report.c"
+        "controller_message.c"
+        "xbox_usb.c"
+    PRIV_REQUIRES
+        esp_event
+        esp_wifi
+        nvs_flash
+)

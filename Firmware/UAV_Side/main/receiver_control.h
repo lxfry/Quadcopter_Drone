@@ -22,7 +22,7 @@ typedef struct {
 bool receiver_control_accept(receiver_control_t *state, const uint8_t *payload, size_t length,
                              int64_t received_us, int64_t now_us);
 
-// Main application output for the isolated bench: supervised RT on throttle and LB+RB request on AUX1.
+// UAV Receiver Firmware output: supervised RT on throttle and LB+RB request on AUX1.
 // On failure, skip the UART write and switch the buzzer off.
 bool receiver_encode_main(receiver_control_t *state, int64_t now_us, receiver_output_t *output);
 

@@ -1,6 +1,6 @@
 ﻿# UAV Receiver Firmware
 
-The UAV-side ESP32-S3 receives wired Xbox controller reports from the [companion transmitter](../XBOX-Controller_Side/) over ESP-NOW. Reports contain stick and trigger positions, button states, a USB report counter, and radio session and sequence fields. The receiver filters and validates reports, then sends packed CRSF RC channels over UART to a flight controller configured for CRSF and AETR. The receiver firmware is for an electrically isolated bench. Flight qualification and operational use remain unverified.
+The UAV Receiver Firmware runs on the quadcopter's ESP32-S3 and receives wired Xbox controller reports from the [companion transmitter](../XBOX-Controller_Side/) over ESP-NOW. Reports contain stick and trigger positions, button states, a USB report counter, and radio session and sequence fields. The receiver filters and validates reports, then sends packed CRSF RC channels over UART to a flight controller configured for CRSF and AETR.
 
 ![ESP32-S3 receiver board beside the battery strap on the quadcopter](docs/images/receiver-location.png)
 
@@ -27,12 +27,15 @@ Clock, console, and flash values are configured in [sdkconfig](sdkconfig). Radio
 
 ## Software architecture
 
-```text
-Wired Xbox controller -> transmitter -> ESP-NOW receive callback
-  -> sender MAC filter -> timestamped receive queue -> report parser
-  -> radio link supervision -> receiver control (axes, throttle state, buttons)
-     |-- CRSF encoder -> UART1 TX -> flight controller
-     +-- buzzer flag  -> LEDC PWM -> GPIO47
+```mermaid
+flowchart LR
+    RX["ESP-NOW receive callback<br/>Filter sender MAC"] -->|"Timestamped packets"| Queue["FreeRTOS receive queue"]
+    Queue -->|"Payload and arrival time"| Parse["controller_input<br/>Parse and validate the report"]
+    Parse -->|"Validated controller input"| Link["controller_link<br/>Check session, sequence, and expiry"]
+    Link -->|"Current accepted sample"| Control["receiver_control<br/>Map axes and supervise throttle and buttons"]
+    Control -->|"RC channel values"| CRSF["crsf<br/>Encode RC channel frame"]
+    CRSF -->|"Encoded frame"| UART["uart_interface<br/>Write CRSF frames"]
+    Control -->|"Buzzer state"| PWM["receiver_runtime<br/>Update duty via LEDC driver"]
 ```
 
 | Main source | Responsibility |
@@ -90,9 +93,9 @@ The [joystick reference](tests/support/crsf_joystick.c) uses independent channel
 
 ## Build and flash
 
-Run these commands from `Firmware/UAV_Side` in an ESP-IDF terminal. ESP-IDF creates the output directories. Before flashing, apply the bench isolation requirements below.
+Run these commands from `Firmware/UAV_Side` in an ESP-IDF terminal. ESP-IDF creates the output directories. Before flashing, follow the hardware isolation instructions below.
 
-**Receiver firmware**
+**UAV Receiver Firmware**
 
 A fresh `idf.py build` uses the tracked `sdkconfig` directly and can rewrite it. Configure a fresh default `build/` directory with a local SDK configuration seeded from the tracked file.
 
@@ -107,7 +110,7 @@ After that first build succeeds, `idf.py build` and `idf.py flash monitor` reuse
 
 Each profile uses its own relative build directory under `build/`. ESP-IDF can switch profiles in an existing cache when given a new `UAV_DIAG_PROFILE`, but the cache retains other settings and the build-local `sdkconfig`. Separate directories keep flash commands tied to the intended profile. The diagnostic project seeds a local SDK configuration on the first build. Use a fresh directory when changing the MAC or other settings.
 
-Run the build and flash pair for the intended profile. Flash commands reuse the cached profile and MAC after a successful build. Qualification requires the actual transmitter station MAC in six colon-separated hexadecimal octets. On the bench, the receiver station MAC must match the transmitter's destination.
+Run the build and flash pair for the intended profile. Flash commands reuse the cached profile and MAC after a successful build. The qualification profile requires the actual transmitter station MAC in six colon-separated hexadecimal octets. The receiver station MAC must match the transmitter's destination.
 
 ```sh
 idf.py -C apps/diagnostics -B build/xbox -D UAV_DIAG_PROFILE=xbox-input build
@@ -123,7 +126,7 @@ idf.py -C apps/diagnostics -B build/qual -D UAV_DIAG_PROFILE=controller-qualific
 idf.py -C apps/diagnostics -B build/qual flash monitor
 ```
 
-**Bench isolation**
+**Hardware isolation for testing**
 
 - For the receiver firmware and qualification, physically disconnect propulsion power, remove the propellers, and power the flight controller through USB. Keep AUX1 unassigned to all modes for the receiver firmware. For qualification, verify the existing ARM range excludes low AUX1 and leave flight controller settings unchanged. Stop the check if the flight controller arms.
 - For Xbox input and serial loopback, disconnect the flight controller from the ESP32 and physically disconnect propulsion power. Power off the ESP32 before installing or removing the GPIO17-to-GPIO16 jumper.
@@ -143,13 +146,15 @@ ctest --test-dir build/host-tests --output-on-failure
 
 ## Validation and known limitations
 
+Documented hardware validation is limited to electrically isolated testing. Flight qualification remains unverified.
+
 **Confirmed**
 
 - The receiver firmware and all four diagnostic applications compiled successfully. All seven Release CTest targets passed with assertions enabled, including the 65,536-value joystick parity test.
-- Combined UART and CRSF loopback passed on an ESP32-S3. Receive-only telemetry decoding, interruption, and recovery passed on a Betaflight 4.5.1 bench.
+- Combined UART and CRSF loopback passed on an ESP32-S3. Receive-only telemetry decoding, interruption, and recovery passed during testing with Betaflight 4.5.1.
 
 **Outstanding**
 
 - Verify end-to-end USB input freshness, delayed packets across session changes, UART silence and flight-controller failsafe separately, held-chord recovery, and physical buzzer behavior before operational integration. The 250 ms expiry measures radio freshness. Successful USB status probes can keep cached controls circulating over ESP-NOW. Radio range and latency remain uncharacterized.
 - Verify UART error counters under fault injection and sustained overload. A full UART event queue can drop notifications.
-- Previous bench output indicated 32 MB of flash and octal detection. Confirm the detected capacity and effective mode with a boot log from the target board using the current 2 MB, DIO, autodetect configuration.
+- An earlier test boot log indicated 32 MB of flash and octal detection. Confirm the detected capacity and effective mode with a boot log from the target board using the current 2 MB, DIO, autodetect configuration.

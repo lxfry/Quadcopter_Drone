@@ -1,7 +1,7 @@
 #ifndef RECEIVER_CONTROL_H
 #define RECEIVER_CONTROL_H
 
-#include "controller_axes.h"
+#include "axis_processing.h"
 #include "controller_link.h"
 #include "throttle_control.h"
 

@@ -3,6 +3,10 @@
 #include <assert.h>
 #include <stdio.h>
 
+#ifdef NDEBUG
+#error "Run the throttle control tests with assertions enabled."
+#endif
+
 static void receive(throttle_control_t *control, int64_t time_us, uint32_t session,
                     uint32_t sequence, uint16_t rt, bool arm_pressed)
 {
@@ -63,7 +67,7 @@ static void test_link_loss_and_recovery(void)
     expect(&control, 501000, true, 0, true);
     receive(&control, 601000, 1, 7, 1023, true); // One missed radio packet within the timeout.
     expect(&control, 601000, true, 1023, true);
-    receive(&control, 651000, 2, 1, 0, true); // New USB session clears the request.
+    receive(&control, 651000, 2, 1, 0, true); // New radio session clears the request.
     expect(&control, 651000, true, 0, false);
 
     const throttle_sample_t expired = {.received_us = 701000, .session = 2, .sequence = 2, .rt = 0};

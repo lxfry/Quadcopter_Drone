@@ -87,7 +87,8 @@ static void unpack_channels(const uint8_t frame[CRSF_RC_FRAME_SIZE], uint16_t ch
 }
 
 // Exercise the proposed input-evidence check with the existing bench encoder.
-static bool preview_output(controller_fixture_t *fixture, int64_t now_us, receiver_output_t *output)
+static bool encode_with_test_input_evidence(controller_fixture_t *fixture, int64_t now_us,
+                                            receiver_output_t *output)
 {
     if (fixture->input_verified && receiver_encode_main(&fixture->receiver, now_us, output)) {
         return true;
@@ -122,14 +123,14 @@ static void expect_frame(controller_fixture_t *fixture, int64_t at_us, uint16_t 
                          uint16_t yaw, uint16_t throttle, bool arm, bool buzzer)
 {
     receiver_output_t output;
-    assert(preview_output(fixture, at_us, &output));
+    assert(encode_with_test_input_evidence(fixture, at_us, &output));
     check_frame(&output, roll, pitch, yaw, throttle, arm, buzzer);
 }
 
 static void expect_silence(controller_fixture_t *fixture, int64_t at_us)
 {
     receiver_output_t output = {.buzzer_on = true};
-    assert(!preview_output(fixture, at_us, &output));
+    assert(!encode_with_test_input_evidence(fixture, at_us, &output));
     assert(!fixture->receiver.throttle_state.arm_requested);
     assert(!fixture->receiver.throttle_state.ready_to_arm);
     assert(!output.buzzer_on);
@@ -443,7 +444,7 @@ int main(void)
     test_backlog_clears_arm_on_expiry();
     puts("PASS expiry clears arm before accepting a queued update");
     test_axis_mapper_parity();
-    puts("PASS all 65536 stick counts match standalone diagnostic output");
+    puts("PASS all 65536 stick counts match the host joystick reference");
     test_combined_bench_channels();
     puts("PASS bench Throttle and AUX1 mapping, buzzer output, unused channels, and loss/recovery");
     test_qualification_receiver();

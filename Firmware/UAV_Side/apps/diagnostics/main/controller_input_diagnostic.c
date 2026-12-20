@@ -1,5 +1,5 @@
 #include "controller_input.h"
-#include "controller_axes.h"
+#include "axis_processing.h"
 
 #include <inttypes.h>
 #include <stdio.h>

@@ -5,9 +5,106 @@
 #include <string.h>
 
 enum {
-    LOOPBACK_TIMEOUT_MS = 100,
+    LOOPBACK_PATTERN_SIZE = 8,
+    UART_LOOPBACK_TIMEOUT_MS = 250,
+    CRSF_LOOPBACK_TIMEOUT_MS = 100,
     CRSF_PREFIX_SIZE = 2, // The sync/address and length bytes precede the counted bytes.
 };
+
+typedef struct {
+    int written;
+    int received;
+} loopback_counts_t;
+
+typedef enum {
+    RAW_UART_FAILED,
+    RAW_UART_PASSED,
+    RAW_UART_TEARDOWN_FAILED,
+} raw_uart_result_t;
+
+static loopback_counts_t exchange_bytes(uart_port_t port, const uint8_t *tx, uint8_t *rx, size_t size,
+                                       TickType_t timeout)
+{
+    const int written = uart_interface_write(port, tx, size);
+    // Request one extra byte so surplus data observed during the read fails the count check.
+    const int received = uart_interface_read(port, rx, size + 1, timeout);
+    return (loopback_counts_t){.written = written, .received = received};
+}
+
+static bool counts_match(loopback_counts_t counts, size_t expected)
+{
+    return counts.written == (int)expected && counts.received == counts.written;
+}
+
+static void print_bytes(const char *label, const uint8_t *data, int count)
+{
+    printf("  %s (%d bytes):", label, count);
+    if (count < 0) {
+        printf(" error");
+    } else if (count == 0) {
+        printf(" none");
+    }
+    for (int i = 0; i < count; ++i) {
+        printf(" %02X", (unsigned int)data[i]);
+    }
+    putchar('\n');
+}
+
+static bool run_pattern(uart_port_t port, const uint8_t *tx)
+{
+    uint8_t rx[LOOPBACK_PATTERN_SIZE + 1];
+    const loopback_counts_t counts = exchange_bytes(port, tx, rx, LOOPBACK_PATTERN_SIZE,
+                                                    pdMS_TO_TICKS(UART_LOOPBACK_TIMEOUT_MS));
+
+    print_bytes("TX requested", tx, LOOPBACK_PATTERN_SIZE);
+    printf("  TX accepted: %d bytes\n", counts.written);
+    print_bytes("RX", rx, counts.received);
+
+    if (!counts_match(counts, LOOPBACK_PATTERN_SIZE)) {
+        puts("  FAIL: byte count mismatch or UART I/O error");
+        return false;
+    }
+    for (size_t i = 0; i < LOOPBACK_PATTERN_SIZE; ++i) {
+        if (tx[i] != rx[i]) {
+            printf("  FAIL: byte %zu differs\n", i);
+            return false;
+        }
+    }
+    puts("  PASS");
+    return true;
+}
+
+static raw_uart_result_t run_uart_suite(const uart_interface_config_t *config)
+{
+    static const uint8_t patterns[][LOOPBACK_PATTERN_SIZE] = {
+        {0x00, 0xFF, 0x55, 0xAA, 0x01, 0x80, 0x7F, 0xFE},
+        {0xFF, 0x00, 0x12, 0x34, 0xAB, 0xCD, 0x5A, 0xA5},
+    };
+
+    printf("UART1 hardware loopback: GPIO%d TX -> GPIO%d RX, %d baud, 8N1\n",
+           config->tx_gpio, config->rx_gpio, config->baud_rate);
+    esp_err_t err = uart_interface_init(config);
+    if (err != ESP_OK) {
+        printf("UART loopback: FAIL (initialization: %s)\n", esp_err_to_name(err));
+        return RAW_UART_FAILED;
+    }
+
+    bool passed = true;
+    for (size_t i = 0; i < sizeof(patterns) / sizeof(patterns[0]); ++i) {
+        printf("Pattern %zu\n", i + 1);
+        if (!run_pattern(config->port, patterns[i])) {
+            passed = false;
+        }
+    }
+
+    err = uart_interface_deinit(config->port);
+    if (err != ESP_OK) {
+        printf("UART loopback: FAIL (deinitialization: %s)\n", esp_err_to_name(err));
+        return RAW_UART_TEARDOWN_FAILED;
+    }
+    printf("UART loopback: %s\n", passed ? "PASS" : "FAIL");
+    return passed ? RAW_UART_PASSED : RAW_UART_FAILED;
+}
 
 // Fixed diagnostic vectors with independently calculated CRCs.
 static const uint8_t heartbeat[] = {0xC8, 0x04, 0x0B, 0x00, 0xC8, 0xED};
@@ -101,11 +198,9 @@ static bool run_case(uart_port_t port, const char *name, const uint8_t *tx, size
         return false;
     }
 
-    const int written = uart_interface_write(port, tx, size);
-    // Ask for one extra byte so the finite read detects surplus data and captures truncated input.
-    const int received = uart_interface_read(port, rx, size + 1, pdMS_TO_TICKS(LOOPBACK_TIMEOUT_MS));
-    if (written != (int)size || received != written) {
-        printf("%s: FAIL (expected %zu bytes, TX %d, RX %d)\n", name, size, written, received);
+    const loopback_counts_t counts = exchange_bytes(port, tx, rx, size, pdMS_TO_TICKS(CRSF_LOOPBACK_TIMEOUT_MS));
+    if (!counts_match(counts, size)) {
+        printf("%s: FAIL (expected %zu bytes, TX %d, RX %d)\n", name, size, counts.written, counts.received);
         return false;
     }
     if (memcmp(tx, rx, size) != 0) {
@@ -113,25 +208,19 @@ static bool run_case(uart_port_t port, const char *name, const uint8_t *tx, size
         return false;
     }
 
-    const bool passed = check(rx, (size_t)received);
-    printf("%s: %s (TX %d, RX %d)\n", name, passed ? "PASS" : "FAIL", written, received);
+    const bool passed = check(rx, (size_t)counts.received);
+    printf("%s: %s (TX %d, RX %d)\n", name, passed ? "PASS" : "FAIL", counts.written, counts.received);
     return passed;
 }
 
-void app_main(void)
+static bool run_crsf_suite(const uart_interface_config_t *config)
 {
-    const uart_interface_config_t config = {
-        .port = UART_NUM_1,
-        .tx_gpio = 17,
-        .rx_gpio = 16,
-        .baud_rate = 420000,
-    };
     printf("CRSF loopback on UART1: GPIO%d TX -> GPIO%d RX, %d baud\n",
-           config.tx_gpio, config.rx_gpio, config.baud_rate);
-    esp_err_t err = uart_interface_init(&config);
+           config->tx_gpio, config->rx_gpio, config->baud_rate);
+    esp_err_t err = uart_interface_init(config);
     if (err != ESP_OK) {
         printf("CRSF loopback: FAIL (initialization: %s)\n", esp_err_to_name(err));
-        return;
+        return false;
     }
 
     uint8_t bad_crc[sizeof(heartbeat)];
@@ -163,15 +252,35 @@ void app_main(void)
     const size_t total = sizeof(cases) / sizeof(cases[0]);
     size_t passed = 0;
     for (size_t i = 0; i < total; ++i) {
-        if (run_case(config.port, cases[i].name, cases[i].bytes, cases[i].size, cases[i].check)) {
+        if (run_case(config->port, cases[i].name, cases[i].bytes, cases[i].size, cases[i].check)) {
             ++passed;
         }
     }
 
-    err = uart_interface_deinit(config.port);
+    err = uart_interface_deinit(config->port);
     if (err != ESP_OK) {
         printf("UART deinitialization failed: %s\n", esp_err_to_name(err));
     }
-    printf("CRSF loopback: %s (%zu/%zu cases passed)\n",
-           passed == total && err == ESP_OK ? "PASS" : "FAIL", passed, total);
+    const bool suite_passed = passed == total && err == ESP_OK;
+    printf("CRSF loopback: %s (%zu/%zu cases passed)\n", suite_passed ? "PASS" : "FAIL", passed, total);
+    return suite_passed;
+}
+
+void app_main(void)
+{
+    const uart_interface_config_t config = {
+        .port = UART_NUM_1,
+        .tx_gpio = 17,
+        .rx_gpio = 16,
+        .baud_rate = 420000,
+    };
+
+    const raw_uart_result_t uart_result = run_uart_suite(&config);
+    bool crsf_passed = false;
+    if (uart_result == RAW_UART_TEARDOWN_FAILED) {
+        puts("CRSF loopback: FAIL (not run after UART teardown failed)");
+    } else {
+        crsf_passed = run_crsf_suite(&config);
+    }
+    printf("Serial loopback: %s\n", uart_result == RAW_UART_PASSED && crsf_passed ? "PASS" : "FAIL");
 }

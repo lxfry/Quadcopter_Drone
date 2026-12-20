@@ -5,7 +5,7 @@ idf_component_register(
         receiver_runtime.c
         receiver_control.c
         controller_input.c
-        controller_axes.c
+        axis_processing.c
         controller_link.c
         throttle_control.c
         crsf.c

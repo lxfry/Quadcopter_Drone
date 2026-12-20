@@ -15,12 +15,7 @@
 #include "nvs_flash.h"
 
 enum {
-    ESPNOW_CHANNEL = 1,
     RECEIVE_QUEUE_DEPTH = 10,
-    CRSF_BAUD_RATE = 420000,
-    CRSF_PERIOD_MS = 20,
-    BUZZER_GPIO = 47,
-    BUZZER_FREQUENCY_HZ = 1000,
     BUZZER_ACTIVE_DUTY = 512,
 };
 
@@ -57,7 +52,7 @@ static void wireless_init(void)
     ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
     ESP_ERROR_CHECK(esp_wifi_start());
-    ESP_ERROR_CHECK(esp_wifi_set_channel(ESPNOW_CHANNEL, WIFI_SECOND_CHAN_NONE));
+    ESP_ERROR_CHECK(esp_wifi_set_channel(RECEIVER_WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE));
     ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
     ESP_ERROR_CHECK(esp_now_init());
     ESP_ERROR_CHECK(esp_now_register_recv_cb(receive_callback));
@@ -69,13 +64,13 @@ static void buzzer_init(void)
         .speed_mode = LEDC_LOW_SPEED_MODE,
         .duty_resolution = LEDC_TIMER_10_BIT,
         .timer_num = LEDC_TIMER_0,
-        .freq_hz = BUZZER_FREQUENCY_HZ,
+        .freq_hz = RECEIVER_BUZZER_FREQUENCY_HZ,
         .clk_cfg = LEDC_AUTO_CLK,
     };
     ESP_ERROR_CHECK(ledc_timer_config(&timer));
 
     const ledc_channel_config_t channel = {
-        .gpio_num = BUZZER_GPIO,
+        .gpio_num = RECEIVER_BUZZER_GPIO,
         .speed_mode = LEDC_LOW_SPEED_MODE,
         .channel = LEDC_CHANNEL_0,
         .intr_type = LEDC_INTR_DISABLE,
@@ -100,10 +95,10 @@ void receiver_run(const uint8_t expected_sender_mac[6], receiver_encoder_t encod
     ESP_ERROR_CHECK(receive_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);
 
     const uart_interface_config_t uart = {
-        .port = UART_NUM_1,
-        .tx_gpio = 17,
-        .rx_gpio = 16,
-        .baud_rate = CRSF_BAUD_RATE,
+        .port = RECEIVER_CRSF_UART_PORT,
+        .tx_gpio = RECEIVER_CRSF_TX_GPIO,
+        .rx_gpio = RECEIVER_CRSF_RX_GPIO,
+        .baud_rate = RECEIVER_CRSF_BAUD_RATE,
     };
     ESP_ERROR_CHECK(uart_interface_init(&uart));
     buzzer_init();
@@ -117,7 +112,7 @@ void receiver_run(const uint8_t expected_sender_mac[6], receiver_encoder_t encod
     received_packet_t packet;
     receiver_output_t output;
     bool buzzer_on = false;
-    const TickType_t period = pdMS_TO_TICKS(CRSF_PERIOD_MS);
+    const TickType_t period = pdMS_TO_TICKS(RECEIVER_CRSF_PERIOD_MS);
     TickType_t last_wake = xTaskGetTickCount();
 
     while (true) {
@@ -141,7 +136,7 @@ void receiver_run(const uint8_t expected_sender_mac[6], receiver_encoder_t encod
         }
 
         if (frame_ready &&
-            uart_interface_write(UART_NUM_1, output.frame, sizeof(output.frame)) != (int)sizeof(output.frame)) {
+            uart_interface_write(RECEIVER_CRSF_UART_PORT, output.frame, sizeof(output.frame)) != (int)sizeof(output.frame)) {
             last_wake = xTaskGetTickCount();
         }
 

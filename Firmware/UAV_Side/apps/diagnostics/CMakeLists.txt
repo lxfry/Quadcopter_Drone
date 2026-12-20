@@ -8,17 +8,17 @@ foreach(entry IN LISTS cache_entries)
 endforeach()
 
 set(UAV_DIAG_PROFILE "" CACHE STRING "UAV standalone diagnostic profile")
-set(UAV_XBOX_TX_MAC "" CACHE STRING "Xbox transmitter station MAC for the joystick or qualification diagnostic")
+set(UAV_XBOX_TX_MAC "" CACHE STRING "Xbox transmitter station MAC for the qualification diagnostic")
 
 # Validate cache selections before ESP-IDF scans component requirements.
-set(diag_profiles xbox-input uart-loopback crsf-loopback crsf-telemetry crsf-joystick controller-qualification)
+set(diag_profiles xbox-input serial-loopback crsf-telemetry controller-qualification)
 set_property(CACHE UAV_DIAG_PROFILE PROPERTY STRINGS ${diag_profiles})
 if(NOT UAV_DIAG_PROFILE IN_LIST diag_profiles)
     list(JOIN diag_profiles ", " valid_profiles)
     message(FATAL_ERROR "Set UAV_DIAG_PROFILE to one of: ${valid_profiles}")
 endif()
 
-if(UAV_DIAG_PROFILE STREQUAL "crsf-joystick" OR UAV_DIAG_PROFILE STREQUAL "controller-qualification")
+if(UAV_DIAG_PROFILE STREQUAL "controller-qualification")
     set(mac_octet "[0-9A-Fa-f][0-9A-Fa-f]")
     if(NOT UAV_XBOX_TX_MAC MATCHES "^${mac_octet}:${mac_octet}:${mac_octet}:${mac_octet}:${mac_octet}:${mac_octet}$")
         message(FATAL_ERROR "Set UAV_XBOX_TX_MAC to the transmitter station MAC (XX:XX:XX:XX:XX:XX) for ${UAV_DIAG_PROFILE}")
@@ -34,4 +34,5 @@ if(NOT DEFINED SDKCONFIG)
 endif()
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+idf_build_set_property(UAV_DIAG_PROFILE "${UAV_DIAG_PROFILE}")
 project(uav_diagnostics)

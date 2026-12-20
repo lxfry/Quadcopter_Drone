@@ -1,6 +1,6 @@
 #include "crsf_joystick.h"
 
-#include "controller_axes.h"
+#include "axis_processing.h"
 
 enum {
     CHANNEL_LOW = 172,

@@ -1,5 +1,5 @@
-#ifndef CONTROLLER_AXES_H
-#define CONTROLLER_AXES_H
+#ifndef AXIS_PROCESSING_H
+#define AXIS_PROCESSING_H
 
 #include "controller_input.h"
 #include "crsf.h"

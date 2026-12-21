@@ -9,21 +9,21 @@
 
 
 
-enum {                                              // Declare integer that can be use in the code later. 
-    HEADER_SIZE = 4,                                // XBOX data header is 20 00 XX 2C, so 4 bytes.
-    PAYLOAD_SIZE = 0x2C,                            // XBOX controller send 44 bytes of data after the header
+enum {
+    HEADER_SIZE = 4,                                // Expected header: 20 00 <sequence> 2C.
+    PAYLOAD_SIZE = 0x2C,
     REPORT_SIZE = HEADER_SIZE + PAYLOAD_SIZE,
 };
 
 
-static uint16_t read_u16_le(const uint8_t *bytes) {     // Read the header: bytes[0] and bytes[1] and reset it in order -> high bit first.  The *bytes contains the address of bytes
-    return (uint16_t)(bytes[0] | (bytes[1] << 8));      // XBOX report uses le (little-endian) order -> the low bit first.
+static uint16_t read_u16_le(const uint8_t *bytes) {
+    return (uint16_t)(bytes[0] | (bytes[1] << 8));
 }
 
 
 static int read_stick_axis(const uint8_t *bytes) {
     int value = read_u16_le(bytes);
-    return value >= 0x8000 ? value - 0x10000 : value;   // means if (value >= 0x8000) { return value - 0x10000;} else {return value;}   -0x10000 because signed
+    return value >= 0x8000 ? value - 0x10000 : value;   // Interpret the field as a signed 16-bit two's-complement value.
 }
 
 
@@ -88,32 +88,32 @@ static void print_report(const uint8_t *report)
 
 
 
-// app_main 
+
 void app_main(void)
 {
-    usb_serial_jtag_driver_config_t usb_config = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();       // Config the usb port in a structure
+    usb_serial_jtag_driver_config_t usb_config = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
     usb_config.rx_buffer_size = 1024;
-    ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb_config));                               // Create the buffer and check its status
+    ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb_config));
 
     printf("Waiting for 48-byte XBOX reports on native USB \n");
 
-    uint8_t input[64];                  // Init an input table with 64* 8bits
-    uint8_t report[REPORT_SIZE];        // Init the report -> ESP32 result
+    uint8_t input[64];
+    uint8_t report[REPORT_SIZE];
     size_t used = 0;
 
     for (;;) {
-        int count = usb_serial_jtag_read_bytes(input, sizeof(input), pdMS_TO_TICKS(250));   // Reads the bytes received through USB and store them in "input", returns the number of bytes
+        int count = usb_serial_jtag_read_bytes(input, sizeof(input), pdMS_TO_TICKS(250));
 
         if (count == 0) {
-            used = 0; //drop an incomplete report after a pause.
+            used = 0; // Discard any partial report when the USB read returns no bytes.
             continue;
         }
 
         for (int i = 0; i < count; ++i) {
-            report[used++] = input[i];      //used++ is a post-increment different from ++used; this line is equivalent to report[used] = input[i]; used = used + 1;
+            report[used++] = input[i];
 
-            if (used == HEADER_SIZE && (report[0] != 0x20 || report[1] != 0x00 || report[3] != PAYLOAD_SIZE)) {     // If the header is wrong we slide left to find the correct one
-                memmove(report, report + 1, HEADER_SIZE - 1);                                                       // Slide the header by one byte deleting the first one 
+            if (used == HEADER_SIZE && (report[0] != 0x20 || report[1] != 0x00 || report[3] != PAYLOAD_SIZE)) {
+                memmove(report, report + 1, HEADER_SIZE - 1);                                                       // Keep the last three bytes to test the next possible header.
                 --used;
             }
 

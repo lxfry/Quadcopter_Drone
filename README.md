@@ -42,11 +42,20 @@ The project covers hardware selection, electronic reverse engineering, embedded 
   </tr>
 </table>
 
-### Demonstration videos
+### Demonstration Videos
 
-1. [Betaflight Receiver Channel Test](docs/video/betaflight-receiver-channel-test.mp4)
-2. [Xbox Controller Quadcopter Bench Test](docs/video/xbox-controlled-quadcopter-bench-test.mp4)
-3. [Watch the indoor flight demonstration](docs/video/quadcopter-indoor-liftoff-tests.mp4)
+**Betaflight Receiver Channel Test**
+
+https://github.com/user-attachments/assets/529b1fd1-d196-4b45-8d17-27360d929308
+
+**Xbox-Controlled Quadcopter Bench Test**
+
+https://github.com/user-attachments/assets/10603cbe-273a-44bb-a139-2f898e3e4add
+
+**Initial Indoor Flight**
+
+https://github.com/user-attachments/assets/6f5eba5d-9a27-45a8-a6ac-60817c9b9317
+
 
 ## System Architecture
 

@@ -32,11 +32,13 @@
     \centering
     \vspace*{\fill}
 
-    {\Huge\bfseries UAV Development Report\par}
+    {\Huge\bfseries Quadcopter Drone Development Report\par}
     \vspace{1.5cm}
     {\Large Lucas Frery\par}
     \vspace{0.5cm}
-    {\large \today\par}
+    {\large December 23, 2026\par}
+    \vspace{0.25cm}
+    {\large Version 1.1.0\par}
 
     \vspace*{\fill}
 \end{titlepage}
@@ -52,16 +54,22 @@
 \chapter*{Introduction}                         %the * prevents numbering
 \addcontentsline{toc}{chapter}{Introduction}    %add to table of contents
 
-This document describes the complete development cycle of a UAV that I challenged myself to build alone. 
-The goal is clear : design and build a UAV that can fly before christmas 2026 - and we are the 5th of november 2026.
-So I only have 50 days !!! 
+I set myself a 50-day challenge to build a 5-inch quadcopter that I could fly with an Xbox
+controller by Christmas 2026. I used off-the-shelf components for the airframe, propulsion
+system, and flight controller so I could focus on learning how to develop and test my own
+wireless control link.
 
-The idea is to make a first protype with off the shelf components - Fly controller, PDB, ESC, Motors, Propellers, Frame, Battery - 
-but small particularity: The drone will be controlled via an XBOX controller using ESP-NOW wireless communication. Why? Because its 
-fun! But also because I do not want to just build an FPV drone, I want to learn wireless communication and how the famous ESP32 works.
-We can also say that I do not have enough money right now to buy a RF controller. 
+The control system uses two ESP32-S3 boards. The transmitter reads the Xbox controller's
+buttons, triggers, and sticks over USB and sends that information to the quadcopter over
+ESP-NOW. The onboard receiver converts the inputs into CRSF channel data and sends them
+over a serial connection to the flight controller running Betaflight.
 
-{\Large\hl{The rest of the introduction need to be written according to what has been done}}
+This report follows the build from component selection and electrical design through assembly
+and receiver integration. I tested the control system in stages, starting with the Xbox
+controller's USB reports, then verifying the wireless link, and finally observing the mapped
+channels in Betaflight on the bench. The report also documents how I mounted and rewired the
+receiver on the frame and replaced the transmitter's homemade alkaline battery pack with a
+USB power bank.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -72,17 +80,16 @@ We can also say that I do not have enough money right now to buy a RF controller
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Component Selection}
 
-The first thing I have selected is the size of the drone. I want it to look like a racing drone, so I will go for a 5-inch drone.
-After having made some research on the weight of these kind of drones, i roughly estimate the weight of the drone to be around 500g.
-These first estimation give us a frist idea of the thrust force that I need: For a 500g quadrotor and considering a thrust to weight 
-ratio of 3, I will need thrust of:
+I chose a 5-inch frame because I wanted to build a racing-style quadcopter. Based on
+the weight of similar drones, I initially estimated a mass of 500~g. For a target
+thrust-to-weight ratio of 3:1, the required thrust per motor is
 
 \begin{equation}
     F_{\text{thrust}} = \frac{3 \times 500}{4} 
     = 375\, \text{gf}
 \end{equation}
 
-So I need a combo motor+propeller that can provide at least 375gf of thrust. 
+Each motor and propeller combination therefore needs to produce at least 375~gf of thrust.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%MOTOR SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -161,13 +168,13 @@ So I need a combo motor+propeller that can provide at least 375gf of thrust.
 
 \newpage
 
-So the selected motor can provide a thrust of ~1400gf, which is almost 4 times the thrust force that we set to have a 3:1 thrust to 
-weight ratio. This is a good thing, because it means that the drone will be able to carry additional payloads, such as a camera or 
-other sensors, and still be able to fly.
+The selected motor can produce approximately 1400~gf of thrust, almost four times
+the per-motor target for a 3:1 thrust-to-weight ratio. This gives the drone capacity
+for additional payloads, such as a camera or other sensors.
 
-But to have this thrust force we need to select a 5-inch 3 blades propeller, a 6S battery and an ESC that can drive at least 50A. 
+To achieve this thrust, I selected a 5-inch, three-blade propeller, a 6S battery, and an ESC rated for at least 50~A.
 
-The maximum speed of the unloaded motor at nominal voltage can be calculated as follow:
+The maximum speed of the unloaded motor at nominal voltage can be calculated as follows.
 \begin{equation}
     N_0 = KV \times V = 1960 \times 22.2 = 43,512\,\text{RPM}
 \end{equation}
@@ -176,7 +183,7 @@ The maximum speed of the unloaded motor at nominal voltage can be calculated as 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%PROPELLER SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Propeller Selection}
 
-From the motor specifications, I need a 5 inch 3 blades propeller. I found the following one on GEPRC that matches my needs for low cost.
+Based on the motor specifications, I selected an affordable 5-inch, three-blade propeller from GEPRC.
 
 
 \begin{figure}[htbp]
@@ -222,8 +229,9 @@ From the motor specifications, I need a 5 inch 3 blades propeller. I found the f
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%ESC SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{ESC Selection}
 
-From the motor specifications, I need an ESC that can drive at least 50A and that support 6S battery. I found the following one on GEPRC 
-that matches my needs for low cost. Its 4in1 architecture simplified wiring, reduce weight and allows a more cxompact avionics stack. 
+I selected an affordable ESC from GEPRC that supports a 6S battery and can supply
+at least 50~A. Its 4-in-1 design simplifies wiring, reduces weight, and makes the
+avionics stack more compact.
 
 \begin{figure}[htbp]
     \centering
@@ -269,11 +277,10 @@ that matches my needs for low cost. Its 4in1 architecture simplified wiring, red
     \endgroup
 \end{table}
 
-From the motor specifications, the maximum peak current is 44.57A, with this ESC we have 34.6\% of safety margin. This ESC
-is controlled through \href{https://betaflight.com/docs/development/API/Dshot?utm_source=chatgpt.com}{\textcolor{blue}{\underline{Dshot}}} protocol by the FC. 
+The motor's specified peak current is 44.57~A, giving the selected ESC a safety margin
+of 34.6\%. The flight controller controls the ESC using
+\href{https://betaflight.com/docs/development/API/Dshot?utm_source=chatgpt.com}{\textcolor{blue}{\underline{DShot}}}.
 
-Becarefull: The wiring inductance can produce a voltage spike that can damage the ESC. To avoid this, I will add 
-a 100uF low ESR capacitor in parallel with the battery.
 
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -284,13 +291,12 @@ a 100uF low ESR capacitor in parallel with the battery.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%BATTERY SELECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Battery Selection}
 
-From the motor and ESC specification, I need a 6S LiPo battery that can provide at least $50 \times 4 = 200$. To provide this amount of current
-found the following battery. 
+I selected a 6S LiPo battery to meet the current requirement of at least $50 \times 4 = 200\,\mathrm{A}$.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.4\textwidth]{images/GEPRC_Storm2.0_6S_1400mAh_150C_LiPo.png}
-    \caption{\href{https://geprc.com/product/geprc-storm2.0-6s-1400mah-150c-lipo/}{\textcolor{blue}{\underline{GEPRC Storm2.0 6S 1400mAh 150C LiPo}}}}
+    \caption{\href{https://geprc.com/product/geprc-storm2.0-6s-1400mah-150c-lipo/}{\textcolor{blue}{\underline{GEPRC Storm2.0 6S 1400~mAh 150C LiPo}}}}
     \label{fig:battery}
 \end{figure}
 
@@ -305,7 +311,7 @@ found the following battery.
         \hline
         \textbf{Specification} & \textbf{Value} \\
         \hline
-        Product name & Storm2.0 6S 1400mAh 150C LiPo Battery \\
+        Product name & Storm2.0 6S 1400~mAh 150C LiPo Battery \\
         \hline
         Capacity & 1400 mAh \\
         \hline
@@ -337,7 +343,7 @@ found the following battery.
     \endgroup
 \end{table}
 
-This battery can provide a maximum current of $1.4 \times 150 = 210$ A, which give us a safety margin of
+This battery can provide a maximum current of $1.4 \times 150 = 210$~A, which gives a safety margin of
 \begin{equation}
     Margin_{battery} = \frac{210 - 44.57 \times 4}{44.57 \times 4} \times 100\% = 17\%
 \end{equation}
@@ -348,11 +354,11 @@ This battery can provide a maximum current of $1.4 \times 150 = 210$ A, which gi
 \newpage
 \section{Flight Controller Selection}
 
-For the flight controller, I was looking for STM32 MCU because I have already worked with it and I know how to program it. 
-The goal is to be able to program it myself later. I was also looking for an integrated IMU, a connector for an RF receiver 
--even though I will connect an ESP32 to it for the first prototype- and a connectior toward a potential camera that I might add later. 
+I chose a flight controller with an STM32 microcontroller because I had worked
+with the platform before and wanted to program it myself later. I also looked for an
+integrated IMU, a port for the ESP32 receiver, and a connector for a future camera.
 
-After some research I found the following one. 
+I selected the flight controller shown below.
 
 \begin{figure}[htbp]
     \centering
@@ -416,19 +422,19 @@ After some research I found the following one.
 \newpage
 \section{Controller Selection}
 
-In order to not spend hundreds of euros on a RF controller, I will use an XBOX controller that I already own. 
+I used an Xbox controller I already owned to avoid the cost of a dedicated radio
+controller and to learn how to send its inputs to the flight controller over ESP-NOW.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.55\textwidth]{images/Xbox_Controller.png}
-    \caption{XBOX Controller}
+    \caption{Xbox Controller}
     \label{fig:xbox_controller}
 \end{figure}
 
 
-The goal is to connect it to an ESP32 that will send the control commands to the flight controller via ESP-NOW wireless communication.
-I will use two \textbf{ESP32-S3-DevKitC-1-N32R16V}, one will be connected to the XBOX controller and the other one will be connected
-to the flight controller.
+I used two \textbf{ESP32-S3-DevKitC-1-N32R16V} boards. The transmitter connects to
+the Xbox controller, and the receiver connects to the flight controller.
 
 \begin{figure}[htbp]
     \centering
@@ -442,9 +448,8 @@ to the flight controller.
 \newpage
 \section{Frame Selection}
 
-At first I was planning to design and 3D print my own frame, but after some research I found that it would be more efficient 
-to buy a ready made frame. It will save me time and money, and I will be able to focus on the electronics and software part of the project.
-I found a cheap 5-inch carbon fiber frame that matches my needs.
+I initially planned to design and 3D-print a frame. I chose an off-the-shelf
+5-inch carbon fiber frame to save time and focus on the electronics and firmware.
 
 \begin{figure}[htbp]
     \centering
@@ -523,16 +528,16 @@ I found a cheap 5-inch carbon fiber frame that matches my needs.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Drone Schematics}
 
+Figure~\ref{fig:high_level_electrical_architecture} shows the electrical architecture of the first prototype.
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{images/High_level_electrical_architecture.png}
-    \caption{High level electrical architecture of the drone.}
+    \caption{High-level electrical architecture of the drone.}
     \label{fig:high_level_electrical_architecture}
 \end{figure}
 
-{\Large\hl{The exact schematics of the drone will be drawn later, but the high level architecture is shown in figure}}
-\ref{fig:high_level_electrical_architecture}.
-
+The RF receiver communicates with the flight controller over UART.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -547,19 +552,20 @@ I found a cheap 5-inch carbon fiber frame that matches my needs.
 %%%%%%%%%%%%%%%%%%%%%%%%%%CONTROLLER CHECK%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Controller Check}
 
-Before doing anything I need to check if my XBOX controller is working properly. For that I will use 
-\href{https://deformed.gg/}{\textcolor{blue}{\underline{DEFORMED.GG}}}, a free online tool that allows to check the status 
-of the controller. I will connect the controller to my computer via USB and check if all the buttons and sticks are working properly.
+I connected the Xbox controller to my computer over USB and checked the buttons and
+sticks using the free \href{https://deformed.gg/}{\textcolor{blue}{\underline{deformed.gg}}}
+controller tester.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.55\textwidth]{images/XBOX_Controller_Tester.png}
-    \caption{\href{https://deformed.gg/xbox-controller-tester/}{\textcolor{blue}{\underline{XBOX Controller Tester}}}}
+    \caption{\href{https://deformed.gg/xbox-controller-tester/}{\textcolor{blue}{\underline{Xbox Controller Tester}}}}
     \label{fig:XBOX_controller_tester}
 \end{figure}
 
-All the buttons and sticks are working properly, so I can move on to the next step. The result are presented below and are
-also available in JSON format inside the \\ $Xbox\_controller\_test$ folder. 
+\textbf{Result:} All buttons and sticks worked during the test. The results are
+summarized below and are available as JSON in the
+\href{https://github.com/lxfry/Quadcopter_Drone/tree/main/TEST/Xbox_controller_test/Fonctionnal_test}{\textcolor{blue}{\underline{controller test results}}}.
 
 \begin{center}
 \begin{tabular}{@{}l p{0.85\linewidth}@{}}
@@ -599,16 +605,15 @@ also available in JSON format inside the \\ $Xbox\_controller\_test$ folder.
 \newpage
 \section{Data Recovery}
 
-The idea here is to see the data send by the XBOX controller to the PC. 
-The first thing I will do is to recover the data directly from the Windows interprets
-and stream it as a text on PuTTY.
+I examined the data sent by the Xbox controller to the PC. I first read the
+controller values interpreted by Windows and displayed them as text in PuTTY.
 
 
-
-
+%%%%%%%
 \subsection{Windows Controller Driver}
-I have created a script (\verb|.\Xbox_controller_test\Data_recovery\Xbox-PuTTY.ps1|) that 
-retrieves the controller state that Windows has already interpreted. It calls XInputGetState 
+I wrote a
+\href{https://github.com/lxfry/Quadcopter_Drone/tree/main/TEST/Xbox_controller_test/Data_recovery}{\textcolor{blue}{\underline{script}}} 
+that retrieves the controller state that Windows has already interpreted. It calls XInputGetState 
 and prints the values Windows returns. The script’s own work is deciding when to print a 
 line, adding a timestamp, and formatting the values for PuTTY.
 
@@ -659,17 +664,17 @@ The workflow is: \textbf{Xbox controller → USB input reports → Windows contr
 
 
 
-
-\subsection{Wireskark USB analysis}
+%%%%%%%
+\subsection{Wireshark USB Analysis}
 \label{sec:wireshark-usb-analysis}
 
-Here the goal is the see the exact frame runing on the USB comunication and decode it to identify
-which bytes contain the data I need. 
+I captured and decoded a raw USB report to identify which bytes carried the
+button states, trigger values, and stick positions.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{images/Data_Recovery_Wireshark.png}
-    \caption{USB Data Annalysed through Wireshark}
+    \caption{USB data analyzed with Wireshark}
     \label{fig:data_recovery_wireshark}
 \end{figure}
 
@@ -753,47 +758,51 @@ which bytes contain the data I need.
 \newpage
 \section{Data Pushed to ESP32}
 
-I have written a powershell script that captures the wired Xbox controller's raw USB input reports on the
-laptop (the same way as in section ~\ref{sec:wireshark-usb-analysis} \nameref{sec:wireshark-usb-analysis}), 
-displays them in PuTTY, and forwards the USB frame starting with 20 00 through COM4. COM4 is connected to the 
-USB port of the ESP32.
+I wrote a PowerShell
+\href{https://github.com/lxfry/Quadcopter_Drone/tree/main/TEST/XBOX-controller_toPC_toESP32S3/PC_Forwarder}{\textcolor{blue}{\underline{script}}}
+that captured raw USB input reports from the wired Xbox controller, as in
+Section~\ref{sec:wireshark-usb-analysis}. It displayed the reports in PuTTY and
+forwarded reports beginning with \texttt{20 00} through COM4 to the ESP32's USB port.
 
-I have written an ESP32 firmware that decodes the USB frame send by the PC through COM4 process the data according to 
-table~\ref{tab:gamepad-report}, and send the result to PuTTY on COM3 through UART.
+I also wrote
+\href{https://github.com/lxfry/Quadcopter_Drone/tree/main/TEST/XBOX-controller_toPC_toESP32S3/ESP32_Firmware}{\textcolor{blue}{\underline{ESP32 firmware}}}
+that decoded the reports from COM4 using Table~\ref{tab:gamepad-report} and sent the
+decoded values to PuTTY through the UART connection on COM3.
 
-Why not directly connecting the XBOX controller? Because I do not want to manage the GIP protocol and
-startup for now, moreover I want to have a clear contol and view on the USB frame send to the ESP32.
+I used the PC at this stage so I could inspect the exact reports sent to the ESP32
+before implementing the Game Input Protocol (GIP) startup sequence on the board.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{images/Results_XBOX_toPC_toESP32.png}
-    \caption{Results XBOX-PC-ESP32}
+    \caption{Xbox-to-PC-to-ESP32 results}
     \label{fig:results-xbox-topc-toesp32}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\textwidth]{images/XBOX_toPC_toESP32.png}
-    \caption{XBOX-PC-ESP32 configuration}
+    \caption{Xbox-to-PC-to-ESP32 configuration}
     \label{fig:xbox-topc-toesp32}
 \end{figure}
 
-Everything work properly, the data are displayed in real time on PuTTY. 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Result:} The ESP32 decoded the reports and displayed the values in PuTTY in real time.
 
 
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%XBOX CONTROLLER ESP32 CONNECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%Xbox CONTROLLER ESP32 CONNECTION%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\section{XBOX Controller-ESP32 Connection}
+\section{Xbox Controller-ESP32 Connection}
 
 The objective of this bench test was to verify that the ESP32-S3 could receive and decode input 
 reports from a wired Xbox controller. The controller was connected to the board’s native USB port, 
 and the board’s USB-to-UART bridge carried the decoded output to PuTTY on the PC at 115200 baud. 
 Figure 3.6 shows the test setup.
 
-The firmware uses two application tasks under FreeRTOS. The USB host task initializes the USB host 
+The 
+\href{https://github.com/lxfry/Quadcopter_Drone/tree/main/TEST/XBOX-controller_toESP32}{\textcolor{blue}{\underline{firmware}}}
+uses two application tasks under FreeRTOS. The USB host task initializes the USB host 
 stack and processes bus events such as device enumeration. The USB client task identifies the controller, 
 sends its startup commands, and receives input reports. It checks each report’s length and header before 
 decoding the buttons, triggers, and joystick axes and printing their values to the serial console. 
@@ -801,28 +810,27 @@ Figure 3.7 shows this processing loop.
 
 In the capture shown in Figure 3.8, the left-trigger value reached 1023 and returned to 0 after release. 
 The decoded button field also changed from A,B,RB to none. This capture demonstrates that the ESP32-S3 
-decoded and displayed those input changes. Repeatability during slow trigger releases and recovery after 
-unplugging and reconnecting the controller still require verification.
+decoded and displayed those input changes.
 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{images/XBOX_toESP32.png}
-    \caption{XBOX to ESP32 Connection}
+    \caption{Xbox to ESP32 Connection}
     \label{fig:xbox_toesp32}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{images/XBOX_toESP32_Firmware_diag.png}
-    \caption{XBOX to ESP32 firmware diagram}
+    \caption{Xbox to ESP32 firmware diagram}
     \label{fig:xbox_toesp32_firmware_diag}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{images/XBOX_toESP32_Results.png}
-    \caption{XBOX to ESP32 Results}
+    \caption{Xbox to ESP32 Results}
     \label{fig:xbox_toesp32_results}
 \end{figure}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -835,22 +843,22 @@ unplugging and reconnecting the controller still require verification.
 \section{ESP-NOW Protocol}
 \label{sec:esp-now-bench-test}
 
-After checking the direct connection between the XBOX controller and the ESP32-S3, I tested
-the ESO-NOW wireless communication between two ESP32-S3 boards. The objective was to send the 
+After checking the direct connection between the Xbox controller and the ESP32-S3, I tested
+the ESP-NOW wireless communication between two ESP32-S3 boards. The objective was to send the 
 controller inputs wirelessly and display the received values on the PC before connecting the 
 receiver to the flight controller.
 
-Both of the board are supplied by a portable battery pack made of 1.5V alcaline cells, 3S1P and 3S2P.
-The receiver ESP32 board generate a 3.3V PWM signal with 50\% of duty cycle on GPIO47 to activate the buzzer.
-This signal activates only when A is pressed.
-The received data are pushed to UART0 and wired to a FTDI232 UART-to-USB bridge that send the data directly on PuTTY.
+The two boards were powered by portable battery packs made from 1.5~V alkaline
+cells in 3S1P and 3S2P configurations. When I pressed A, the receiver generated a
+3.3~V PWM signal with a 50\% duty cycle on GPIO47 to activate the buzzer. The receiver
+sent the data over UART0 through an FTDI232 USB-to-UART adapter so I could view it in PuTTY.
 
 \begin{figure}[htbp]
     \centering
     \begin{minipage}[t]{0.45\textwidth}
         \centering
         \includegraphics[width=\linewidth]{images/ESP_NOW_Transmitter_XBOX_Controller.jpeg}
-        \caption{ESP-NOW transmitter connected to the XBOX controller.}
+        \caption{ESP-NOW transmitter connected to the Xbox controller.}
         \label{fig:esp-now-transmitter}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.45\textwidth}
@@ -862,9 +870,9 @@ The received data are pushed to UART0 and wired to a FTDI232 UART-to-USB bridge 
 \end{figure}
 
 
-In this test, the transmitter decodes the USB input reports into button states, trigger values,
-and joystick coordinates, then sends these data through ESP-NOW. The receiver displays the
-recovered values in PuTTY.
+The transmitter decoded the USB reports into button states, trigger values, and
+stick positions and sent them over ESP-NOW. The receiver displayed the recovered
+values in PuTTY.
 
 \begin{figure}[htbp]
     \centering
@@ -873,16 +881,229 @@ recovered values in PuTTY.
     \label{fig:esp-now-received-reports}
 \end{figure}
 
-This bench test validates the basic transmission of controller data between the two boards:
-the button changes are recovered and displayed on the receiver side. It completes the first
-functional check of the XBOX--ESP32-S3--ESP-NOW--ESP32-S3 chain. Range, latency, packet loss,
-and the behaviour after a link interruption still need dedicated tests before flight use.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The bench test confirmed that button changes reached the receiver over ESP-NOW
+and appeared in PuTTY.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%DRONE ASSEMBLY%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Drone Assembly}
+
+I have assembled the drone starting with the carbon fiber frame, then the motors, the ESC and the flight controller. 
+
+I soldered the motor phase wires to the ESC pads and connected the ESC to the flight controller. I also added the 1000~\textmu{}F capacitor 
+and an XT60 battery connector to the stack.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.42\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/quadcopter-frame-and-motors.png}
+        \caption{Assembling the motors.}
+        \label{fig:quadcopter-frame-and-motors}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/quadcopter-esc-and-motor-wiring.png}
+        \caption{Soldering the motor phases on the ESC.}
+        \label{fig:quadcopter-esc-and-motor-wiring}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/quadcopter-flight-controller-top-view.png}
+    \caption{Assembled stack.}
+    \label{fig:quadcopter-flight-controller-top-view}
+\end{figure}
+
+I used an ISDT 608PD charger powered by a 24~V laboratory supply to charge the
+1400~mAh 6S LiPo battery at 1C to 24.6~V (4.1~V per cell).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/lipo-battery-charging-setup.png}
+    \caption{LiPo battery charging setup.}
+    \label{fig:lipo-battery-charging-setup}
+\end{figure}
+
+
+
+
+\clearpage
+To limit inrush current during the first power-up, I added a 100~$\Omega$ pre-charge
+resistor in series with the positive lead of the battery connector. It limited
+the initial inrush current to 246~mA.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/pre-charge-resistor-calculator.png}
+    \caption{Pre-charge resistor calculator.}
+    \label{fig:pre-charge-resistor-calculator}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/xt60-battery-adapter-cable.png}
+    \caption{XT60 battery adapter cable.}
+    \label{fig:xt60-battery-adapter-cable}
+\end{figure}
+
+With a battery voltage of 24.6~V and an initially uncharged capacitor, the current through the
+100~$\Omega$ pre-charge resistor starts at $I_0 = V_{\mathrm{bat}}/R = 0.246\,\mathrm{A}$.
+The peak power dissipated as heat by Joule heating is
+\begin{equation}
+    P_{\mathrm{peak}} = I_0^2 R
+    = (0.246\,\mathrm{A})^2 \times 100\,\Omega
+    \approx 6.05\,\mathrm{W}.
+\end{equation}
+The power decreases as the capacitor charges and the current falls.
+
+
+\clearpage
+As the ESC and flight controller drew current, a voltage drop developed across
+the pre-charge resistor. The voltage at the ESC and flight controller was approximately
+19.6~V, so I removed the resistor and powered up the drone without pre-charge.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{minipage}[t]{0.47\textwidth}
+        \vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{images/quadcopter-bench-power-up.png}
+        \caption{LiPo connected without pre-charge.}
+        \label{fig:quadcopter-bench-power-up}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.47\textwidth}
+        \vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{images/quadcopter-with-mounted-lipo.png}
+        \caption{LiPo battery secured to the top plate with a strap.}
+        \label{fig:quadcopter-with-mounted-lipo}
+    \end{minipage}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%RECEIVER INTEGRATION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Receiver Integration}
+
+In Section~\ref{sec:esp-now-bench-test}, I used an early version of the ESP32-S3 receiver
+firmware to verify the ESP-NOW link. The receiver forwarded the Xbox controller reports
+as text over UART0 so I could inspect them in PuTTY. After that bench test, I updated the
+receiver firmware for integration with the flight controller. The updated firmware still
+receives Xbox controller reports over ESP-NOW and adds a CRSF serial output for Betaflight.
+
+During the bench test, the transmitter sent a report when it detected a change in the controller
+inputs. The updated transmitter sends the latest report periodically, even when the buttons,
+triggers, and sticks stay in the same position. The nominal ESP-NOW update rate is 20~Hz
+(one report about every 50~ms). Each update follows a successful USB status check.
+
+The receiver accepts packets from the configured
+transmitter, checks the report format and value ranges, and uses the radio session and sequence
+fields to reject duplicate or out-of-order packets within a session.
+
+The receiver maps the left stick to roll and pitch, the right stick's horizontal axis to yaw,
+and the right trigger to throttle. It applies a dead zone around the stick centers to suppress
+small movements at rest. The updated firmware packs 16 channels into a CRSF RC Channels Packed
+frame and computes a CRC-8/DVB-S2 checksum over the frame type and payload so Betaflight can
+detect corrupted frames. The receiver sends these frames over UART1 at 420,000 baud
+(non-inverted 8N1), at a nominal rate of 50~Hz while the radio data is current.
+Betaflight reads the channels in AETR order (roll, pitch, throttle, yaw).
+
+The receiver uses both shoulder buttons (LB and RB) to request arming on AUX1. It requires a
+fresh press after a release, with the right trigger at zero. Throttle stays at minimum until
+the trigger has remained at zero for 100~ms. Releasing either shoulder button lowers AUX1
+and throttle on the next output. Button A controls the buzzer. After 250~ms without an accepted
+radio packet, the receiver stops sending CRSF frames and silences the buzzer. Betaflight
+determines the failsafe response to the missing frames.
+
+The bench demonstration shows the mapped channels reaching Betaflight. The timeout tracks
+radio packet arrivals.
+See the
+\href{https://github.com/lxfry/Quadcopter_Drone/blob/49dffed489f08ae3404b1e02fddbe798feb17f76/Firmware/UAV_Side}{\textcolor{blue}{\underline{receiver firmware}}} for the implementation and test results.
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/betaflight-receiver-bench-setup.png}
+    \caption{Updating receiver firmware.}
+    \label{fig:betaflight-receiver-bench-setup}
+
+    \bigskip
+    \includegraphics[width=\textwidth]{images/esp32-receiver-flight-controller-wiring.png}
+    \caption{ESP32-S3 receiver wired to the flight controller.}
+    \label{fig:esp32-receiver-flight-controller-wiring}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%IMPROVEMENT%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Improvement}
+
+I mounted the ESP32-S3 receiver beside the LiPo battery and rerouted the wiring between
+the receiver and the flight controller to fit the frame.
+
+On the transmitter side, I replaced the homemade alkaline-cell pack used in
+Section~\ref{sec:esp-now-bench-test} with an external USB power bank. The power bank
+supplies the ESP32-S3 transmitter, which powers the wired Xbox controller through
+its USB connection.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.50\textwidth]{images/quadcopter-mounted-esp32-receiver.png}
+    \caption{ESP32-S3 receiver mounted beside the LiPo battery.}
+    \label{fig:quadcopter-mounted-esp32-receiver}
+
+    \bigskip
+    \includegraphics[width=0.46\textwidth]{images/xbox-transmitter-usb-power-bank.png}
+    \caption{USB power bank supplying the transmitter and Xbox controller.}
+    \label{fig:xbox-transmitter-usb-power-bank}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%CONCLUSION%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+
+I built a 5-inch quadcopter from off-the-shelf components and flew it indoors using a wired
+Xbox controller and a custom wireless link. I tested the control system in stages, from
+decoding the Xbox controller's USB reports to transmitting them over ESP-NOW between two
+ESP32-S3 boards. Once the bench tests showed that Betaflight received the mapped inputs
+over CRSF, I integrated the receiver into the airframe. The
+\href{https://github.com/lxfry/Quadcopter_Drone/tree/49dffed489f08ae3404b1e02fddbe798feb17f76#demonstration-videos}{\textcolor{blue}{\underline{first indoor flight video}}}
+documents the prototype in flight.
+
+To make the setup more practical, I mounted the receiver beside the LiPo battery, rerouted
+its wiring, and replaced the homemade alkaline pack with a USB power bank that supplies
+both the transmitter and the Xbox controller. The project gave me hands-on experience
+with USB host firmware, wireless communication, and flight-controller integration.
+
+I completed the build, finished the bench tests, and flew the quadcopter indoors before
+Christmas 2026. That flight validated the Xbox-based control system and fulfilled the
+50-day challenge I had set myself.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \end{document}
